@@ -10,7 +10,7 @@
 #include "Texture.h"
 
 #include "debug//DebugManager.h"
-#include "ObjectManager.h"
+#include "ObjectContainer.h"
 
 PlayerFollowingCamera::PlayerFollowingCamera()
 	:m_CameraYaw(0)
@@ -21,63 +21,63 @@ PlayerFollowingCamera::~PlayerFollowingCamera()
 {
 }
 
-// ‰Šú‰»ˆ—
+// åˆæœŸåŒ–å‡¦ç†
 void PlayerFollowingCamera::Init()
 {
 }
 
-// XVˆ—
+// æ›´æ–°å‡¦ç†
 void PlayerFollowingCamera::Update()
 {
 	ObjectID test = { 0, 0 };
-	// ƒvƒŒƒCƒ„[æ“¾
-	const Player* player = ObjectManager::GetInstance().GetObjectPtr<Player>(test);
-	// ƒvƒŒƒCƒ„[‚ª‘¶İ‚·‚é‚È‚ç
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼å–å¾—
+	const Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(test);
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒå­˜åœ¨ã™ã‚‹ãªã‚‰
 	if (player)
 	{
-		const float deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ƒfƒ‹ƒ^ƒ^ƒCƒ€
+		const float deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 
-		// ƒ^[ƒQƒbƒg‚ğƒvƒŒƒCƒ„[‚Éİ’è‚µA‚‚³‚ğ’²®
+		// ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã‚’ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«è¨­å®šã—ã€é«˜ã•ã‚’èª¿æ•´
 		Vector3 playerPos = player->GetPosition();
 		playerPos.y += 3.0f;
 
-		// ƒvƒŒƒCƒ„[‚ÌUŒü‚ğæ“¾
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æŒ¯å‘ã‚’å–å¾—
 		const float playerYaw = player->GetRotation().y;
 
-		// ƒvƒŒƒCƒ„[‚ÆƒJƒƒ‰‚ÌUŒü‚Ì·ˆÙ
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã‚«ãƒ¡ãƒ©ã®æŒ¯å‘ã®å·®ç•°
 		float yawDiff = playerYaw - m_CameraYaw;
 
-		// ƒvƒŒƒCƒ„[‚ÆƒJƒƒ‰‚ÌUŒü‚Ì·ˆÙ‚ğ‚ä‚Á‚­‚è‚Æ‚È‚­‚·
-		constexpr float yawSmoothingSpeed = 6.0f;	// UŒü‚Ì·ˆÙ‚ª‚È‚­‚È‚é‘¬“x
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã‚«ãƒ¡ãƒ©ã®æŒ¯å‘ã®å·®ç•°ã‚’ã‚†ã£ãã‚Šã¨ãªãã™
+		constexpr float yawSmoothingSpeed = 6.0f;	// æŒ¯å‘ã®å·®ç•°ãŒãªããªã‚‹é€Ÿåº¦
 		m_CameraYaw += yawDiff * (1.0f - std::exp(-yawSmoothingSpeed * deltaTime));
 
-		// ƒJƒƒ‰‚ÌŒü‚¢‚Ä‚¢‚é•ûŒü‚ğŒvZ
+		// ã‚«ãƒ¡ãƒ©ã®å‘ã„ã¦ã„ã‚‹æ–¹å‘ã‚’è¨ˆç®—
 		const Vector3 forward(std::sin(m_CameraYaw), 0.0f, std::cos(m_CameraYaw));
 
-		const Vector3 up = Vector3::Up;		// ã•ûŒü‚ğ•\‚·ƒxƒNƒgƒ‹
-		constexpr float distance = -5.0f;	// ƒvƒŒƒCƒ„[‚ÆƒJƒƒ‰‚Ì‹——£
-		constexpr float height = 0.0f;		// ƒvƒŒƒCƒ„[‚ÆƒJƒƒ‰‚Ì‚‚³‚Ì·
+		const Vector3 up = Vector3::Up;		// ä¸Šæ–¹å‘ã‚’è¡¨ã™ãƒ™ã‚¯ãƒˆãƒ«
+		constexpr float distance = -5.0f;	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã‚«ãƒ¡ãƒ©ã®è·é›¢
+		constexpr float height = 0.0f;		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã‚«ãƒ¡ãƒ©ã®é«˜ã•ã®å·®
 
-		// –Ú•WˆÊ’u
+		// ç›®æ¨™ä½ç½®
 		const Vector3 targetPos = playerPos - forward * distance + up * height;
 
-		// ƒvƒŒƒCƒ„[‚ÆƒJƒƒ‰‚Ì‹——£‚ğ‚ä‚Á‚­‚è‚Æ’Z‚­‚·‚é
-		constexpr float posSmoothingSpeed = 5.0f;						// ‹——£‚ª’Z‚­‚È‚é‘¬“x
-		float alpha = 1.0f - std::exp(-posSmoothingSpeed * deltaTime);	// ‚±‚ÌƒtƒŒ[ƒ€‚ÅƒvƒŒƒCƒ„[‚É‚Ç‚ê‚¾‚¯Šñ‚¹‚é‚©
+		// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã‚«ãƒ¡ãƒ©ã®è·é›¢ã‚’ã‚†ã£ãã‚Šã¨çŸ­ãã™ã‚‹
+		constexpr float posSmoothingSpeed = 5.0f;						// è·é›¢ãŒçŸ­ããªã‚‹é€Ÿåº¦
+		float alpha = 1.0f - std::exp(-posSmoothingSpeed * deltaTime);	// ã“ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«ã©ã‚Œã ã‘å¯„ã›ã‚‹ã‹
 		
-		// Œ»İ‚ÌƒJƒƒ‰‚ÌˆÊ’u
+		// ç¾åœ¨ã®ã‚«ãƒ¡ãƒ©ã®ä½ç½®
 		Vector3 nowPos = m_Transform.pos;
 
-		// Œ»İ‚ÌƒJƒƒ‰‚ÌˆÊ’u‚Æ–Ú•WˆÊ’u‚ÌŠÔ‚ğalpha‚Å•âŠ®‚µAƒJƒƒ‰‚ÌˆÊ’u‚ğİ’è
+		// ç¾åœ¨ã®ã‚«ãƒ¡ãƒ©ã®ä½ç½®ã¨ç›®æ¨™ä½ç½®ã®é–“ã‚’alphaã§è£œå®Œã—ã€ã‚«ãƒ¡ãƒ©ã®ä½ç½®ã‚’è¨­å®š
 		Vector3 cameraPos = nowPos + (targetPos - nowPos) * alpha;
 
-		// ƒJƒƒ‰‚ÌˆÊ’u‚ğİ’è
+		// ã‚«ãƒ¡ãƒ©ã®ä½ç½®ã‚’è¨­å®š
 		SetPosition(cameraPos);
 		m_Target = playerPos;
 	}
 }
 
-//I—¹ˆ—
+//çµ‚äº†å‡¦ç†
 void PlayerFollowingCamera::Uninit()
 {
 }

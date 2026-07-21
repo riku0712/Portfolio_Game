@@ -14,7 +14,7 @@
 #include "debug//DebugManager.h"
 
 Player:: Player() 
-	: m_PlayerStatus(10.0f, 3.0f, 2.0f, 0.25f)
+	: m_PlayerStatus(20.0f, 10.0f, 2.0f, 0.25f)
 	, m_IsCharging(false)
 	, m_ChargeCnt(0.0f)
 	, m_ChargStacks(0.0f)
@@ -24,7 +24,7 @@ Player:: Player()
 {
 }
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 void Player::Init()
 {
 	DebugManager::GetInstance().SetDebugTarget(&m_IsCharging, "m_IsCharging");
@@ -35,41 +35,41 @@ void Player::Init()
 	Game::GetInstance().GetSound()->Play(ENGINE_SOUND_2);
 	Game::GetInstance().GetSound()->Stop(ENGINE_SOUND_2);
 
-	// “–‚½‚è”»’èİ’è
+	// å½“ãŸã‚Šåˆ¤å®šè¨­å®š
 	m_BoxCollision.max = { 1.5f, 2.0f, 1.5f };
 	m_BoxCollision.min = { -1.5f, 0.0f, -1.5f };
 
-	// •`‰æŠÖŒW‚Ì‰Šú‰»
+	// æç”»é–¢ä¿‚ã®åˆæœŸåŒ–
 	{
 		const Assets& assets = RenderAssetsManager::GetInstance().GetAssets("Player");
 
 		m_MeshRenderer = assets.meshRenderer;
 
-		// ƒVƒF[ƒ_ƒIƒuƒWƒFƒNƒg¶¬
+		// ã‚·ã‚§ãƒ¼ãƒ€ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
 		m_Shader = assets.shader;
 
-		// ƒTƒuƒZƒbƒgî•ñæ“¾
+		// ã‚µãƒ–ã‚»ãƒƒãƒˆæƒ…å ±å–å¾—
 		m_Subsets = assets.subsets;
 
-		// ƒeƒNƒXƒ`ƒƒî•ñæ“¾
+		// ãƒ†ã‚¯ã‚¹ãƒãƒ£æƒ…å ±å–å¾—
 		m_Textures = assets.textures;
 
-		// ƒ}ƒeƒŠƒAƒ‹İ’è
+		// ãƒãƒ†ãƒªã‚¢ãƒ«è¨­å®š
 		m_Materials = assets.materials;
 	}
 }
 
-// XV
+// æ›´æ–°
 void Player::Update()
 {
-	// ‘Oi
+	// å‰é€²
 	GoForward();
-	// ‰ñ“]	
+	// å›è»¢	
 	Turning();
-	// ƒ`ƒƒ[ƒW
+	// ãƒãƒ£ãƒ¼ã‚¸
 	Charge();
 
-	// ”ÍˆÍŠO‚Éo‚½‚ç€–SiƒQ[ƒ€ƒI[ƒo[j
+	// ç¯„å›²å¤–ã«å‡ºãŸã‚‰æ­»äº¡ï¼ˆã‚²ãƒ¼ãƒ ã‚ªãƒ¼ãƒãƒ¼ï¼‰
 	constexpr float posX_limit = 75.0f;
 	constexpr float posZ_limit = 75.0f;
 	const float posX = m_Transform.pos.x;
@@ -80,7 +80,7 @@ void Player::Update()
 	}
 }
 
-// •`‰æ
+// æç”»
 void Player::Draw(Camera* cam)
 {
 	drawingSetting::RenderContext renderContext = { cam, &m_Shader,&m_MeshRenderer };
@@ -89,7 +89,7 @@ void Player::Draw(Camera* cam)
 	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
 }
 
-// I—¹
+// çµ‚äº†
 void Player::Uninit()
 {
 	DebugManager::GetInstance().DeleteDebugTarget(&m_IsCharging);
@@ -97,27 +97,27 @@ void Player::Uninit()
 	DebugManager::GetInstance().DeleteDebugTarget(&m_ChargeCnt);
 }
 
-// ‘Oi
+// å‰é€²
 void Player::GoForward()
 {
-	const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 
-	// Šî–{‘¬“x
+	// åŸºæœ¬é€Ÿåº¦
 	const float defaultSpeed = m_PlayerStatus.DefaultSpeed;
-	// ‰Á‘¬“x‡
+	// åŠ é€Ÿåº¦åˆ
 	const float acceleration = m_PlayerStatus.AccelerationPower * m_DashPower;
 
-	// ¶‰E
+	// å·¦å³
 	const float yaw = m_Transform.rot.y;
 	const float dirX = std::sin(yaw);
 	const float dirZ = std::cos(yaw);
 
-	const double playerSpeed = acceleration + defaultSpeed;			// ƒvƒŒƒCƒ„[‚Ì‘¬“x
-	PlayerSpeedManager::GetInstance().SetPlayerSpeed(playerSpeed);	// ƒvƒŒƒCƒ„[‚Ì‘¬“xİ’è
-	float step = playerSpeed * deltaTime;	// 1•b‚ ‚½‚è‚ÌˆÚ“®—Ê
-	constexpr float brakePower = 0.5f;	// Œ¸‘¬‚É‚©‚©‚é—Í
+	const double playerSpeed = acceleration + defaultSpeed;			// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦
+	PlayerSpeedManager::GetInstance().SetPlayerSpeed(playerSpeed);	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦è¨­å®š
+	float step = playerSpeed * deltaTime;	// 1ç§’ã‚ãŸã‚Šã®ç§»å‹•é‡
+	constexpr float brakePower = 0.5f;	// æ¸›é€Ÿæ™‚ã«ã‹ã‹ã‚‹åŠ›
 
-	// ƒ`ƒƒ[ƒW‚µ‚Ä‚¢‚é‚È‚ç‚ÎŒ¸‘¬‚µAÅI“I‚É’â~‚·‚é
+	// ãƒãƒ£ãƒ¼ã‚¸ã—ã¦ã„ã‚‹ãªã‚‰ã°æ¸›é€Ÿã—ã€æœ€çµ‚çš„ã«åœæ­¢ã™ã‚‹
 	if (m_IsCharging)
 	{
 		m_SpeedFactor -= brakePower * deltaTime;
@@ -144,17 +144,17 @@ void Player::GoForward()
 		step = 0.0f;
 	}
 
-	// ƒvƒŒƒCƒ„[‚ÌŒü‚¢‚Ä‚¢‚é•ûŒü‚É‘Oi
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‘ã„ã¦ã„ã‚‹æ–¹å‘ã«å‰é€²
 	m_Transform.pos.x -= dirX * step;
 	m_Transform.pos.z -= dirZ * step;
 }
 
-// ù‰ñ
+// æ—‹å›
 void Player::Turning()
 {
-	const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 
-	// ù‰ñ‘¬“x
+	// æ—‹å›é€Ÿåº¦
 	const float TurningSpeed = m_PlayerStatus.TurningSpeed;
 
 	if (Input::GetInstance().GetKeyPress(VK_A) || Input::GetInstance().GetKeyPress(VK_LEFT))
@@ -167,20 +167,20 @@ void Player::Turning()
 	}
 }
 
-// ƒ`ƒƒ[ƒW
+// ãƒãƒ£ãƒ¼ã‚¸
 void Player::Charge()
 {
-	const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 
-	constexpr float maxChargStackst = 16.0f;	// Å‘åƒ`ƒƒ[ƒW—Ê
+	constexpr float maxChargStackst = 16.0f;	// æœ€å¤§ãƒãƒ£ãƒ¼ã‚¸é‡
 
-	// ƒXƒy[ƒX‚ª‰Ÿ‚³‚ê‚Ä‚¨‚èAƒ_ƒbƒVƒ…—Í‚ª0.0fˆÈ‰º‚Å‚È‚¯‚ê‚Îƒ`ƒƒ[ƒW
+	// ã‚¹ãƒšãƒ¼ã‚¹ãŒæŠ¼ã•ã‚Œã¦ãŠã‚Šã€ãƒ€ãƒƒã‚·ãƒ¥åŠ›ãŒ0.0fä»¥ä¸‹ã§ãªã‘ã‚Œã°ãƒãƒ£ãƒ¼ã‚¸
 	m_IsCharging = Input::GetInstance().GetKeyPress(VK_SPACE) && m_DashPower <= 0.0f;
 
 	if (m_IsCharging)
 	{
-		// ChargeSpeed•b‚²‚Æ‚ÉAƒ`ƒƒ[ƒW—Ê‚ğ1‚¸‚Â—­‚ß‚é
-		// Å‘åƒ`ƒƒ[ƒW—ÊˆÈã‚É‚È‚Á‚½‚ç—­‚ß‚é‚Ì‚ğ‚â‚ß‚é
+		// ChargeSpeedç§’ã”ã¨ã«ã€ãƒãƒ£ãƒ¼ã‚¸é‡ã‚’1ãšã¤æºœã‚ã‚‹
+		// æœ€å¤§ãƒãƒ£ãƒ¼ã‚¸é‡ä»¥ä¸Šã«ãªã£ãŸã‚‰æºœã‚ã‚‹ã®ã‚’ã‚„ã‚ã‚‹
 		if (m_ChargeCnt == 0)
 		{
 			Game::GetInstance().GetSound()->Play(STOP_SOUND);
@@ -200,16 +200,16 @@ void Player::Charge()
 		if (m_ChargeCnt > 0.0f)
 		{
 			Game::GetInstance().GetSound()->Resume(ENGINE_SOUND_2);
-			// ƒ`ƒƒ[ƒW—Ê‚ğƒ_ƒbƒVƒ…—Í‚É‘ã“ü
+			// ãƒãƒ£ãƒ¼ã‚¸é‡ã‚’ãƒ€ãƒƒã‚·ãƒ¥åŠ›ã«ä»£å…¥
 			m_DashPower = m_ChargStacks;
 
-			// ƒ_ƒbƒVƒ…ŠJn
+			// ãƒ€ãƒƒã‚·ãƒ¥é–‹å§‹
 			m_IsDash = true;
 		}
 		m_ChargStacks = 0.0f;
 		m_ChargeCnt = 0.0f;
 
-		// ƒ`ƒƒ[ƒW—Ê‚ª0ˆÈ‰º‚É‚È‚é‚Ü‚ÅŒ¸­
+		// ãƒãƒ£ãƒ¼ã‚¸é‡ãŒ0ä»¥ä¸‹ã«ãªã‚‹ã¾ã§æ¸›å°‘
 		if (m_DashPower <= 0.0f)
 		{
 			if (m_IsDash)
@@ -217,7 +217,7 @@ void Player::Charge()
  				Game::GetInstance().GetSound()->Stop(ENGINE_SOUND_2);
 				Game::GetInstance().GetSound()->Resume(ENGINE_SOUND);
 			}
-			// ƒ_ƒbƒVƒ…I—¹
+			// ãƒ€ãƒƒã‚·ãƒ¥çµ‚äº†
 			m_IsDash = false;
 
 			m_DashPower = 0.0f;

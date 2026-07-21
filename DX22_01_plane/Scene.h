@@ -3,21 +3,21 @@
 #include <memory>
 #include <vector>
 #include "sound.h"
-#include "ObjectManager.h"
+#include "ObjectContainer.h"
 #include "Camera.h"
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 class Object;
 
-//Scene ƒNƒ‰ƒX
+//Scene ã‚¯ãƒ©ã‚¹
 class Scene
 {
 public:
-	Scene(); // ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	virtual ~Scene(); // ƒfƒXƒgƒ‰ƒNƒ^(virtual‚ª•K—v)
-	virtual void Update() = 0; // XViƒˆ‰¼‘zŠÖ”j
+	Scene(); // ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~Scene(); // ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿(virtualãŒå¿…è¦)
+	virtual void Update() = 0; // æ›´æ–°ï¼ˆç´”ç²‹ä»®æƒ³é–¢æ•°ï¼‰
 	Camera* GetCamera() { return m_Cameras[0].get(); }
 
 protected:
-	std::vector<std::unique_ptr<Camera>> m_Cameras;	// ƒJƒƒ‰ŒQ
+	std::vector<std::unique_ptr<Camera>> m_Cameras;	// ã‚«ãƒ¡ãƒ©ç¾¤
 };

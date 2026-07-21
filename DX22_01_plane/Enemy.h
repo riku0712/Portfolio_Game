@@ -1,37 +1,37 @@
 #pragma once
 #include "Object.h"
 #include "MeshRenderer.h"
-#include "ObjectManager.h"
+#include "ObjectContainer.h"
 #include "EnemyBreed.h"
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 class Material;
 class Texture;
 class EnemyAction;
 class HPControl;
 
-// EnemyƒNƒ‰ƒX
-// ƒGƒlƒ~[‚ğì‚éÛ‚ÌŠî’êƒNƒ‰ƒX
+// Enemyã‚¯ãƒ©ã‚¹
+// ã‚¨ãƒãƒŸãƒ¼ã‚’ä½œã‚‹éš›ã®åŸºåº•ã‚¯ãƒ©ã‚¹
 class Enemy : public Object
 {
 private:
-	std::unique_ptr<HPControl> m_HPControl;		// HPŠÇ—
+	std::unique_ptr<HPControl> m_HPControl;		// HPç®¡ç†
 
-	// •`‰æ‚Ìˆ×‚Ìî•ñiƒƒbƒVƒ…‚ÉŠÖ‚í‚éî•ñj
-	MeshRenderer m_MeshRenderer; // ’¸“_ƒoƒbƒtƒ@EƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@EƒCƒ“ƒfƒbƒNƒX”
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆãƒ¡ãƒƒã‚·ãƒ¥ã«é–¢ã‚ã‚‹æƒ…å ±ï¼‰
+	MeshRenderer m_MeshRenderer; // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 
-	// •`‰æ‚Ìˆ×‚Ìî•ñiŒ©‚½–Ú‚ÉŠÖ‚í‚é•”•ªj
-	std::vector<std::shared_ptr<Material>> m_Materials;	// ƒ}ƒeƒŠƒAƒ‹
-	std::vector<SUBSET> m_Subsets;						// ƒTƒuƒZƒbƒg
-	std::vector<std::shared_ptr<Texture>> m_Textures;	// ƒeƒNƒXƒ`ƒƒ
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆè¦‹ãŸç›®ã«é–¢ã‚ã‚‹éƒ¨åˆ†ï¼‰
+	std::vector<std::shared_ptr<Material>> m_Materials;	// ãƒãƒ†ãƒªã‚¢ãƒ«
+	std::vector<SUBSET> m_Subsets;						// ã‚µãƒ–ã‚»ãƒƒãƒˆ
+	std::vector<std::shared_ptr<Texture>> m_Textures;	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 
-	const EnemyBreed m_EnemyBreed;	// ƒGƒlƒ~[‚Ìí—Ş
+	const EnemyBreed m_EnemyBreed;	// ã‚¨ãƒãƒŸãƒ¼ã®ç¨®é¡
 
-	std::vector<std::unique_ptr<EnemyAction>> m_EnemyAction;	// s“®
-	bool m_IsKnockback;		// ƒmƒbƒNƒoƒbƒN’†‚©‚Ç‚¤‚©
-	float m_KnockbackPower;	// ƒmƒbƒNƒoƒbƒN—Í
-	bool m_IsInvincibility;		// –³“Gó‘Ô‚©‚Ç‚¤‚©
-	double m_InvincibilityCnt;	// –³“GŠÔƒJƒEƒ“ƒg
+	std::vector<std::unique_ptr<EnemyAction>> m_EnemyAction;	// è¡Œå‹•
+	bool m_IsKnockback;		// ãƒãƒƒã‚¯ãƒãƒƒã‚¯ä¸­ã‹ã©ã†ã‹
+	float m_KnockbackPower;	// ãƒãƒƒã‚¯ãƒãƒƒã‚¯åŠ›
+	bool m_IsInvincibility;		// ç„¡æ•µçŠ¶æ…‹ã‹ã©ã†ã‹
+	double m_InvincibilityCnt;	// ç„¡æ•µæ™‚é–“ã‚«ã‚¦ãƒ³ãƒˆ
 
 	ObjectID m_playerID;
 
@@ -39,23 +39,23 @@ public:
 	Enemy(EnemyBreed enemyBreed);
 	virtual ~Enemy();
 
-	void Init() override;				// ‰Šú‰»
-	void Update() override;				// XV
-	void Draw(Camera* cam) override;	// •`‰æ
-	void Uninit() override;				// I—¹
+	void Init() override;				// åˆæœŸåŒ–
+	void Update() override;				// æ›´æ–°
+	void Draw(Camera* cam) override;	// æç”»
+	void Uninit() override;				// çµ‚äº†
 
 	void SetPlayerID(ObjectID playerID) { m_playerID = playerID; }
 
 protected:
-	void SetAction(std::unique_ptr<EnemyAction> enemyAction);	// s“®İ’è
-	void ActionUpdate();						// s“®XV
-	bool IsHitPlayer();	// ƒvƒŒƒCƒ„[‚ÆÕ“Ë‚µ‚½‚©‚Ç‚¤‚©
+	void SetAction(std::unique_ptr<EnemyAction> enemyAction);	// è¡Œå‹•è¨­å®š
+	void ActionUpdate();						// è¡Œå‹•æ›´æ–°
+	bool IsHitPlayer();	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨è¡çªã—ãŸã‹ã©ã†ã‹
 
-	void StartInvincibility() { m_IsInvincibility = true; }	// –³“Gó‘ÔŠJn
-	void Invincibility();									// –³“Gó‘Ôˆ—
+	void StartInvincibility() { m_IsInvincibility = true; }	// ç„¡æ•µçŠ¶æ…‹é–‹å§‹
+	void Invincibility();									// ç„¡æ•µçŠ¶æ…‹å‡¦ç†
 
-	void StartKnockback();	// ƒmƒbƒNƒoƒbƒNŠJn
-	void Knockback();		// ƒmƒbƒNƒoƒbƒN
+	void StartKnockback();	// ãƒãƒƒã‚¯ãƒãƒƒã‚¯é–‹å§‹
+	void Knockback();		// ãƒãƒƒã‚¯ãƒãƒƒã‚¯
 
-	void Dead();			// €–S
+	void Dead();			// æ­»äº¡
 };

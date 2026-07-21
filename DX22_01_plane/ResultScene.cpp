@@ -33,34 +33,34 @@ void ResultScene::Init()
 	Game::GetInstance().GetSound()->Stop(DEAD_SOUND);
 	Game::GetInstance().GetSound()->Stop(HIGHSPEED_BGM);
 
-	ObjectID id1 = ObjectManager::GetInstance().AddObject<Texture2D>();
-	Texture2D* pt1 = ObjectManager::GetInstance().GetObjectPtr<Texture2D>(id1);
+	ObjectID id1 = ObjectContainer::GetInstance().AddObject<Texture2D>();
+	Texture2D* pt1 = ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id1);
 	pt1->SetTexture("assets/texture/pipo-bg003.jpg");
 	pt1->SetScale(1280.0f, 720.0f, 0.0f);
 
-	ObjectID id2 = ObjectManager::GetInstance().AddObject<Texture2D>();
-	Texture2D* pt2 = ObjectManager::GetInstance().GetObjectPtr<Texture2D>(id2);
+	ObjectID id2 = ObjectContainer::GetInstance().AddObject<Texture2D>();
+	Texture2D* pt2 = ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id2);
 	pt2->SetTexture("assets/texture/mes01_f01_d02_c03_02.png");
 	pt2->SetPosition(75.0f, -100.0f, 0.0f);
 	pt2->SetScale(150.0f, 150.0f, 0.0f);
 	pt2->SetUV(1,1,10,2);
 
-	ObjectID id3 = ObjectManager::GetInstance().AddObject<Texture2D>();
-	Texture2D* pt3 = ObjectManager::GetInstance().GetObjectPtr<Texture2D>(id3);
+	ObjectID id3 = ObjectContainer::GetInstance().AddObject<Texture2D>();
+	Texture2D* pt3 = ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id3);
 	pt3->SetTexture("assets/texture/mes01_f01_d02_c03_02.png");
 	pt3->SetPosition(-75.0f, -100.0f, 0.0f);
 	pt3->SetScale(150.0f, 150.0f, 0.0f);
 	pt3->SetUV(1, 1, 10, 2);
 
-	ObjectID id4 = ObjectManager::GetInstance().AddObject<Texture2D>();
-	Texture2D* pt4 = ObjectManager::GetInstance().GetObjectPtr<Texture2D>(id4);
+	ObjectID id4 = ObjectContainer::GetInstance().AddObject<Texture2D>();
+	Texture2D* pt4 = ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id4);
 	pt4->SetTexture("assets/texture/mes01_f01_d01_c03_06.png");
 	pt4->SetPosition(0.0f, 100.0f, 0.0f);
 	pt4->SetScale(600.0f, 200.0f, 0.0f);
 	pt4->SetUV(1, 1, 1, 1);
 
-	ObjectID id5 = ObjectManager::GetInstance().AddObject<Texture2D>();
-	Texture2D* pt5(ObjectManager::GetInstance().GetObjectPtr<Texture2D>(id5));
+	ObjectID id5 = ObjectContainer::GetInstance().AddObject<Texture2D>();
+	Texture2D* pt5(ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id5));
 	pt5->SetTexture("assets/texture/SpaceKey.png");
 	pt5->SetPosition(0.0f, -200.0f, 0.0f);
 	pt5->SetRotation(0.0f, 0.0f, 0.0f);

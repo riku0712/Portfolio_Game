@@ -222,6 +222,9 @@
     <ClCompile Include="SceneManager.cpp">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
+    <ClCompile Include="ObjectContainer.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -387,6 +390,9 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="SceneManager.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectContainer.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
   </ItemGroup>

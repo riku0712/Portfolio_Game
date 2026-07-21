@@ -178,6 +178,7 @@
     <ClCompile Include="HPControl.cpp" />
     <ClCompile Include="DrawingSetting.cpp" />
     <ClCompile Include="NoopCamera.cpp" />
+    <ClCompile Include="ObjectContainer.cpp" />
     <ClCompile Include="ObjectManager.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerFollowingCamera.cpp" />
@@ -287,6 +288,7 @@
     <ClInclude Include="debug\imgui\imstb_truetype.h" />
     <ClInclude Include="EnemyBreed.h" />
     <ClInclude Include="EnemyFactory.h" />
+    <ClInclude Include="ObjectContainer.h" />
     <ClInclude Include="RenderAssetsManager.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyAction.h" />

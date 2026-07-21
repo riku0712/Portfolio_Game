@@ -5,8 +5,8 @@
 #include "Object.h"
 #include "Camera.h"
 #include "sound.h"
-#include "ObjectManager.h"
 #include "EnemyFactory.h"
+#include "ObjectContainer.h"
 
 #include "SceneManager.h"
 
@@ -42,8 +42,16 @@ void Game::Update()
 	// シーン更新
 	SceneManager::GetInstance().Update();
 	SceneManager::GetInstance().LateUpdate();
-	// オブジェクト更新
-	ObjectManager::GetInstance().Update();
+
+	// オブジェクト更新	
+	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
+	for (auto& o : objects)
+	{
+		if (o.object)
+		{
+			o.object->Update();
+		}
+	}
 }
 
 // 描画
@@ -58,7 +66,14 @@ void Game::Draw()
 	Renderer::DrawStart();
 
 	// オブジェクト描画
-	ObjectManager::GetInstance().Draw(SceneManager::GetInstance().GetCamera());
+	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
+	for (auto& o : objects)
+	{
+		if (o.object)
+		{
+			o.object->Draw(SceneManager::GetInstance().GetCamera());
+		}
+	}
 
 	// デバッグ描画（Debug時のみ）
 #if defined(DEBUG) || defined(_DEBUG)
@@ -76,7 +91,7 @@ void Game::Uninit()
 	DebugManager::GetInstance().Uninit();
 
 	// オブジェクトをすべて削除
-	ObjectManager::GetInstance().DeleteAllObject();
+	ObjectContainer::GetInstance().DeleteAllObjects();
 
 	// 入力終了
 	Input::GetInstance().Release();

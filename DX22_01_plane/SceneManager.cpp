@@ -52,7 +52,7 @@ Camera* SceneManager::GetCamera()
 void SceneManager::LoadScene()
 {
 	// すべてのオブジェクトを削除する
-	ObjectManager::GetInstance().DeleteAllObject();
+	ObjectContainer::GetInstance().DeleteAllObjects();
 
 	// 予約されたシーンへ遷移
 	switch (m_next_scene.value())

@@ -144,7 +144,7 @@ bool Enemy::IsHitPlayer()
 	}
 
 	// プレイヤー取得
-	Player* player = ObjectManager::GetInstance().GetObjectPtr<Player>(m_playerID);
+	Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);
 	// プレイヤーが存在するなら
 	if (player)
 	{
@@ -212,7 +212,7 @@ void Enemy::Knockback()
 		const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// デルタタイム
 
 		// プレイヤー取得
-		Player* player = ObjectManager::GetInstance().GetObjectPtr<Player>(m_playerID);
+		Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);
 		// プレイヤーが存在するなら
 		if (player)
 		{
