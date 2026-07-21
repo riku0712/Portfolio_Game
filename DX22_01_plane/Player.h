@@ -3,53 +3,55 @@
 #include "MeshRenderer.h"
 #include "PlayerStatus.h"
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 class Material;
 class Texture;
 
-// PlayerƒNƒ‰ƒX
-// ƒvƒŒƒCƒ„[‚Ì“®ì‚âƒXƒe[ƒ^ƒX‚ğŠÇ—‚·‚é
+// Playerã‚¯ãƒ©ã‚¹
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹•ä½œã‚„ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’ç®¡ç†ã™ã‚‹
 class Player : public Object
 {
 private:
-	// •`‰æ‚Ìˆ×‚Ìî•ñiƒƒbƒVƒ…‚ÉŠÖ‚í‚éî•ñj
-	MeshRenderer m_MeshRenderer; // ’¸“_ƒoƒbƒtƒ@EƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@EƒCƒ“ƒfƒbƒNƒX”
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆãƒ¡ãƒƒã‚·ãƒ¥ã«é–¢ã‚ã‚‹æƒ…å ±ï¼‰
+	MeshRenderer m_MeshRenderer; // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 
-	// •`‰æ‚Ìˆ×‚Ìî•ñiŒ©‚½–Ú‚ÉŠÖ‚í‚é•”•ªj
-	std::vector<std::shared_ptr<Material>> m_Materials;	// ƒ}ƒeƒŠƒAƒ‹
-	std::vector<SUBSET> m_Subsets;						// ƒTƒuƒZƒbƒg
-	std::vector<std::shared_ptr<Texture>> m_Textures;	// ƒeƒNƒXƒ`ƒƒ
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆè¦‹ãŸç›®ã«é–¢ã‚ã‚‹éƒ¨åˆ†ï¼‰
+	std::vector<std::shared_ptr<Material>> m_Materials;	// ãƒãƒ†ãƒªã‚¢ãƒ«
+	std::vector<SUBSET> m_Subsets;						// ã‚µãƒ–ã‚»ãƒƒãƒˆ
+	std::vector<std::shared_ptr<Texture>> m_Textures;	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 
-	// ƒvƒŒƒCƒ„[‚ÌƒXƒe[ƒ^ƒX
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
 	PlayerStatus m_PlayerStatus;
 
-	// ƒ`ƒƒ[ƒW‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+	// ãƒãƒ£ãƒ¼ã‚¸ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
 	bool m_IsCharging;
-	// ƒ`ƒƒ[ƒW‘¬“x‚ğŠÇ—‚·‚é•Ï”
+	// ãƒãƒ£ãƒ¼ã‚¸é€Ÿåº¦ã‚’ç®¡ç†ã™ã‚‹å¤‰æ•°
 	double m_ChargeCnt;
-	// ƒ`ƒƒ[ƒW—Ê
+	// ãƒãƒ£ãƒ¼ã‚¸é‡
 	float m_ChargStacks;
-	// ƒ_ƒbƒVƒ…’†‚©‚Ç‚¤‚©
+	// ãƒ€ãƒƒã‚·ãƒ¥ä¸­ã‹ã©ã†ã‹
 	bool m_IsDash;
-	// ƒ_ƒbƒVƒ…—Í
+	// ãƒ€ãƒƒã‚·ãƒ¥åŠ›
 	float m_DashPower;
 
-	// ˆÚ“®‘¬“xŒW”
+	// ç§»å‹•é€Ÿåº¦ä¿‚æ•°
 	float m_SpeedFactor;
 
-	void GoForward();	// ‘Oi
-	void Turning();		// ù‰ñ
-	void Charge();		// ƒ`ƒƒ[ƒW
+	void GoForward();	// å‰é€²
+	void Turning();		// æ—‹å›
+	void Charge();		// ãƒãƒ£ãƒ¼ã‚¸
 
 public:
+	// äºŒã¤ã‚ã‚‹çŠ¶æ…‹ã‚’ã©ã†ã«ã‹ã—ãŸã„ï¼ï¼ï¼
+	static constexpr ObjectType StaticType = ObjectType::PLAYER;
 	Player();
 	virtual ~Player() {}
 
-	void Init() override;				// ‰Šú‰»
-	void Update() override;				// XV
-	void Draw(Camera* cam) override;	// •`‰æ
-	void Uninit() override;				// I—¹
+	void Init() override;				// åˆæœŸåŒ–
+	void Update() override;				// æ›´æ–°
+	void Draw(Camera* cam) override;	// æç”»
+	void Uninit() override;				// çµ‚äº†
 
-	// ƒ`ƒƒ[ƒW‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©æ“¾
+	// ãƒãƒ£ãƒ¼ã‚¸ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹å–å¾—
 	bool GetIsCharging() const { return m_IsCharging; }
 };

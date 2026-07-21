@@ -10,28 +10,29 @@
 
 class Ground :public Object
 {
-	// ’¸“_ƒf[ƒ^
+	// é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿
 	std::vector<VERTEX_3D> m_Vertices;
 
-	//ƒCƒ“ƒfƒbƒNƒXƒf[ƒ^
+	//ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒ‡ãƒ¼ã‚¿
 	std::vector<unsigned int> m_Indices;
 
-	// •`‰æ‚Ìˆ×‚Ìî•ñiƒƒbƒVƒ…‚ÉŠÖ‚í‚éî•ñj
-	IndexBuffer	 m_IndexBuffer; // ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@
-	VertexBuffer<VERTEX_3D>	m_VertexBuffer; // ’¸“_ƒoƒbƒtƒ@
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆãƒ¡ãƒƒã‚·ãƒ¥ã«é–¢ã‚ã‚‹æƒ…å ±ï¼‰
+	IndexBuffer	 m_IndexBuffer; // ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡
+	VertexBuffer<VERTEX_3D>	m_VertexBuffer; // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
 
-	// •`‰æ‚Ìˆ×‚Ìî•ñiŒ©‚½–Ú‚ÉŠÖ‚í‚é•”•ªj
-	Shader m_Shader; // ƒVƒF[ƒ_[
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆè¦‹ãŸç›®ã«é–¢ã‚ã‚‹éƒ¨åˆ†ï¼‰
+	Shader m_Shader; // ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼
 
-	// ƒeƒNƒXƒ`ƒƒ
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 	Texture m_Texture;
 	std::unique_ptr<Material> m_Material;
 	int m_Size_x = 0;
 	int m_Size_z = 0;
 
 public:
-	Ground() = default;
-	virtual ~Ground() {} // ‰¼‘zƒfƒXƒgƒ‰ƒNƒ^
+	static constexpr ObjectType StaticType = ObjectType::GROUND;
+	Ground() : Object(ObjectType::GROUND) {} // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	virtual ~Ground() {} // ä»®æƒ³ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
 	void Init();
 	void Update();

@@ -36,6 +36,7 @@ private:
 	ObjectID m_playerID;
 
 public:
+	static constexpr ObjectType StaticType = ObjectType::ZOMBIE;
 	Enemy(EnemyBreed enemyBreed);
 	virtual ~Enemy();
 

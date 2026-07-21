@@ -14,7 +14,8 @@
 #include "debug//DebugManager.h"
 
 Player:: Player() 
-	: m_PlayerStatus(20.0f, 10.0f, 2.0f, 0.25f)
+	: Object(ObjectType::PLAYER)
+	, m_PlayerStatus(20.0f, 10.0f, 2.0f, 0.25f)
 	, m_IsCharging(false)
 	, m_ChargeCnt(0.0f)
 	, m_ChargStacks(0.0f)

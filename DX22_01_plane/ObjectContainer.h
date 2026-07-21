@@ -56,6 +56,12 @@ public:
 			return nullptr;
 		}
 
+		// 型の判別
+		if (object_slot.object->GetType() != T::StaticType)
+		{
+			return nullptr;
+		}
+
 		return static_cast<T*>(object_slot.object.get());
 	}
 	// オブジェクト全取得

@@ -16,7 +16,8 @@
 #include "Player.h"
 
 Enemy::Enemy(EnemyBreed enemyBreed)
-	: m_EnemyBreed(enemyBreed)
+	: Object(ObjectType::ZOMBIE)
+	, m_EnemyBreed(enemyBreed)
 	, m_IsKnockback(false)
 	, m_KnockbackPower(0.0f)
 	, m_IsInvincibility(false)

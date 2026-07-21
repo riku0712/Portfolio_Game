@@ -6,6 +6,14 @@
 #include "TimeManager.h"
 #include "Collision.h"
 
+enum class ObjectType
+{
+	PLAYER,
+	ZOMBIE,
+	TEXTURE2D,
+	GROUND,
+};
+
 // Objectクラス
 // すべてのオブジェクトの基底クラス
 class Object {
@@ -18,11 +26,20 @@ protected:
 	Collision::AABB m_BoxCollision;
 
 	// 死亡しているかどうか
-	bool m_IsDead;
+	bool m_IsDead = false;
+
+	explicit Object(ObjectType type)
+		: m_type(type)
+	{
+	}
 
 public:
-	Object() = default;
 	virtual ~Object() = default; // 仮想デストラクタ（※派生クラスのリソース解放のために必要）
+
+	ObjectType GetType() const
+	{
+		return m_type;
+	}
 
 	virtual void Init() = 0;
 	virtual void Update() = 0;
@@ -49,4 +66,7 @@ public:
 
 	// 死亡しているかどうか取得
 	bool GetIsDead() const { return m_IsDead; }
+
+private:
+	ObjectType m_type;
 };
