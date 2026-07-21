@@ -1,0 +1,2 @@
+Player,assets/model/car/delivery.obj,assets/model/enemy
+Zombie,assets/model/enemy/character-zombie.obj,assets/model/enemy

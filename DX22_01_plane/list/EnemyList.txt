@@ -1,0 +1,2 @@
+zako,Zombie,100,7.5f
+teishi_zako,Zombie,100,0.0f

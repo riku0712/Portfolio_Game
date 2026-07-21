@@ -1,0 +1,47 @@
+#pragma once
+#include <iostream>
+#include <optional>
+#include "Singleton.h"
+
+//
+// シーンマネージャー
+//
+
+// ゲーム全体のシーンを管理する。
+
+// 機能
+// ・シングルトンの機能を持つ。
+
+// 前方宣言
+class Scene;
+class Camera;
+
+// シーン名称
+enum class SceneName
+{
+	TITLE,
+	STAGE_SELECT,
+	GAME,
+	RESULT
+};
+
+class SceneManager
+{
+	SINGLETON(SceneManager)
+public:
+	void NextScene(SceneName name);	// シーン遷移を予約
+
+	void Update();		// 更新
+	void LateUpdate();	// Update完了後に更新
+
+	Camera* GetCamera();	// カメラ取得（一旦）
+
+private:
+	void LoadScene();	// シーン遷移
+
+	SceneManager();
+	~SceneManager();
+
+	std::unique_ptr<Scene> m_current_scene;	// 現在のシーン
+	std::optional<SceneName> m_next_scene;	// 予約されたシーン
+};
