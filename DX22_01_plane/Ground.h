@@ -8,7 +8,7 @@
 #include "Material.h"
 #include "Transform.h"
 
-class Ground :public Object
+class Ground : public ObjectImpl<Ground, ObjectType::GROUND>
 {
 	// 頂点データ
 	std::vector<VERTEX_3D> m_Vertices;
@@ -30,8 +30,7 @@ class Ground :public Object
 	int m_Size_z = 0;
 
 public:
-	static constexpr ObjectType StaticType = ObjectType::GROUND;
-	Ground() : Object(ObjectType::GROUND) {} // デフォルトコンストラクタ
+	Ground() = default; // デフォルトコンストラクタ
 	virtual ~Ground() {} // 仮想デストラクタ
 
 	void Init();

@@ -9,7 +9,7 @@ class Texture;
 
 // Playerクラス
 // プレイヤーの動作やステータスを管理する
-class Player : public Object
+class Player : public ObjectImpl<Player, ObjectType::PLAYER>
 {
 private:
 	// 描画の為の情報（メッシュに関わる情報）
@@ -42,8 +42,6 @@ private:
 	void Charge();		// チャージ
 
 public:
-	// 二つある状態をどうにかしたい！！！
-	static constexpr ObjectType StaticType = ObjectType::PLAYER;
 	Player();
 	virtual ~Player() {}
 

@@ -6,8 +6,9 @@
 #include "Camera.h"
 #include "sound.h"
 #include "EnemyFactory.h"
-#include "ObjectContainer.h"
 
+#include "RenderAssetsContainer.h"
+#include "ObjectContainer.h"
 #include "SceneManager.h"
 
 // コンストラクタ
@@ -29,7 +30,7 @@ void Game::Init()
 	m_sound.get()->Init();
 
 	// すべてのアセットをロード
-	RenderAssetsManager::GetInstance().LoadAllAssets();
+	RenderAssetsContainer::GetInstance().LoadAllAssets();
 	// エネミーのリストを読み込む
 	EnemyFactory::GetInstance().Load();
 }

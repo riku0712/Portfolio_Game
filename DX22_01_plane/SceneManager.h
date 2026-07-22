@@ -41,10 +41,10 @@ public:
 	Camera* GetCamera();	// カメラ取得（一旦）
 
 private:
-	void LoadScene();	// シーン遷移
-
 	SceneManager();
 	~SceneManager();
+
+	void LoadScene();	// シーン遷移
 
 	std::unique_ptr<Scene> m_current_scene;	// 現在のシーン
 	std::optional<SceneName> m_next_scene;	// 予約されたシーン

@@ -8,7 +8,7 @@
 //-----------------------------------------------------------------------------
 // Texture2Dクラス
 //-----------------------------------------------------------------------------
-class Texture2D : public Object
+class Texture2D : public ObjectImpl<Texture2D, ObjectType::TEXTURE2D>
 {
 private:
 	// 頂点データ
@@ -33,8 +33,7 @@ private:
 	float m_SplitY = 1;
 
 public:
-	static constexpr ObjectType StaticType = ObjectType::TEXTURE2D;
-	Texture2D() : Object(ObjectType::TEXTURE2D) {} // デフォルトコンストラクタ
+	Texture2D() = default; // デフォルトコンストラクタ
 
 	void Init();
 	void Update();

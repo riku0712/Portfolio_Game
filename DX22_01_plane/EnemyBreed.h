@@ -1,15 +1,15 @@
 #pragma once
-#include "RenderAssetsManager.h"
+#include <string>
 
-// EnemyBreedƒNƒ‰ƒX
-// ƒGƒlƒ~[‚Ìí—Ş‚ğ•\‚·ƒNƒ‰ƒX
+// EnemyBreedã‚¯ãƒ©ã‚¹
+// ã‚¨ãƒãƒŸãƒ¼ã®ç¨®é¡ã‚’è¡¨ã™ã‚¯ãƒ©ã‚¹
 class EnemyBreed
 {
 private:
-	std::string m_Name;			// –¼‘O
-	std::string m_AssetsName;	// g—p‚·‚éƒAƒZƒbƒg‚Ì–¼‘O
-	int m_MaxHP;				// Å‘åHP
-	float m_Speed;				// ˆÚ“®‘¬“x
+	std::string m_Name;			// åå‰
+	std::string m_AssetsName;	// ä½¿ç”¨ã™ã‚‹ã‚¢ã‚»ãƒƒãƒˆã®åå‰
+	int m_MaxHP;				// æœ€å¤§HP
+	float m_Speed;				// ç§»å‹•é€Ÿåº¦
 
 public:
 	EnemyBreed(std::string name, std::string assetsName, int maxHP, float speed)
@@ -19,12 +19,12 @@ public:
 		, m_Speed(speed)
 	{}
 
-	// –¼‘Oæ“¾
+	// åå‰å–å¾—
 	std::string GetName() const { return m_Name; }
-	// g—p‚·‚éƒAƒZƒbƒg‚Ì–¼‘Oæ“¾
+	// ä½¿ç”¨ã™ã‚‹ã‚¢ã‚»ãƒƒãƒˆã®åå‰å–å¾—
 	std::string GetAssetsName() const { return m_AssetsName; }
-	// Å‘åHPæ“¾
+	// æœ€å¤§HPå–å¾—
 	int GetMaxHP() const { return m_MaxHP; }
-	// ‘¬“xæ“¾
+	// é€Ÿåº¦å–å¾—
 	float GetSpeed() const { return m_Speed; }
 };

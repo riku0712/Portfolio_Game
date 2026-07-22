@@ -13,6 +13,13 @@
 
 // 機能
 // ・シングルトンの機能を持つ。
+// ・生成されたオブジェクトを管理する。
+// ・生成時、オブジェクトに被りのないIDを割り当てる。
+// ・IDは以下の操作に使用する。
+// 　・オブジェクトの取得。
+// 　・オブジェクトの削除。
+// ・全オブジェクトを取得、削除ができる。
+// ・削除されたオブジェクトのIDは再利用される。（メモリの増加防止）
 
 // オブジェクトのID
 struct ObjectID
@@ -56,13 +63,7 @@ public:
 			return nullptr;
 		}
 
-		// 型の判別
-		if (object_slot.object->GetType() != T::StaticType)
-		{
-			return nullptr;
-		}
-
-		return static_cast<T*>(object_slot.object.get());
+		return object_slot.object->GetPointer<T>();
 	}
 	// オブジェクト全取得
 	const std::vector<ObjectSlot>& GetAllObjects() const;
@@ -101,7 +102,7 @@ public:
 
 private:
 	ObjectContainer();
-	~ObjectContainer();
+	~ObjectContainer() = default;
 
 	std::vector<ObjectSlot> m_object_slots;	// オブジェクト管理用群
 	std::vector<uint32_t> m_free_index;		// 再利用可能なID番号群

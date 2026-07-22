@@ -9,15 +9,14 @@
 #include "ScoreManager.h"
 #include "StaticMesh.h"
 #include "DrawingSetting.h"
-#include "RenderAssetsManager.h"
+#include "RenderAssetsContainer.h"
 
 #include "sound.h"
 #include "RandomWalk.h"
 #include "Player.h"
 
 Enemy::Enemy(EnemyBreed enemyBreed)
-	: Object(ObjectType::ZOMBIE)
-	, m_EnemyBreed(enemyBreed)
+	: m_EnemyBreed(enemyBreed)
 	, m_IsKnockback(false)
 	, m_KnockbackPower(0.0f)
 	, m_IsInvincibility(false)
@@ -43,9 +42,9 @@ void Enemy::Init()
 	// 描画関係の初期化
 	{
 		std::string assetsName = m_EnemyBreed.GetAssetsName();
-		const Assets& assets = RenderAssetsManager::GetInstance().GetAssets(assetsName);
+		const RenderAsset& assets = RenderAssetsContainer::GetInstance().GetAssets(assetsName);
 
-		m_MeshRenderer = assets.meshRenderer;
+		m_MeshRenderer = assets.mesh_renderer;
 
 		// シェーダオブジェクト生成
 		m_Shader = assets.shader;

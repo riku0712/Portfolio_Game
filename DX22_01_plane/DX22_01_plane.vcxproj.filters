@@ -225,6 +225,9 @@
     <ClCompile Include="ObjectContainer.cpp">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
+    <ClCompile Include="RenderAssetsContainer.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -393,6 +396,12 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="ObjectContainer.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderAssetsContainer.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="ComponentBase.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
   </ItemGroup>

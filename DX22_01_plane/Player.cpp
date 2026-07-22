@@ -9,13 +9,12 @@
 #include <algorithm>
 #include "Game.h"
 #include "sound.h"
-#include "RenderAssetsManager.h"
+#include "RenderAssetsContainer.h"
 
 #include "debug//DebugManager.h"
 
 Player:: Player() 
-	: Object(ObjectType::PLAYER)
-	, m_PlayerStatus(20.0f, 10.0f, 2.0f, 0.25f)
+	: m_PlayerStatus(20.0f, 10.0f, 2.0f, 0.25f)
 	, m_IsCharging(false)
 	, m_ChargeCnt(0.0f)
 	, m_ChargStacks(0.0f)
@@ -42,9 +41,9 @@ void Player::Init()
 
 	// 描画関係の初期化
 	{
-		const Assets& assets = RenderAssetsManager::GetInstance().GetAssets("Player");
+		const RenderAsset& assets = RenderAssetsContainer::GetInstance().GetAssets("Player");
 
-		m_MeshRenderer = assets.meshRenderer;
+		m_MeshRenderer = assets.mesh_renderer;
 
 		// シェーダオブジェクト生成
 		m_Shader = assets.shader;

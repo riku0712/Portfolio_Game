@@ -7,10 +7,6 @@ ObjectContainer::ObjectContainer()
 	m_free_index.reserve(10);
 }
 
-ObjectContainer::~ObjectContainer()
-{
-}
-
 // オブジェクト削除
 void ObjectContainer::DeleteObject(ObjectID id)
 {

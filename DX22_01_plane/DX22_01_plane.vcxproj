@@ -183,6 +183,7 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerFollowingCamera.cpp" />
     <ClCompile Include="RandomWalk.cpp" />
+    <ClCompile Include="RenderAssetsContainer.cpp" />
     <ClCompile Include="RenderAssetsManager.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="Zombie.cpp" />
@@ -277,6 +278,7 @@
     <ClInclude Include="AssimpPerse.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="ComponentBase.h" />
     <ClInclude Include="debug\DebugManager.h" />
     <ClInclude Include="debug\imgui\imconfig.h" />
     <ClInclude Include="debug\imgui\imgui.h" />
@@ -289,6 +291,7 @@
     <ClInclude Include="EnemyBreed.h" />
     <ClInclude Include="EnemyFactory.h" />
     <ClInclude Include="ObjectContainer.h" />
+    <ClInclude Include="RenderAssetsContainer.h" />
     <ClInclude Include="RenderAssetsManager.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyAction.h" />

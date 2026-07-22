@@ -12,7 +12,7 @@ class HPControl;
 
 // Enemyクラス
 // エネミーを作る際の基底クラス
-class Enemy : public Object
+class Enemy : public ObjectImpl<Enemy, ObjectType::ENEMY>
 {
 private:
 	std::unique_ptr<HPControl> m_HPControl;		// HP管理
@@ -36,7 +36,6 @@ private:
 	ObjectID m_playerID;
 
 public:
-	static constexpr ObjectType StaticType = ObjectType::ZOMBIE;
 	Enemy(EnemyBreed enemyBreed);
 	virtual ~Enemy();
 

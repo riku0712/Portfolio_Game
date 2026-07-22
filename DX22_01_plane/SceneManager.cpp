@@ -14,7 +14,8 @@ SceneManager::SceneManager()
 }
 SceneManager::~SceneManager()
 {
-
+	// カメラ削除（一旦）
+	m_current_scene.get()->GetCamera()->Uninit();
 }
 
 // シーン遷移を予約

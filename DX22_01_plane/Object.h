@@ -9,7 +9,7 @@
 enum class ObjectType
 {
 	PLAYER,
-	ZOMBIE,
+	ENEMY,
 	TEXTURE2D,
 	GROUND,
 };
@@ -28,6 +28,7 @@ protected:
 	// 死亡しているかどうか
 	bool m_IsDead = false;
 
+	// コンストラクタで型を保存
 	explicit Object(ObjectType type)
 		: m_type(type)
 	{
@@ -35,6 +36,18 @@ protected:
 
 public:
 	virtual ~Object() = default; // 仮想デストラクタ（※派生クラスのリソース解放のために必要）
+
+	template <typename T>
+	bool IsType() const 
+	{ 
+		return GetType() == T::StaticType;
+	}
+
+	template <typename T>
+	T* GetPointer()
+	{
+		return IsType<T>() ? static_cast<T*>(this) : nullptr;
+	}
 
 	ObjectType GetType() const
 	{
@@ -69,4 +82,15 @@ public:
 
 private:
 	ObjectType m_type;
+};
+
+// 型設定用
+template <typename Derived, ObjectType Type>
+class ObjectImpl : public Object
+{
+public:
+	static constexpr ObjectType StaticType = Type;
+
+protected:
+	ObjectImpl() : Object(Type) {}
 };
