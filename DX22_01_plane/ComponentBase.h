@@ -19,10 +19,11 @@ public:
 	ComponentBase(Object& owner) : m_owner(&owner) {}
 	virtual ~ComponentBase() = default;
 
-	virtual void Init() = 0;		// 初期化
-	virtual void Update() = 0;		// 更新
-	virtual void LateUpdate() = 0;	// Update完了後に更新
-	virtual void Uninit() = 0;		// 終了
+	virtual void Init() = 0;			// 初期化
+	virtual void Update() = 0;			// 更新
+	virtual void LateUpdate() = 0;		// Update完了後に更新
+	virtual void NonStopUpdate() = 0;	// 時間停止を受けない更新
+	virtual void Uninit() = 0;			// 終了
 
 protected:
 	// このコンポーネントの所有者を取得

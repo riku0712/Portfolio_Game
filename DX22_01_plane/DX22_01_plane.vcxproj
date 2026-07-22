@@ -186,6 +186,7 @@
     <ClCompile Include="RenderAssetsContainer.cpp" />
     <ClCompile Include="RenderAssetsManager.cpp" />
     <ClCompile Include="SceneManager.cpp" />
+    <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="Zombie.cpp" />
     <ClCompile Include="ScoreManager.cpp" />
     <ClCompile Include="TimeManager.cpp" />
@@ -291,6 +292,12 @@
     <ClInclude Include="EnemyBreed.h" />
     <ClInclude Include="EnemyFactory.h" />
     <ClInclude Include="ObjectContainer.h" />
+    <ClInclude Include="Object_kari.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="RenderAssetsContainer.h" />
     <ClInclude Include="RenderAssetsManager.h" />
     <ClInclude Include="Enemy.h" />
@@ -307,6 +314,7 @@
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="ScoreManager.h" />
     <ClInclude Include="Singleton.h" />
+    <ClInclude Include="SoundManager.h" />
     <ClInclude Include="TimeManager.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Ground.h">
