@@ -4,7 +4,7 @@
 #include "Ground.h"
 #include "Texture2D.h"
 #include "TimeManager.h"
-#include "sound.h"
+#include "SoundManager.h"
 #include "PlayerFollowingCamera.h"
 #include "EnemyFactory.h"
 #include "SceneManager.h"
@@ -40,9 +40,9 @@ void Stage1Scene::Init()
 
 	ObjectContainer::GetInstance().AddObject<Ground>();
 
-	Game::GetInstance().GetSound()->Play(STAGE_BGM);
-	Game::GetInstance().GetSound()->Play(HIGHSPEED_BGM);
-	Game::GetInstance().GetSound()->Stop(HIGHSPEED_BGM);
+	SoundManager::GetInstance().Play(STAGE_BGM);
+	SoundManager::GetInstance().Play(HIGHSPEED_BGM);
+	SoundManager::GetInstance().Stop(HIGHSPEED_BGM);
 
 	ObjectID id = ObjectContainer::GetInstance().AddObject<Texture2D>();
 	Texture2D* pt(ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id));
@@ -80,8 +80,8 @@ void Stage1Scene::Update()
 	// 制限時間の半分を過ぎたらBGMを変える
 	if (m_TimeCnt >= timeLimit * 0.5f)
 	{
-		Game::GetInstance().GetSound()->Stop(STAGE_BGM);
-		Game::GetInstance().GetSound()->Resume(HIGHSPEED_BGM);
+		SoundManager::GetInstance().Stop(STAGE_BGM);
+		SoundManager::GetInstance().Pause(HIGHSPEED_BGM);
 	}
 
 	Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);

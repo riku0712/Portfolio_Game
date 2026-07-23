@@ -413,6 +413,9 @@
     <ClInclude Include="SoundManager.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
+    <ClInclude Include="SoundData.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\common.hlsl">

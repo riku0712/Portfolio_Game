@@ -11,7 +11,7 @@
 #include "DrawingSetting.h"
 #include "RenderAssetsContainer.h"
 
-#include "sound.h"
+#include "SoundManager.h"
 #include "RandomWalk.h"
 #include "Player.h"
 
@@ -75,7 +75,7 @@ void Enemy::Update()
 	// プレイヤーと衝突したかどうか
 	if (IsHitPlayer())
 	{
-		Game::GetInstance().GetSound()->Play(HIT_SOUND);
+		SoundManager::GetInstance().Play(HIT_SOUND);
 		// 衝突していたらダメージを受ける
 		m_HPControl->Damage();
 		// 無敵状態開始
@@ -92,7 +92,7 @@ void Enemy::Update()
 	// 死亡したかどうかの判定
 	if (m_HPControl->IsDead())
 	{
-		Game::GetInstance().GetSound()->Play(DEAD_SOUND);
+		SoundManager::GetInstance().Play(DEAD_SOUND);
 		// 死亡
 		Dead();
 		// 行動を更新せずに終了

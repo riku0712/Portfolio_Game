@@ -23,15 +23,9 @@ public:
 	void Draw();	// 描画
 	void Uninit();	// 終了処理
 
-	// サウンド取得
-	Sound* GetSound() { return m_sound.get(); }
-
 private:
 	Game();
 	~Game();
-
-	// サウンド
-	std::unique_ptr<Sound> m_sound;
 
 	int m_Score;
 };

@@ -314,6 +314,7 @@
     <ClInclude Include="SceneManager.h" />
     <ClInclude Include="ScoreManager.h" />
     <ClInclude Include="Singleton.h" />
+    <ClInclude Include="SoundData.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="TimeManager.h" />
     <ClInclude Include="Game.h" />

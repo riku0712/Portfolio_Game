@@ -13,7 +13,6 @@
 
 // コンストラクタ
 Game::Game()
-	: m_sound(std::make_unique<Sound>())
 {
 }
 
@@ -26,8 +25,6 @@ void Game::Init()
 {
 	// 描画初期化
 	Renderer::Init();
-
-	m_sound.get()->Init();
 
 	// すべてのアセットをロード
 	RenderAssetsContainer::GetInstance().LoadAllAssets();
@@ -98,6 +95,4 @@ void Game::Uninit()
 	Input::GetInstance().Release();
 	// 描画終了
 	Renderer::Uninit();
-
-	m_sound.get()->Uninit();
 }

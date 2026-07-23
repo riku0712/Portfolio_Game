@@ -3,7 +3,7 @@
 #include "Input.h"
 #include "Texture2D.h"
 #include "ScoreManager.h"
-#include "sound.h"
+#include "SoundManager.h"
 #include "NoopCamera.h"
 #include "SceneManager.h"
 
@@ -25,13 +25,13 @@ void ResultScene::Init()
 	// カメラを設定
 	m_Cameras.emplace_back(std::make_unique<NoopCamera>());
 
-	Game::GetInstance().GetSound()->Stop(STAGE_BGM);
-	Game::GetInstance().GetSound()->Stop(HIT_SOUND);
-	Game::GetInstance().GetSound()->Stop(ENGINE_SOUND);
-	Game::GetInstance().GetSound()->Stop(ENGINE_SOUND_2);
-	Game::GetInstance().GetSound()->Stop(STOP_SOUND);
-	Game::GetInstance().GetSound()->Stop(DEAD_SOUND);
-	Game::GetInstance().GetSound()->Stop(HIGHSPEED_BGM);
+	SoundManager::GetInstance().Stop(STAGE_BGM);
+	SoundManager::GetInstance().Stop(HIT_SOUND);
+	SoundManager::GetInstance().Stop(ENGINE_SOUND);
+	SoundManager::GetInstance().Stop(ENGINE_SOUND_2);
+	SoundManager::GetInstance().Stop(STOP_SOUND);
+	SoundManager::GetInstance().Stop(DEAD_SOUND);
+	SoundManager::GetInstance().Stop(HIGHSPEED_BGM);
 
 	ObjectID id1 = ObjectContainer::GetInstance().AddObject<Texture2D>();
 	Texture2D* pt1 = ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id1);

@@ -8,7 +8,7 @@
 #include "PlayerSpeedManager.h"
 #include <algorithm>
 #include "Game.h"
-#include "sound.h"
+#include "SoundManager.h"
 #include "RenderAssetsContainer.h"
 
 #include "debug//DebugManager.h"
@@ -31,9 +31,9 @@ void Player::Init()
 	DebugManager::GetInstance().SetDebugTarget(&m_DashPower, "m_DashPower");
 	DebugManager::GetInstance().SetDebugTarget(&m_ChargeCnt, "m_ChargeCnt");
 
-	Game::GetInstance().GetSound()->Play(ENGINE_SOUND);
-	Game::GetInstance().GetSound()->Play(ENGINE_SOUND_2);
-	Game::GetInstance().GetSound()->Stop(ENGINE_SOUND_2);
+	SoundManager::GetInstance().Play(ENGINE_SOUND);
+	SoundManager::GetInstance().Play(ENGINE_SOUND_2);
+	SoundManager::GetInstance().Stop(ENGINE_SOUND_2);
 
 	// 当たり判定設定
 	m_BoxCollision.max = { 1.5f, 2.0f, 1.5f };
@@ -183,11 +183,11 @@ void Player::Charge()
 		// 最大チャージ量以上になったら溜めるのをやめる
 		if (m_ChargeCnt == 0)
 		{
-			Game::GetInstance().GetSound()->Play(STOP_SOUND);
+			SoundManager::GetInstance().Play(STOP_SOUND);
 			m_ChargeCnt = 1;
 		}
-		Game::GetInstance().GetSound()->Stop(ENGINE_SOUND_2);
-		Game::GetInstance().GetSound()->Stop(ENGINE_SOUND);
+		SoundManager::GetInstance().Stop(ENGINE_SOUND_2);
+		SoundManager::GetInstance().Stop(ENGINE_SOUND);
 		m_ChargeCnt += deltaTime;
 		if (m_ChargeCnt >= m_PlayerStatus.ChargeSpeed && m_ChargStacks < maxChargStackst)
 		{
@@ -199,7 +199,7 @@ void Player::Charge()
 	{
 		if (m_ChargeCnt > 0.0f)
 		{
-			Game::GetInstance().GetSound()->Resume(ENGINE_SOUND_2);
+			SoundManager::GetInstance().Pause(ENGINE_SOUND_2);
 			// チャージ量をダッシュ力に代入
 			m_DashPower = m_ChargStacks;
 
@@ -214,8 +214,8 @@ void Player::Charge()
 		{
 			if (m_IsDash)
 			{
- 				Game::GetInstance().GetSound()->Stop(ENGINE_SOUND_2);
-				Game::GetInstance().GetSound()->Resume(ENGINE_SOUND);
+ 				SoundManager::GetInstance().Stop(ENGINE_SOUND_2);
+				SoundManager::GetInstance().Pause(ENGINE_SOUND);
 			}
 			// ダッシュ終了
 			m_IsDash = false;

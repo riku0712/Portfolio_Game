@@ -1,64 +1,56 @@
 #pragma once
 #include <xaudio2.h>
-
-// ƒTƒEƒ“ƒhƒtƒ@ƒCƒ‹
-typedef enum
-{
-	STAGE_BGM = 0,		// ƒXƒe[ƒWBGM
-	HIT_SOUND = 1,			// ƒqƒbƒg‰¹
-	ENGINE_SOUND = 2,		// ƒGƒ“ƒWƒ“‰¹
-	ENGINE_SOUND_2 = 3,		// ƒGƒ“ƒWƒ“‰¹2
-	STOP_SOUND = 4,			// ƒXƒgƒbƒv‰¹
-	DEAD_SOUND = 5,			// €–S‰¹
-	HIGHSPEED_BGM = 6,		// ƒnƒCƒXƒs[ƒhBGM
-
-	SOUND_LABEL_MAX,
-} SOUND_LABEL;
+#include "SoundData.h"
 
 class Sound {
 private:
-	// ƒpƒ‰ƒ[ƒ^\‘¢‘Ì
-	typedef struct
+	// ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿æ§‹é€ ä½“
+	struct PARAM
 	{
-		LPCSTR filename;	// ‰¹ºƒtƒ@ƒCƒ‹‚Ü‚Å‚ÌƒpƒX‚ğİ’è
-		bool bLoop;			// true‚Åƒ‹[ƒvB’ÊíBGM‚ÍtureASE‚ÍfalseB
-	} PARAM;
+		LPCSTR filename;		// éŸ³å£°ãƒ•ã‚¡ã‚¤ãƒ«ã¾ã§ã®ãƒ‘ã‚¹ã‚’è¨­å®š
+		bool bLoop;				// trueã§ãƒ«ãƒ¼ãƒ—ã€‚é€šå¸¸BGMã¯tureã€SEã¯falseã€‚
+		float volume = 1.0f;	// éŸ³é‡
+	};
 
 	PARAM m_param[SOUND_LABEL_MAX] =
 	{
 		{"assets/BGM/maou_bgm_neorock83.wav", true},
+		{"assets/BGM/maou_bgm_neorock83_2.wav", true},
+
 		{"assets/sound/Hit-Punch08-1(High).wav", false},
 		{"assets/sound/SNES-Racing02-02(Engine_Loop).wav", true},
 		{"assets/sound/SNES-Racing02-02(Engine_Loop)2.wav", true},
 		{"assets/sound/SNES-Racing02-08(Slip).wav", false},
 		{"assets/sound/Samurai_shout1b.wav", false},
-		{"assets/BGM/maou_bgm_neorock83_2.wav", true},
 	};
 
 	IXAudio2* m_pXAudio2 = NULL;
 	IXAudio2MasteringVoice* m_pMasteringVoice = NULL;
-	IXAudio2SourceVoice* m_pSourceVoice[SOUND_LABEL_MAX];
-	WAVEFORMATEXTENSIBLE m_wfx[SOUND_LABEL_MAX]; // WAVƒtƒH[ƒ}ƒbƒg
+	IXAudio2SourceVoice* m_pSourceVoice[SOUND_LABEL_MAX] = {};
+	WAVEFORMATEXTENSIBLE m_wfx[SOUND_LABEL_MAX]; // WAVãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ
 	XAUDIO2_BUFFER m_buffer[SOUND_LABEL_MAX];
-	BYTE* m_DataBuffer[SOUND_LABEL_MAX];
+	BYTE* m_DataBuffer[SOUND_LABEL_MAX] = {};
 
 	HRESULT FindChunk(HANDLE, DWORD, DWORD&, DWORD&);
 	HRESULT ReadChunkData(HANDLE, void*, DWORD, DWORD);
 
 public:
-	// ƒQ[ƒ€ƒ‹[ƒvŠJn‘O‚ÉŒÄ‚Ño‚·ƒTƒEƒ“ƒh‚Ì‰Šú‰»ˆ—
+	// ã‚²ãƒ¼ãƒ ãƒ«ãƒ¼ãƒ—é–‹å§‹å‰ã«å‘¼ã³å‡ºã™ã‚µã‚¦ãƒ³ãƒ‰ã®åˆæœŸåŒ–å‡¦ç†
 	HRESULT Init(void);
 
-	// ƒQ[ƒ€ƒ‹[ƒvI—¹Œã‚ÉŒÄ‚Ño‚·ƒTƒEƒ“ƒh‚Ì‰ğ•úˆ—
+	// ã‚²ãƒ¼ãƒ ãƒ«ãƒ¼ãƒ—çµ‚äº†å¾Œã«å‘¼ã³å‡ºã™ã‚µã‚¦ãƒ³ãƒ‰ã®è§£æ”¾å‡¦ç†
 	void Uninit(void);
 
-	// ˆø”‚Åw’è‚µ‚½ƒTƒEƒ“ƒh‚ğÄ¶‚·‚é
+	// å¼•æ•°ã§æŒ‡å®šã—ãŸã‚µã‚¦ãƒ³ãƒ‰ã‚’å†ç”Ÿã™ã‚‹
 	void Play(SOUND_LABEL label);
 
-	// ˆø”‚Åw’è‚µ‚½ƒTƒEƒ“ƒh‚ğ’â~‚·‚é
+	// å¼•æ•°ã§æŒ‡å®šã—ãŸã‚µã‚¦ãƒ³ãƒ‰ã‚’åœæ­¢ã™ã‚‹
 	void Stop(SOUND_LABEL label);
 
-	// ˆø”‚Åw’è‚µ‚½ƒTƒEƒ“ƒh‚ÌÄ¶‚ğÄŠJ‚·‚é
+	// å¼•æ•°ã§æŒ‡å®šã—ãŸã‚µã‚¦ãƒ³ãƒ‰ã®éŸ³é‡ã‚’è¨­å®šã™ã‚‹
+	void SetVolume(SOUND_LABEL label, float volume);
+
+	// å¼•æ•°ã§æŒ‡å®šã—ãŸã‚µã‚¦ãƒ³ãƒ‰ã®å†ç”Ÿã‚’å†é–‹ã™ã‚‹
 	void Resume(SOUND_LABEL label);
 
 };

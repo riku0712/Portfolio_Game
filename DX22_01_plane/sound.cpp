@@ -17,7 +17,7 @@
 #define fourccDPDS 'sdpd'
 #endif
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 HRESULT Sound::Init()
 {
 	HRESULT hr;
@@ -27,25 +27,28 @@ HRESULT Sound::Init()
 	DWORD  dwChunkPosition;
 	DWORD  filetype;
 
-	// COM‚Ì‰Šú‰»
+	// COMã®åˆæœŸåŒ–
 	hr = CoInitializeEx(NULL, COINIT_MULTITHREADED);
-	if (FAILED(hr)) {
+	if (FAILED(hr)) 
+	{
 		CoUninitialize();
 		return -1;
 	}
 
 	/**** Create XAudio2 ****/
-	hr = XAudio2Create(&m_pXAudio2, 0);		// ‘æ“ñˆø”‚Í¤“®ìƒtƒ‰ƒO ƒfƒoƒbƒOƒ‚[ƒh‚Ìw’è(Œ»İ‚Í–¢g—p‚È‚Ì‚Å0‚É‚·‚é)
-	//hr=XAudio2Create(&g_pXAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR);		// ‘æOˆø”‚ÍAwindows‚Å‚Í–³‹
-	if (FAILED(hr)) {
+	hr = XAudio2Create(&m_pXAudio2, 0);		// ç¬¬äºŒå¼•æ•°ã¯ï½¤å‹•ä½œãƒ•ãƒ©ã‚° ãƒ‡ãƒãƒƒã‚°ãƒ¢ãƒ¼ãƒ‰ã®æŒ‡å®š(ç¾åœ¨ã¯æœªä½¿ç”¨ãªã®ã§0ã«ã™ã‚‹)
+	//hr=XAudio2Create(&g_pXAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR);		// ç¬¬ä¸‰å¼•æ•°ã¯ã€windowsã§ã¯ç„¡è¦–
+	if (FAILED(hr))
+	{
 		CoUninitialize();
 		return -1;
 	}
 
 	/**** Create Mastering Voice ****/
-	hr = m_pXAudio2->CreateMasteringVoice(&m_pMasteringVoice);			// ¡‰ñ‚Í‚o‚b‚ÌƒfƒtƒHƒ‹ƒgİ’è‚É”C‚¹‚Ä‚¢‚é
-	/*, XAUDIO2_DEFAULT_CHANNELS, XAUDIO2_DEFAULT_SAMPLERATE, 0, 0, NULL*/		// –{“–‚UŒÂ‚Ìˆø”‚ğ‚Á‚Ä‚¢‚é
-	if (FAILED(hr)) {
+	hr = m_pXAudio2->CreateMasteringVoice(&m_pMasteringVoice);			// ä»Šå›ã¯ï¼°ï¼£ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆè¨­å®šã«ä»»ã›ã¦ã„ã‚‹
+	/*, XAUDIO2_DEFAULT_CHANNELS, XAUDIO2_DEFAULT_SAMPLERATE, 0, 0, NULL*/		// æœ¬å½“ï¼–å€‹ã®å¼•æ•°ã‚’æŒã£ã¦ã„ã‚‹
+	if (FAILED(hr)) 
+	{
 		if (m_pXAudio2)	m_pXAudio2->Release();
 		CoUninitialize();
 		return -1;
@@ -81,7 +84,7 @@ HRESULT Sound::Init()
 
 		CloseHandle(hFile);
 
-		// 	ƒTƒuƒ~ƒbƒgƒ{ƒCƒX‚Å—˜—p‚·‚éƒTƒuƒ~ƒbƒgƒoƒbƒtƒ@‚Ìİ’è
+		// 	ã‚µãƒ–ãƒŸãƒƒãƒˆãƒœã‚¤ã‚¹ã§åˆ©ç”¨ã™ã‚‹ã‚µãƒ–ãƒŸãƒƒãƒˆãƒãƒƒãƒ•ã‚¡ã®è¨­å®š
 		m_buffer[i].AudioBytes = dwChunkSize;
 		m_buffer[i].pAudioData = m_DataBuffer[i];
 		m_buffer[i].Flags = XAUDIO2_END_OF_STREAM;
@@ -96,7 +99,7 @@ HRESULT Sound::Init()
 	return hr;
 }
 
-// ŠJ•úˆ—
+// é–‹æ”¾å‡¦ç†
 void Sound::Uninit(void)
 {
 	for (int i = 0; i < SOUND_LABEL_MAX; i++)
@@ -105,7 +108,7 @@ void Sound::Uninit(void)
 		{
 			m_pSourceVoice[i]->Stop(0);
 			m_pSourceVoice[i]->FlushSourceBuffers();
-			m_pSourceVoice[i]->DestroyVoice();			// ƒI[ƒfƒBƒIƒOƒ‰ƒt‚©‚çƒ\[ƒXƒ{ƒCƒX‚ğíœ
+			m_pSourceVoice[i]->DestroyVoice();			// ã‚ªãƒ¼ãƒ‡ã‚£ã‚ªã‚°ãƒ©ãƒ•ã‹ã‚‰ã‚½ãƒ¼ã‚¹ãƒœã‚¤ã‚¹ã‚’å‰Šé™¤
 			delete[]  m_DataBuffer[i];
 		}
 	}
@@ -114,34 +117,37 @@ void Sound::Uninit(void)
 
 	if (m_pXAudio2) m_pXAudio2->Release();
 
-	// COM‚Ì”jŠü
+	// COMã®ç ´æ£„
 	CoUninitialize();
 }
 
-// Ä¶
+// å†ç”Ÿ
 void Sound::Play(SOUND_LABEL label)
 {
 	IXAudio2SourceVoice*& pSV = m_pSourceVoice[(int)label];
-
-	if (pSV != nullptr)
+	if (pSV == nullptr)
 	{
-		pSV->DestroyVoice();
-		pSV = nullptr;
+		return;
 	}
 
-	// ƒ\[ƒXƒ{ƒCƒXì¬
-	m_pXAudio2->CreateSourceVoice(&pSV, &(m_wfx[(int)label].Format));
-	pSV->SubmitSourceBuffer(&(m_buffer[(int)label]));	// ƒ{ƒCƒXƒLƒ…[‚ÉV‚µ‚¢ƒI[ƒfƒBƒIƒoƒbƒtƒ@[‚ğ’Ç‰Á
+	// æ—¢å­˜ã®ã‚µã‚¦ãƒ³ãƒ‰ã‚’æ­¢ã‚ã¦ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
+	pSV->Stop();
+	pSV->FlushSourceBuffers();
 
-	// Ä¶
+	pSV->SetVolume(m_param[(int)label].volume);
+	pSV->SubmitSourceBuffer(&(m_buffer[(int)label]));
+
+	// å†ç”Ÿ
 	pSV->Start(0);
-
 }
 
-// ’â~
+// åœæ­¢
 void Sound::Stop(SOUND_LABEL label)
 {
-	if (m_pSourceVoice[(int)label] == NULL) return;
+	if (m_pSourceVoice[(int)label] == NULL)
+	{
+		return;
+	}
 
 	XAUDIO2_VOICE_STATE xa2state;
 	m_pSourceVoice[(int)label]->GetState(&xa2state);
@@ -151,45 +157,78 @@ void Sound::Stop(SOUND_LABEL label)
 	}
 }
 
-// ˆê’â~
+// éŸ³é‡è¨­å®š
+void Sound::SetVolume(SOUND_LABEL label, float volume)
+{
+	if (m_pSourceVoice[(int)label] == NULL) return;
+
+	m_param[(int)label].volume = volume;
+	m_pSourceVoice[(int)label]->SetVolume(volume);
+}
+
+// ä¸€æ™‚åœæ­¢
 void Sound::Resume(SOUND_LABEL label)
 {
+	if (m_pSourceVoice[(int)label] == NULL)
+	{
+		return;
+	}
+
 	IXAudio2SourceVoice*& pSV = m_pSourceVoice[(int)label];
 	pSV->Start();
 }
 
-// ƒ†[ƒeƒBƒŠƒeƒBŠÖ”ŒQ
+// ãƒ¦ãƒ¼ãƒ†ã‚£ãƒªãƒ†ã‚£é–¢æ•°ç¾¤
 HRESULT Sound::FindChunk(HANDLE hFile, DWORD fourcc, DWORD& dwChunkSize, DWORD& dwChunkDataPosition)
 {
 	HRESULT hr = S_OK;
 	if (INVALID_SET_FILE_POINTER == SetFilePointer(hFile, 0, NULL, FILE_BEGIN))
+	{
 		return HRESULT_FROM_WIN32(GetLastError());
+	}
+
 	DWORD dwChunkType;
 	DWORD dwChunkDataSize;
 	DWORD dwRIFFDataSize = 0;
 	DWORD dwFileType;
-	DWORD bytesRead = 0;
 	DWORD dwOffset = 0;
+
 	while (hr == S_OK)
 	{
 		DWORD dwRead;
 		if (0 == ReadFile(hFile, &dwChunkType, sizeof(DWORD), &dwRead, NULL))
+		{
 			hr = HRESULT_FROM_WIN32(GetLastError());
+		}
 		if (0 == ReadFile(hFile, &dwChunkDataSize, sizeof(DWORD), &dwRead, NULL))
+		{
 			hr = HRESULT_FROM_WIN32(GetLastError());
+		}
+		if (FAILED(hr))
+		{
+			break;
+		}
+
 		switch (dwChunkType)
 		{
 		case fourccRIFF:
 			dwRIFFDataSize = dwChunkDataSize;
 			dwChunkDataSize = 4;
 			if (0 == ReadFile(hFile, &dwFileType, sizeof(DWORD), &dwRead, NULL))
+			{
 				hr = HRESULT_FROM_WIN32(GetLastError());
+			}
 			break;
+
 		default:
-			if (INVALID_SET_FILE_POINTER == SetFilePointer(hFile, dwChunkDataSize, NULL, FILE_CURRENT))
+			if (INVALID_SET_FILE_POINTER 
+				== SetFilePointer(hFile, dwChunkDataSize, NULL, FILE_CURRENT))
+			{
 				return HRESULT_FROM_WIN32(GetLastError());
+			}
 		}
 		dwOffset += sizeof(DWORD) * 2;
+
 		if (dwChunkType == fourcc)
 		{
 			dwChunkSize = dwChunkDataSize;
@@ -197,7 +236,11 @@ HRESULT Sound::FindChunk(HANDLE hFile, DWORD fourcc, DWORD& dwChunkSize, DWORD& 
 			return S_OK;
 		}
 		dwOffset += dwChunkDataSize;
-		if (bytesRead >= dwRIFFDataSize) return S_FALSE;
+
+		if (dwOffset >= dwRIFFDataSize)
+		{
+			return S_FALSE;
+		}
 	}
 	return S_OK;
 }
@@ -206,9 +249,15 @@ HRESULT Sound::ReadChunkData(HANDLE hFile, void* buffer, DWORD buffersize, DWORD
 {
 	HRESULT hr = S_OK;
 	if (INVALID_SET_FILE_POINTER == SetFilePointer(hFile, bufferoffset, NULL, FILE_BEGIN))
+	{
 		return HRESULT_FROM_WIN32(GetLastError());
+	}
+
 	DWORD dwRead;
 	if (0 == ReadFile(hFile, buffer, buffersize, &dwRead, NULL))
+	{
 		hr = HRESULT_FROM_WIN32(GetLastError());
+	}
+
 	return hr;
 }
