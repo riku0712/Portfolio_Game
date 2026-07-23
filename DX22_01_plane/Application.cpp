@@ -1,4 +1,4 @@
-﻿#include <chrono>
+#include <chrono>
 #include <thread>
 #include "Application.h"
 #include "Window.h"
@@ -30,7 +30,8 @@ void Application::MainLoop()
 {
     MSG msg = {};
 
-    Game::GetInstance().Init(); // ゲーム初期化
+    Game game;
+    game.Init(); // ゲーム初期化
 
    // ゲームループ
    while (1)
@@ -55,15 +56,19 @@ void Application::MainLoop()
            bool IsProcessing = TimeManager::GetInstance().GetIsProcessing();
            if (IsProcessing)
            {
-               // 時間が停止しているならば、すべての更新を行わない（現状）
                bool IsTimeStop = TimeManager::GetInstance().IsTimeStop();
                if (!IsTimeStop)
                {
-                   Game::GetInstance().Update();    // ゲーム更新
+                   game.Update();       // ゲーム更新
                }
-               Game::GetInstance().Draw();      // ゲーム描画
+               game.NonStopUpdate();    // 時間停止の影響を受けない更新
+               if (!IsTimeStop)
+               {
+                   game.LateUpdate();   // ゲームの更新後に更新
+               }
+               game.Draw();      // ゲーム描画
            }
         }
     }
-   Game::GetInstance().Uninit();    // ゲーム終了処理
+   game.Uninit();    // ゲーム終了処理
 }

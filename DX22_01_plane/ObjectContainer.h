@@ -94,6 +94,7 @@ public:
 
 		// オブジェクトを生成し、初期化
 		object_slot.object = std::make_unique<T>(std::forward<Args>(args)...);
+		// ID保存しろーーー！！
 		object_slot.object->Init();
 
 		// オブジェクトのIDを返す

@@ -2,23 +2,10 @@
 #include "Renderer.h"
 #include "input.h"
 #include "debug//DebugManager.h"
-#include "Object.h"
-#include "Camera.h"
-#include "sound.h"
 #include "EnemyFactory.h"
-
 #include "RenderAssetsContainer.h"
 #include "ObjectContainer.h"
 #include "SceneManager.h"
-
-// コンストラクタ
-Game::Game()
-{
-}
-
-Game::~Game()
-{
-}
 
 // 初期化
 void Game::Init()
@@ -37,9 +24,9 @@ void Game::Update()
 {
 	// 入力更新
 	Input::GetInstance().Update();
+
 	// シーン更新
 	SceneManager::GetInstance().Update();
-	SceneManager::GetInstance().LateUpdate();
 
 	// オブジェクト更新	
 	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
@@ -48,6 +35,36 @@ void Game::Update()
 		if (o.object)
 		{
 			o.object->Update();
+		}
+	}
+}
+
+// Update完了後に更新
+void Game::LateUpdate()
+{
+	SceneManager::GetInstance().LateUpdate();
+	// オブジェクト更新	
+	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
+	for (auto& o : objects)
+	{
+		if (o.object)
+		{
+			//o.object->LateUpdate();
+		}
+	}
+}
+
+// 時間停止を受けない更新
+void Game::NonStopUpdate()
+{
+	SceneManager::GetInstance().NonStopUpdate();
+	// オブジェクト更新	
+	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
+	for (auto& o : objects)
+	{
+		if (o.object)
+		{
+			//o.object->NonStopUpdate();
 		}
 	}
 }

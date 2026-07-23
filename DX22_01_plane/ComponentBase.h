@@ -19,6 +19,12 @@ public:
 	ComponentBase(Object& owner) : m_owner(&owner) {}
 	virtual ~ComponentBase() = default;
 
+	// コピー、ムーブの禁止
+	ComponentBase(const ComponentBase&) = delete;
+	ComponentBase& operator=(const ComponentBase&) = delete;
+	ComponentBase(ComponentBase&&) = delete;
+	ComponentBase& operator=(ComponentBase&&) = delete;
+
 	virtual void Init() = 0;			// 初期化
 	virtual void Update() = 0;			// 更新
 	virtual void LateUpdate() = 0;		// Update完了後に更新
@@ -27,7 +33,7 @@ public:
 
 protected:
 	// このコンポーネントの所有者を取得
-	const Object& GetOwner() { return *m_owner; }
+	Object& GetOwner() { return *m_owner; }
 
 private:
 	Object* m_owner;	// このコンポーネントの所有者

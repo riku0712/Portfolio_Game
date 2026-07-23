@@ -36,12 +36,25 @@ void SceneManager::Update()
 // Update完了後に更新
 void SceneManager::LateUpdate()
 {
+	m_current_scene->Update();
+
+	// カメラ更新（一旦）
+	m_current_scene.get()->GetCamera()->Update();
 
 	// シーンが予約されているならシーン遷移を行う
 	if (m_next_scene.has_value())
 	{
 		LoadScene();
 	}
+}
+
+// 時間停止を受けない更新
+void SceneManager::NonStopUpdate()
+{
+	m_current_scene->Update();
+
+	// カメラ更新（一旦）
+	m_current_scene.get()->GetCamera()->Update();
 }
 
 Camera* SceneManager::GetCamera()

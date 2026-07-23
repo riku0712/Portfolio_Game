@@ -280,6 +280,7 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="ComponentBase.h" />
+    <ClInclude Include="C_Transform.h" />
     <ClInclude Include="debug\DebugManager.h" />
     <ClInclude Include="debug\imgui\imconfig.h" />
     <ClInclude Include="debug\imgui\imgui.h" />

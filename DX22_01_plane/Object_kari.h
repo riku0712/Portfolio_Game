@@ -1,4 +1,6 @@
 #pragma once
+#include <iostream>
+#include "ComponentBase.h"
 
 //
 // オブジェクト基礎クラス
@@ -10,6 +12,7 @@
 // ・オブジェクトのライフサイクルを定義する。
 // ・オブジェクトの型を判別できる。
 // ・型安全なダウンキャストを提供する。
+// ・コンポーネントを持つ。
 
 // 注意点
 // ・派生クラスは「ObjectInputter<ObjectType::対応する型>」を継承すること。
@@ -40,11 +43,15 @@ enum class ObjectType
 	UI_SCORE,
 };
 
+// オブジェクトのID
+struct ObjectID
+{
+	uint32_t index{};		// ID番号
+	uint32_t generation{};	// 再利用された回数
+};
+
 class Object 
 {
-protected:
-	explicit Object(ObjectType type) : m_type(type) {}
-
 public:
 	virtual ~Object() = default;
 
@@ -81,7 +88,11 @@ public:
 	virtual void NonStopUpdate() = 0;	// 時間停止を受けない更新
 	virtual void Uninit() = 0;			// 終了
 
+protected:
+	explicit Object(ObjectType type, ObjectID id) : m_type(type), m_id(id) {}
+
 private:
+	ObjectID m_id;		// このオブジェクトのID
 	ObjectType m_type;	// 型名
 };
 
@@ -93,5 +104,5 @@ public:
 	static constexpr ObjectType Type = type;
 
 protected:
-	ObjectInputter() : Object(type) {}
+	explicit ObjectInputter(ObjectID id) : Object(type, id) {}
 };

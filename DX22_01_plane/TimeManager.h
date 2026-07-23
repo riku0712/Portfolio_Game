@@ -1,56 +1,51 @@
 #pragma once
-// TimeManagerƒNƒ‰ƒX
-// ŠÔŠÖŒW‚Ìˆ—‚ğŠÇ—‚·‚é
+#include "Singleton.h"
+
+// TimeManagerã‚¯ãƒ©ã‚¹
+// æ™‚é–“é–¢ä¿‚ã®å‡¦ç†ã‚’ç®¡ç†ã™ã‚‹
 class TimeManager
 {
+	SINGLETON(TimeManager)
 public:
-	TimeManager(const TimeManager&) = delete;
-	TimeManager& operator=(const TimeManager&) = delete;
-	static TimeManager& GetInstance()
-	{
-		static TimeManager instance;
-		return instance;
-	}
-
-	void Run();	// ŠÔŠÖŒWˆ—
-	void TimeStop(bool IsStop);	// ŠÔ‚ğ’â~‚³‚¹‚é
-	// ŠÔ‚ª’â~‚µ‚Ä‚¢‚é‚©‚Ç‚¤‚©
+	void Run();	// æ™‚é–“é–¢ä¿‚å‡¦ç†
+	void TimeStop(bool IsStop);	// æ™‚é–“ã‚’åœæ­¢ã•ã›ã‚‹
+	// æ™‚é–“ãŒåœæ­¢ã—ã¦ã„ã‚‹ã‹ã©ã†ã‹
 	bool IsTimeStop() const { return m_IsTimeStop; }
 
-	double GetDeltaTime() const { return m_DeltaTime; }		// ƒfƒ‹ƒ^ƒ^ƒCƒ€æ“¾
-	int GetFPS() const { return m_Fps; }					// FPSæ“¾
-	double GetElapsedTime() const { return m_ElapsedTime; }	// Œo‰ßŠÔæ“¾
+	double GetDeltaTime() const { return m_DeltaTime; }		// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ å–å¾—
+	int GetFPS() const { return m_Fps; }					// FPSå–å¾—
+	double GetElapsedTime() const { return m_ElapsedTime; }	// çµŒéæ™‚é–“å–å¾—
 	bool GetIsProcessing() const { return m_IsProcessing; }
 
 private:
 	TimeManager();
 
 	LARGE_INTEGER m_LiWork;
-	long long m_Frequency;	// ‚Ç‚ê‚­‚ç‚¢×‚©‚­ŠÔ‚ğƒJƒEƒ“ƒg‚·‚é‚©
-	long long m_OldCount;	// ‘O‚ÌƒtƒŒ[ƒ€‚ÌŠÔ
-	long long m_NowCount;	// ¡‚ÌƒtƒŒ[ƒ€‚ÌŠÔ
+	long long m_Frequency;	// ã©ã‚Œãã‚‰ã„ç´°ã‹ãæ™‚é–“ã‚’ã‚«ã‚¦ãƒ³ãƒˆã™ã‚‹ã‹
+	long long m_OldCount;	// å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ™‚é–“
+	long long m_NowCount;	// ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã®æ™‚é–“
 
-	// ƒfƒ‹ƒ^ƒ^ƒCƒ€‚ÌÅ‘åXVŠÔ
-	// ‚Ç‚ê‚¾‚¯’x‚ê‚Ä‚à‚±‚±‚Åİ’è‚³‚ê‚½•b”•ª‚µ‚©XV‚µ‚È‚¢
+	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ ã®æœ€å¤§æ›´æ–°æ™‚é–“
+	// ã©ã‚Œã ã‘é…ã‚Œã¦ã‚‚ã“ã“ã§è¨­å®šã•ã‚ŒãŸç§’æ•°åˆ†ã—ã‹æ›´æ–°ã—ãªã„
 	const double m_MaxDeltaTime;
-	// ƒfƒ‹ƒ^ƒ^ƒCƒ€(‘O‚ÌƒtƒŒ[ƒ€‚©‚ç¡‚ÌƒtƒŒ[ƒ€‚Ü‚Å‚ÌŒo‰ßŠÔi•bj)
+	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ (å‰ã®ãƒ•ãƒ¬ãƒ¼ãƒ ã‹ã‚‰ä»Šã®ãƒ•ãƒ¬ãƒ¼ãƒ ã¾ã§ã®çµŒéæ™‚é–“ï¼ˆç§’ï¼‰)
 	double m_DeltaTime;
 
-	// FPS‘ª’è—p•Ï”
+	// FPSæ¸¬å®šç”¨å¤‰æ•°
 	int m_FpsCounter;
-	UINT64 m_OldTick;	// ‘O‰ñŒv‘ª‚ÌŠÔ
-	UINT64 m_NowTick;	// ¡‰ñŒv‘ª‚ÌŠÔ
+	UINT64 m_OldTick;	// å‰å›è¨ˆæ¸¬æ™‚ã®æ™‚é–“
+	UINT64 m_NowTick;	// ä»Šå›è¨ˆæ¸¬æ™‚ã®æ™‚é–“
 
-	// FPS‚ÌŒÅ’è’l
+	// FPSã®å›ºå®šå€¤
 	const int m_FixedFps;
-	// Œ»İ‚ÌFPS
+	// ç¾åœ¨ã®FPS
 	int m_Fps;
 
-	// ƒQ[ƒ€‚ğŠJn‚µ‚Ä‚©‚ç‚ÌŒo‰ßŠÔ
+	// ã‚²ãƒ¼ãƒ ã‚’é–‹å§‹ã—ã¦ã‹ã‚‰ã®çµŒéæ™‚é–“
 	double m_ElapsedTime;	
 
-	// ŠÔ‚ğ’â~‚³‚¹‚é‚©‚Ç‚¤‚©
+	// æ™‚é–“ã‚’åœæ­¢ã•ã›ã‚‹ã‹ã©ã†ã‹
 	bool m_IsTimeStop;
-	// ƒQ[ƒ€‚Ìˆ—‚ğs‚¤‚©‚Ç‚¤‚©
+	// ã‚²ãƒ¼ãƒ ã®å‡¦ç†ã‚’è¡Œã†ã‹ã©ã†ã‹
 	bool m_IsProcessing;
 };

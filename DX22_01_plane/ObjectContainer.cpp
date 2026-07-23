@@ -1,5 +1,4 @@
 #include "ObjectContainer.h"
-#include "Object.h"
 
 ObjectContainer::ObjectContainer()
 {
