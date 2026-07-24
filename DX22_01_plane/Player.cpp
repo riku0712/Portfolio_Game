@@ -72,8 +72,8 @@ void Player::Update()
 	// 範囲外に出たら死亡（ゲームオーバー）
 	constexpr float posX_limit = 75.0f;
 	constexpr float posZ_limit = 75.0f;
-	const float posX = m_Transform.pos.x;
-	const float posZ = m_Transform.pos.z;
+	const float posX = m_Transform.position.x;
+	const float posZ = m_Transform.position.z;
 	if (posX > posX_limit - 5.0f || posX < -posX_limit || posZ > posZ_limit || posZ < -posZ_limit + 5.0f)
 	{
 		m_IsDead = true;
@@ -108,7 +108,7 @@ void Player::GoForward()
 	const float acceleration = m_PlayerStatus.AccelerationPower * m_DashPower;
 
 	// 左右
-	const float yaw = m_Transform.rot.y;
+	const float yaw = m_Transform.rotation.y;
 	const float dirX = std::sin(yaw);
 	const float dirZ = std::cos(yaw);
 
@@ -145,8 +145,8 @@ void Player::GoForward()
 	}
 
 	// プレイヤーの向いている方向に前進
-	m_Transform.pos.x -= dirX * step;
-	m_Transform.pos.z -= dirZ * step;
+	m_Transform.position.x -= dirX * step;
+	m_Transform.position.z -= dirZ * step;
 }
 
 // 旋回
@@ -159,11 +159,11 @@ void Player::Turning()
 
 	if (Input::GetInstance().GetKeyPress(VK_A) || Input::GetInstance().GetKeyPress(VK_LEFT))
 	{
-		m_Transform.rot.y -= TurningSpeed * deltaTime;
+		m_Transform.rotation.y -= TurningSpeed * deltaTime;
 	}
 	if (Input::GetInstance().GetKeyPress(VK_D) || Input::GetInstance().GetKeyPress(VK_RIGHT))
 	{
-		m_Transform.rot.y += TurningSpeed * deltaTime;
+		m_Transform.rotation.y += TurningSpeed * deltaTime;
 	}
 }
 

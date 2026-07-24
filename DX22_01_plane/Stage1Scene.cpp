@@ -34,7 +34,7 @@ void Stage1Scene::Init()
 
 
 	m_playerID = ObjectContainer::GetInstance().AddObject<Player>();
-	Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);
+	Player* player = ObjectContainer::GetInstance().GetObjectByID<Player>(m_playerID);
 	// プレイヤーの初期位置
 	player->SetPosition({ 0.0f, 3.75f, 0.0f });
 
@@ -45,7 +45,7 @@ void Stage1Scene::Init()
 	SoundManager::GetInstance().Stop(HIGHSPEED_BGM);
 
 	ObjectID id = ObjectContainer::GetInstance().AddObject<Texture2D>();
-	Texture2D* pt(ObjectContainer::GetInstance().GetObjectPtr<Texture2D>(id));
+	Texture2D* pt(ObjectContainer::GetInstance().GetObjectByID<Texture2D>(id));
 	pt->SetTexture("assets/texture/Text.png");
 	pt->SetPosition(370.0f, -320.0f, 0.0f);
 	pt->SetRotation(0.0f, 0.0f, 0.0f);
@@ -69,7 +69,7 @@ void Stage1Scene::Update()
 	{
 		EnemyBreed enemyBreed(EnemyFactory::GetInstance().GetEnemyBreed("zako"));
 		m_enemyIDs.emplace_back(ObjectContainer::GetInstance().AddObject<Enemy>(enemyBreed));
-		Enemy* enemy = ObjectContainer::GetInstance().GetObjectPtr<Enemy>(m_enemyIDs.back());
+		Enemy* enemy = ObjectContainer::GetInstance().GetObjectByID<Enemy>(m_enemyIDs.back());
 		enemy->SetPosition({ 0.0f, 3.75f, 0.0f });
 		enemy->SetPlayerID(m_playerID);
 		m_SpawnCnt = 0.0f;
@@ -84,7 +84,7 @@ void Stage1Scene::Update()
 		SoundManager::GetInstance().Pause(HIGHSPEED_BGM);
 	}
 
-	Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);
+	Player* player = ObjectContainer::GetInstance().GetObjectByID<Player>(m_playerID);
 	// プレイヤーが死亡するか制限時間が過ぎたらリザルトシーンへ
 	if (player->GetIsDead() || m_TimeCnt >= timeLimit)
 	{
@@ -96,7 +96,7 @@ void Stage1Scene::Update()
 	// 死亡している敵を削除
 	for (int i = 0; i < m_enemyIDs.size();)
 	{
-		auto* enemy = ObjectContainer::GetInstance().GetObjectPtr<Enemy>(m_enemyIDs[i]);
+		auto* enemy = ObjectContainer::GetInstance().GetObjectByID<Enemy>(m_enemyIDs[i]);
 		// 敵が存在しており、その敵が死亡しているならば削除
 		if (enemy && enemy->GetIsDead())
 		{

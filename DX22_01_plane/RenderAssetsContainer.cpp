@@ -66,6 +66,18 @@ void RenderAssetsContainer::LoadAllAssets()
 }
 
 // アセット取得
+RenderAsset& RenderAssetsContainer::GetAssets(const std::string& name)
+{
+	auto asset = m_assets_map.find(name);
+	if (asset == m_assets_map.end())
+	{
+		// m_asset_mapに存在しない描画用アセットが取得されたなら、エラーを出す
+		const std::string errorMessage = "Assets not found " + name;
+		MessageBoxA(NULL, errorMessage.c_str(), "Error", MB_OK);
+		std::abort();	// 強制停止（現状はこのように処理）
+	}
+	return asset->second;
+}
 const RenderAsset& RenderAssetsContainer::GetAssets(const std::string& name) const
 {
 	auto asset = m_assets_map.find(name);

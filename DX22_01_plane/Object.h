@@ -1,6 +1,6 @@
 #pragma once
 #include "Camera.h"
-#include "Transform.h"
+#include "C_Transform.h"
 #include "Shader.h"
 #include "Renderer.h"
 #include "TimeManager.h"
@@ -60,19 +60,19 @@ public:
 	virtual void Uninit() = 0;
 
 	// 位置取得
-	DirectX::SimpleMath::Vector3 GetPosition() const { return m_Transform.pos; }
+	DirectX::SimpleMath::Vector3 GetPosition() const { return m_Transform.position; }
 	// 位置入力
-	void SetPosition(DirectX::SimpleMath::Vector3 pos) { m_Transform.pos = pos; }
+	void SetPosition(DirectX::SimpleMath::Vector3 pos) { m_Transform.position = pos; }
 
 	// 回転取得
-	DirectX::SimpleMath::Vector3 GetRotation() const { return m_Transform.rot; }
+	DirectX::SimpleMath::Vector3 GetRotation() const { return m_Transform.rotation; }
 	// 回転入力
-	void SetRotation(DirectX::SimpleMath::Vector3 rot) { m_Transform.rot = rot; }
+	void SetRotation(DirectX::SimpleMath::Vector3 rot) { m_Transform.rotation = rot; }
 
 	// 大きさ取得
-	DirectX::SimpleMath::Vector3 GetScale() const { return m_Transform.sca; }
+	DirectX::SimpleMath::Vector3 GetScale() const { return m_Transform.scale; }
 	// 大きさ入力
-	void SetScale(DirectX::SimpleMath::Vector3 sca) { m_Transform.sca = sca; }
+	void SetScale(DirectX::SimpleMath::Vector3 sca) { m_Transform.scale = sca; }
 
 	// 当たり判定取得
 	Collision::AABB GetBoxCollision() const { return m_BoxCollision; }

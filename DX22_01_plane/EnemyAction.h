@@ -1,32 +1,32 @@
 #pragma once
-#include "Transform.h"
+#include "C_Transform.h"
 
-// EnemyActionƒNƒ‰ƒX
-// ƒGƒlƒ~[‚Ìs“®‚ğŠÇ—‚·‚éŠî’êƒNƒ‰ƒX
+// EnemyActionã‚¯ãƒ©ã‚¹
+// ã‚¨ãƒãƒŸãƒ¼ã®è¡Œå‹•ã‚’ç®¡ç†ã™ã‚‹åŸºåº•ã‚¯ãƒ©ã‚¹
 class EnemyAction
 {
 private:
-	Transform& m_TargetTransform;	// ‘ÎÛ‚Ìƒgƒ‰ƒ“ƒXƒtƒH[ƒ€
+	Transform& m_TargetTransform;	// å¯¾è±¡ã®ãƒˆãƒ©ãƒ³ã‚¹ãƒ•ã‚©ãƒ¼ãƒ 
 
 protected:
-	// ˆÊ’uæ“¾
-	DirectX::SimpleMath::Vector3 GetTargetPosition() const { return m_TargetTransform.pos; }
-	// ˆÊ’u“ü—Í
-	void SetTargetPosition(DirectX::SimpleMath::Vector3 pos) { m_TargetTransform.pos = pos; }
+	// ä½ç½®å–å¾—
+	DirectX::SimpleMath::Vector3 GetTargetPosition() const { return m_TargetTransform.position; }
+	// ä½ç½®å…¥åŠ›
+	void SetTargetPosition(DirectX::SimpleMath::Vector3 pos) { m_TargetTransform.position = pos; }
 
-	// ‰ñ“]æ“¾
-	DirectX::SimpleMath::Vector3 GetTargetRotation() const { return m_TargetTransform.rot; }
-	// ‰ñ“]“ü—Í
-	void SetTargetRotation(DirectX::SimpleMath::Vector3 rot) { m_TargetTransform.rot = rot; }
+	// å›è»¢å–å¾—
+	DirectX::SimpleMath::Vector3 GetTargetRotation() const { return m_TargetTransform.rotation; }
+	// å›è»¢å…¥åŠ›
+	void SetTargetRotation(DirectX::SimpleMath::Vector3 rot) { m_TargetTransform.rotation = rot; }
 
-	// ‘å‚«‚³æ“¾
-	DirectX::SimpleMath::Vector3 GetTargetScale() const { return m_TargetTransform.sca; }
-	// ‘å‚«‚³“ü—Í
-	void SetTargetScale(DirectX::SimpleMath::Vector3 sca) { m_TargetTransform.sca = sca; }
+	// å¤§ãã•å–å¾—
+	DirectX::SimpleMath::Vector3 GetTargetScale() const { return m_TargetTransform.scale; }
+	// å¤§ãã•å…¥åŠ›
+	void SetTargetScale(DirectX::SimpleMath::Vector3 sca) { m_TargetTransform.scale = sca; }
 
 public:
 	EnemyAction(Transform& targetTransform);
-	virtual ~EnemyAction() {}; // ‰¼‘zƒfƒXƒgƒ‰ƒNƒ^
+	virtual ~EnemyAction() {}; // ä»®æƒ³ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
-	virtual void Update() = 0;	// XV
+	virtual void Update() = 0;	// æ›´æ–°
 };

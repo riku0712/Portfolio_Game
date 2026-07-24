@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include <unordered_map>
 #include "ComponentBase.h"
 
 //
@@ -65,35 +66,88 @@ public:
 	// 指定の型として取得
 	// もし、型が違えばnullptrを返す
 	template <typename T>
-	T* TryGetAs()
+	T* GetAs()
 	{
 		return IsType<T>() ? static_cast<T*>(this) : nullptr;
 	}
-
 	template <typename T>
-	const T* TryGetAs() const
+	const T* GetAs() const
 	{
 		return IsType<T>() ? static_cast<const T*>(this) : nullptr;
 	}
 
-	// 型を取得
+	// コンポーネント取得
+	template <typename T>
+	T* GetComponent()
+	{
+		auto it = m_components.find(T::Type);
+		if (it == m_components.end())
+		{
+			return nullptr;
+		}
+		return static_cast<T*>(it->second.get());
+	}
+	template <typename T>
+	const T* GetComponent() const
+	{
+		auto it = m_components.find(T::Type);
+		if (it == m_components.end())
+		{
+			return nullptr;
+		}
+		return static_cast<const T*>(it->second.get());
+	}
+
+	// 型取得
 	ObjectType GetType() const
 	{
 		return m_type;
 	}
 
-	virtual void Init() = 0;			// 初期化
-	virtual void Update() = 0;			// 更新
-	virtual void LateUpdate() = 0;		// Update完了後に更新
-	virtual void NonStopUpdate() = 0;	// 時間停止を受けない更新
-	virtual void Uninit() = 0;			// 終了
+	// このオブジェクトのIDを取得
+	const ObjectID& GetID() const { return m_id; }
+
+	void Init();			// 初期化
+	void Update();			// 更新
+	void LateUpdate();		// Update完了後に更新
+	void NonStopUpdate();	// 時間停止を受けない更新
+	void Uninit();			// 終了
 
 protected:
+	virtual void UniqueInit() = 0;				// オブジェクトごとの初期化
+	virtual void UniqueUpdate() = 0;			// オブジェクトごとの更新
+	virtual void UniqueLateUpdate() = 0;		// オブジェクトごとのUpdate完了後に更新
+	virtual void UniqueNonStopUpdate() = 0;		// オブジェクトごとの時間停止を受けない更新
+	virtual void UniqueUninit() = 0;			// オブジェクトごとの終了
+
 	explicit Object(ObjectType type, ObjectID id) : m_type(type), m_id(id) {}
+
+	// コンポーネント追加
+	// 既に同じ型のコンポーネントが存在する場合は追加せず、nullptrを返す
+	template <typename T>
+	T* AddComponent()
+	{
+		// TがComponentBaseを継承しているか確認（そうでなければコンパイルエラー）
+		static_assert(std::is_base_of<ComponentBase, T>::value, "T must derive from ComponentBase");
+
+		// 既に同種のコンポーネントが存在するかどうか
+		if (m_components.find(T::Type) != m_components.end())
+		{
+			return nullptr;
+		}
+
+		auto component = std::make_unique<T>(*this);	// このオブジェクトを所有者に設定
+		T* p_component = component.get();
+		m_components.emplace(T::Type, std::move(component));
+		return p_component;
+	}
 
 private:
 	ObjectID m_id;		// このオブジェクトのID
 	ObjectType m_type;	// 型名
+
+	// このオブジェクトに含まれるコンポーネント
+	std::unordered_map<ComponentType, std::unique_ptr<ComponentBase>> m_components;
 };
 
 // 型設定用

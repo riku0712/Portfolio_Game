@@ -10,13 +10,19 @@
 // ・コンポーネントのライフサイクルを定義する。
 // ・所有者のオブジェクトへのアクセスを提供する。
 
+// コンポーネントの型
+enum class ComponentType
+{
+	TRANSFORM,
+	DRAW,
+};
+
 // 前方宣言
 class Object;
 
 class ComponentBase
 {
 public:
-	ComponentBase(Object& owner) : m_owner(&owner) {}
 	virtual ~ComponentBase() = default;
 
 	// コピー、ムーブの禁止
@@ -31,10 +37,28 @@ public:
 	virtual void NonStopUpdate() = 0;	// 時間停止を受けない更新
 	virtual void Uninit() = 0;			// 終了
 
+	// 型取得
+	ComponentType GetType() const { return m_type; }
+
 protected:
+	explicit ComponentBase(ComponentType type, Object& owner) : m_type(type), m_owner(&owner) {}
+
 	// このコンポーネントの所有者を取得
 	Object& GetOwner() { return *m_owner; }
 
 private:
-	Object* m_owner;	// このコンポーネントの所有者
+	Object* m_owner;		// このコンポーネントの所有者
+	ComponentType m_type;	// 型名
+
+};
+
+// 型設定用
+template <ComponentType type>
+class ComponentInputter : public ComponentBase
+{
+public:
+	static constexpr ComponentType Type = type;
+
+protected:
+	explicit ComponentInputter(Object& owner) : ComponentBase(type, owner) {}
 };

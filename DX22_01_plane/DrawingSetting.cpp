@@ -7,68 +7,68 @@
 
 namespace drawingSetting
 {
-	// ƒXƒ^ƒeƒBƒbƒNƒƒbƒVƒ…İ’è
+	// ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯ãƒ¡ãƒƒã‚·ãƒ¥è¨­å®š
 	StaticMesh SetStaticMesh(std::u8string modelFile, std::string texDirectory)
 	{
-		// ƒƒbƒVƒ…“Ç‚İ‚İ
+		// ãƒ¡ãƒƒã‚·ãƒ¥èª­ã¿è¾¼ã¿
 		StaticMesh staticmesh;
 
-		//Mesh‚ğ“Ç‚İ‚Ş
+		//Meshã‚’èª­ã¿è¾¼ã‚€
 		std::string tmpStr1(reinterpret_cast<const char*>(modelFile.c_str()), modelFile.size());
 		staticmesh.Load(tmpStr1, texDirectory);
 		return staticmesh;
 	}
 
-	// ƒ}ƒeƒŠƒAƒ‹İ’è
+	// ãƒãƒ†ãƒªã‚¢ãƒ«è¨­å®š
 	void SetMaterial(std::vector<std::shared_ptr<Material>>& materials, StaticMesh& staticmesh)
 	{
-		// ƒ}ƒeƒŠƒAƒ‹î•ñæ“¾	
+		// ãƒãƒ†ãƒªã‚¢ãƒ«æƒ…å ±å–å¾—	
 		std::vector<MATERIAL> mesh_materials = staticmesh.GetMaterials();
 
-		// ƒ}ƒeƒŠƒAƒ‹”•ªƒ‹[ƒv
+		// ãƒãƒ†ãƒªã‚¢ãƒ«æ•°åˆ†ãƒ«ãƒ¼ãƒ—
 		for (int i = 0; i < mesh_materials.size(); i++)
 		{
-			// ƒ}ƒeƒŠƒAƒ‹ƒIƒuƒWƒFƒNƒg¶¬
+			// ãƒãƒ†ãƒªã‚¢ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
 			std::unique_ptr<Material> m = std::make_unique<Material>();
 
-			// ƒ}ƒeƒŠƒAƒ‹î•ñ‚ğƒZƒbƒg
+			// ãƒãƒ†ãƒªã‚¢ãƒ«æƒ…å ±ã‚’ã‚»ãƒƒãƒˆ
 			m->Create(mesh_materials[i]);
 
-			// ƒ}ƒeƒŠƒAƒ‹ƒIƒuƒWƒFƒNƒg‚ğ”z—ñ‚É’Ç‰Á
+			// ãƒãƒ†ãƒªã‚¢ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’é…åˆ—ã«è¿½åŠ 
 			materials.push_back(std::move(m));
 		}
 	}
 
-	// 3D•`‰æ
+	// 3Dæç”»
 	void DrawMesh3D(RenderContext* renderContext, MeshDrawData meshDrawData)
 	{
-		// 3D•`‰æ
+		// 3Dæç”»
 		renderContext->cam->SetCamera(CameraType::_3D);
 
 		Transform transform = meshDrawData.transform;
 
-		// SRTî•ñì¬
-		Matrix r = Matrix::CreateFromYawPitchRoll(transform.rot.y, transform.rot.x, transform.rot.z);
-		Matrix t = Matrix::CreateTranslation(transform.pos.x, transform.pos.y, transform.pos.z);
-		Matrix s = Matrix::CreateScale(transform.sca.x, transform.sca.y, transform.sca.z);
+		// SRTæƒ…å ±ä½œæˆ
+		Matrix r = Matrix::CreateFromYawPitchRoll(transform.rotation.y, transform.rotation.x, transform.rotation.z);
+		Matrix t = Matrix::CreateTranslation(transform.position.x, transform.position.y, transform.position.z);
+		Matrix s = Matrix::CreateScale(transform.scale.x, transform.scale.y, transform.scale.z);
 
 		Matrix worldmtx;
 		worldmtx = s * r * t;
-		Renderer::SetWorldMatrix(&worldmtx); // GPU‚ÉƒZƒbƒg
+		Renderer::SetWorldMatrix(&worldmtx); // GPUã«ã‚»ãƒƒãƒˆ
 
 		renderContext->shader->SetGPU();
 
-		// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@E’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
+		// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 		renderContext->meshRenderer->BeforeDraw();
 
 		std::vector<SUBSET>& subsets = *meshDrawData.subsets;
 		std::vector<std::shared_ptr<Material>>& materials = *meshDrawData.materials;
 		std::vector<std::shared_ptr<Texture>>& textures = *meshDrawData.textures;
 
-		//ƒ}ƒeƒŠƒAƒ‹”•ªƒ‹[ƒv 
+		//ãƒãƒ†ãƒªã‚¢ãƒ«æ•°åˆ†ãƒ«ãƒ¼ãƒ— 
 		for (int i = 0; i < subsets.size(); ++i)
 		{
-			// ƒ}ƒeƒŠƒAƒ‹‚ğƒZƒbƒg(ƒTƒuƒZƒbƒgî•ñ‚Ì’†‚É‚ ‚éƒ}ƒeƒŠƒAƒ‹ƒCƒ“ƒfƒbƒNƒX‚ğg—p)
+			// ãƒãƒ†ãƒªã‚¢ãƒ«ã‚’ã‚»ãƒƒãƒˆ(ã‚µãƒ–ã‚»ãƒƒãƒˆæƒ…å ±ã®ä¸­ã«ã‚ã‚‹ãƒãƒ†ãƒªã‚¢ãƒ«ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã‚’ä½¿ç”¨)
 			materials[subsets[i].MaterialIdx]->SetGPU();
 
 			if (materials[subsets[i].MaterialIdx]->isTextureEnable())
@@ -77,9 +77,9 @@ namespace drawingSetting
 			}
 
 			renderContext->meshRenderer->DrawSubset(
-				subsets[i].IndexNum,		// •`‰æ‚·‚éƒCƒ“ƒfƒbƒNƒX”
-				subsets[i].IndexBase,		// Å‰‚ÌƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌˆÊ’u	
-				subsets[i].VertexBase);		// ’¸“_ƒoƒbƒtƒ@‚ÌÅ‰‚©‚çg—p
+				subsets[i].IndexNum,		// æç”»ã™ã‚‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+				subsets[i].IndexBase,		// æœ€åˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½ç½®	
+				subsets[i].VertexBase);		// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æœ€åˆã‹ã‚‰ä½¿ç”¨
 		}
 	}
 }

@@ -1,4 +1,4 @@
-﻿#include	"Ground.h"
+#include	"Ground.h"
 #include "stb_image.h"
 
 using namespace DirectX::SimpleMath;
@@ -149,8 +149,8 @@ void Ground::Init()
 	mtrl.TextureEnable = true;
 	m_Material->Create(mtrl);
 
-	m_Transform.sca.x = 5;
-	m_Transform.sca.z = 5;
+	m_Transform.scale.x = 5;
+	m_Transform.scale.z = 5;
 }
 
 //=======================================
@@ -171,16 +171,16 @@ void Ground::Draw(Camera* cam)
 
 	const float PI = 3.14159f;
 
-	Vector3 rotation = m_Transform.rot;
+	Vector3 rotation = m_Transform.rotation;
 
-	rotation.x = m_Transform.rot.x * (PI / 180.0f);
-	rotation.y = m_Transform.rot.y * (PI / 180.0f);
-	rotation.z = m_Transform.rot.z * (PI / 180.0f);
+	rotation.x = m_Transform.rotation.x * (PI / 180.0f);
+	rotation.y = m_Transform.rotation.y * (PI / 180.0f);
+	rotation.z = m_Transform.rotation.z * (PI / 180.0f);
 
 	// SRT情報作成
 	Matrix r = Matrix::CreateFromYawPitchRoll(rotation.y, rotation.x, rotation.z);
-	Matrix t = Matrix::CreateTranslation(m_Transform.pos.x, m_Transform.pos.y, m_Transform.pos.z);
-	Matrix s = Matrix::CreateScale(m_Transform.sca.x, m_Transform.sca.y, m_Transform.sca.z);
+	Matrix t = Matrix::CreateTranslation(m_Transform.position.x, m_Transform.position.y, m_Transform.position.z);
+	Matrix s = Matrix::CreateScale(m_Transform.scale.x, m_Transform.scale.y, m_Transform.scale.z);
 
 	Matrix worldmtx;
 	worldmtx = s * r * t;
@@ -219,9 +219,9 @@ std::vector<VERTEX_3D> Ground::GetVertices()
 	std::vector<VERTEX_3D> res;
 	res.resize(m_Vertices.size());
 
-	Matrix r = Matrix::CreateFromYawPitchRoll(m_Transform.rot.y, m_Transform.rot.x, m_Transform.rot.z);
-	Matrix t = Matrix::CreateTranslation(m_Transform.pos.x, m_Transform.pos.y, m_Transform.pos.z);
-	Matrix s = Matrix::CreateScale(m_Transform.sca.y, m_Transform.sca.y, m_Transform.sca.z);
+	Matrix r = Matrix::CreateFromYawPitchRoll(m_Transform.rotation.y, m_Transform.rotation.x, m_Transform.rotation.z);
+	Matrix t = Matrix::CreateTranslation(m_Transform.position.x, m_Transform.position.y, m_Transform.position.z);
+	Matrix s = Matrix::CreateScale(m_Transform.scale.y, m_Transform.scale.y, m_Transform.scale.z);
 	Matrix worldmtx = s * r * t;
 
 	for (int i = 0; i < m_Vertices.size(); i++)

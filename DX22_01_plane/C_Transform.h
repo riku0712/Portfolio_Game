@@ -9,7 +9,8 @@
 // オブジェクトのトランスフォームを制御するコンポーネント。
 
 // 機能
-// ・
+// ・座標、回転、大きさを保持する。
+// ・トランスフォームの参照を提供する。
 
 // トランスフォーム
 struct Transform
@@ -19,10 +20,10 @@ struct Transform
 	DirectX::SimpleMath::Vector3 scale{ 1.0f,1.0f,1.0f };		// 大きさ
 };
 
-class C_Transform : public ComponentBase
+class C_Transform : public ComponentInputter<ComponentType::TRANSFORM>
 {
 public:
-	C_Transform(Object& owner) : ComponentBase(owner) {}
+	explicit C_Transform(Object& owner) : ComponentInputter(owner) {}
 	~C_Transform() override = default;
 
 	void Init() override;			// 初期化
@@ -34,5 +35,5 @@ public:
 	Transform& GetTransform() { return m_transform; }	// トランスフォームを取得
 
 private:
-	Transform m_transform;	// トランスフォーム
+	Transform m_transform{};	// トランスフォーム
 };

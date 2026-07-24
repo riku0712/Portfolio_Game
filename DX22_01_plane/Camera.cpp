@@ -1,4 +1,4 @@
-﻿#include "Renderer.h"
+#include "Renderer.h"
 #include "Camera.h"
 #include "Window.h"
 #include "input.h"
@@ -27,17 +27,17 @@ void Camera::SetCamera(const CameraType cameraType)
 	case CameraType::_3D:
 	{
 		// 前後
-		float pitch = DirectX::XMConvertToRadians(m_Transform.rot.x);
+		float pitch = DirectX::XMConvertToRadians(m_Transform.rotation.x);
 		// 左右
-		float yaw = DirectX::XMConvertToRadians(m_Transform.rot.y);
+		float yaw = DirectX::XMConvertToRadians(m_Transform.rotation.y);
 		// 傾き
-		float roll = DirectX::XMConvertToRadians(m_Transform.rot.z);
+		float roll = DirectX::XMConvertToRadians(m_Transform.rotation.z);
 
 		Matrix rotationMatrix = Matrix::CreateFromYawPitchRoll(yaw, pitch, roll);
 
 		// ビュー変換後列作成
 		Vector3 up = Vector3::Transform(Vector3(0, 1, 0), rotationMatrix);
-		m_ViewMatrix = DirectX::XMMatrixLookAtLH(m_Transform.pos, m_Target, up);	// 左手系
+		m_ViewMatrix = DirectX::XMMatrixLookAtLH(m_Transform.position, m_Target, up);	// 左手系
 
 		Renderer::SetViewMatrix(&m_ViewMatrix);
 

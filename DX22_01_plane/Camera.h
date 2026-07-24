@@ -1,19 +1,19 @@
 #pragma once
 #include <SimpleMath.h>
-#include "Transform.h"
+#include "C_Transform.h"
 
 using DirectX::SimpleMath::Vector3;
 using DirectX::SimpleMath::Matrix;
 
-// ƒJƒƒ‰‚Ìí—Ş
+// ã‚«ãƒ¡ãƒ©ã®ç¨®é¡
 enum class CameraType : int
 {
 	_3D,
 	_2D,
 };
 
-// CameraƒNƒ‰ƒX
-// ƒJƒƒ‰‚ÌŠî’êƒNƒ‰ƒX
+// Cameraã‚¯ãƒ©ã‚¹
+// ã‚«ãƒ¡ãƒ©ã®åŸºåº•ã‚¯ãƒ©ã‚¹
 class Camera {
 public:
 	Camera();
@@ -25,23 +25,23 @@ public:
 
 	void SetCamera(const CameraType camera = CameraType::_3D);
 
-	// ˆÊ’uæ“¾
-	DirectX::SimpleMath::Vector3 GetPosition() const { return m_Transform.pos; }
-	// ˆÊ’u“ü—Í
-	void SetPosition(DirectX::SimpleMath::Vector3 pos) { m_Transform.pos = pos; }
+	// ä½ç½®å–å¾—
+	DirectX::SimpleMath::Vector3 GetPosition() const { return m_Transform.position; }
+	// ä½ç½®å…¥åŠ›
+	void SetPosition(DirectX::SimpleMath::Vector3 pos) { m_Transform.position = pos; }
 
-	// ‰ñ“]æ“¾
-	DirectX::SimpleMath::Vector3 GetRotation() const { return m_Transform.rot; }
-	// ‰ñ“]“ü—Í
-	void SetRotation(DirectX::SimpleMath::Vector3 rot) { m_Transform.rot = rot; }
+	// å›è»¢å–å¾—
+	DirectX::SimpleMath::Vector3 GetRotation() const { return m_Transform.rotation; }
+	// å›è»¢å…¥åŠ›
+	void SetRotation(DirectX::SimpleMath::Vector3 rot) { m_Transform.rotation = rot; }
 
-	// ‘å‚«‚³æ“¾
-	DirectX::SimpleMath::Vector3 GetScale() const { return m_Transform.sca; }
-	// ‘å‚«‚³“ü—Í
-	void SetScale(DirectX::SimpleMath::Vector3 sca) { m_Transform.sca = sca; }
+	// å¤§ãã•å–å¾—
+	DirectX::SimpleMath::Vector3 GetScale() const { return m_Transform.scale; }
+	// å¤§ãã•å…¥åŠ›
+	void SetScale(DirectX::SimpleMath::Vector3 sca) { m_Transform.scale = sca; }
 
 protected:
-	// ƒgƒ‰ƒ“ƒXƒtƒH[ƒ€
+	// ãƒˆãƒ©ãƒ³ã‚¹ãƒ•ã‚©ãƒ¼ãƒ 
 	Transform m_Transform;
 
 	Vector3	m_Target{};

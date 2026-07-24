@@ -144,7 +144,7 @@ bool Enemy::IsHitPlayer()
 	}
 
 	// プレイヤー取得
-	Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);
+	Player* player = ObjectContainer::GetInstance().GetObjectByID<Player>(m_playerID);
 	// プレイヤーが存在するなら
 	if (player)
 	{
@@ -162,7 +162,7 @@ bool Enemy::IsHitPlayer()
 		// プレイヤーの位置取得
 		DirectX::SimpleMath::Vector3 playerPos = player->GetPosition();
 		// エネミーの位置取得
-		DirectX::SimpleMath::Vector3 enemyPos = m_Transform.pos;
+		DirectX::SimpleMath::Vector3 enemyPos = m_Transform.position;
 
 		// 当たり判定位置を更新
 		playerCollision.min += playerPos;
@@ -212,7 +212,7 @@ void Enemy::Knockback()
 		const double deltaTime = TimeManager::GetInstance().GetDeltaTime();	// デルタタイム
 
 		// プレイヤー取得
-		Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(m_playerID);
+		Player* player = ObjectContainer::GetInstance().GetObjectByID<Player>(m_playerID);
 		// プレイヤーが存在するなら
 		if (player)
 		{

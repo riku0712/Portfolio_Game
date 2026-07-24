@@ -31,7 +31,7 @@ void PlayerFollowingCamera::Update()
 {
 	ObjectID test = { 0, 0 };
 	// プレイヤー取得
-	const Player* player = ObjectContainer::GetInstance().GetObjectPtr<Player>(test);
+	const Player* player = ObjectContainer::GetInstance().GetObjectByID<Player>(test);
 	// プレイヤーが存在するなら
 	if (player)
 	{
@@ -66,7 +66,7 @@ void PlayerFollowingCamera::Update()
 		float alpha = 1.0f - std::exp(-posSmoothingSpeed * deltaTime);	// このフレームでプレイヤーにどれだけ寄せるか
 		
 		// 現在のカメラの位置
-		Vector3 nowPos = m_Transform.pos;
+		Vector3 nowPos = m_Transform.position;
 
 		// 現在のカメラの位置と目標位置の間をalphaで補完し、カメラの位置を設定
 		Vector3 cameraPos = nowPos + (targetPos - nowPos) * alpha;

@@ -38,6 +38,7 @@ public:
     void LoadAllAssets();
 
     // アセット取得
+    RenderAsset& GetAssets(const std::string& name);
     const RenderAsset& GetAssets(const std::string& name) const;
 
 private:

@@ -165,6 +165,7 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="C_Draw.cpp" />
     <ClCompile Include="debug\DebugManager.cpp" />
     <ClCompile Include="debug\imgui\imgui.cpp" />
     <ClCompile Include="debug\imgui\imgui_draw.cpp" />
@@ -180,6 +181,12 @@
     <ClCompile Include="NoopCamera.cpp" />
     <ClCompile Include="ObjectContainer.cpp" />
     <ClCompile Include="ObjectManager.cpp" />
+    <ClCompile Include="Object_kari.cpp">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerFollowingCamera.cpp" />
     <ClCompile Include="RandomWalk.cpp" />
@@ -280,6 +287,7 @@
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="ComponentBase.h" />
+    <ClInclude Include="C_Draw.h" />
     <ClInclude Include="C_Transform.h" />
     <ClInclude Include="debug\DebugManager.h" />
     <ClInclude Include="debug\imgui\imconfig.h" />

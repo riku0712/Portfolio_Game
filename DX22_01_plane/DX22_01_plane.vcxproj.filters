@@ -234,6 +234,12 @@
     <ClCompile Include="Game.cpp">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
+    <ClCompile Include="C_Draw.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Object_kari.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -420,6 +426,9 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="C_Transform.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="C_Draw.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
   </ItemGroup>

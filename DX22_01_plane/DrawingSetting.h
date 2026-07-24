@@ -2,7 +2,7 @@
 #include <string>
 #include <vector>
 #include "Material.h"
-#include "Transform.h"
+#include "C_Transform.h"
 class StaticMesh;
 class Camera;
 class Shader;
@@ -10,10 +10,10 @@ class MeshRenderer;
 class Texture;
 
 
-// •`‰æİ’èŠÖŒW
+// æç”»è¨­å®šé–¢ä¿‚
 namespace drawingSetting
 {
-	// •`‰æ‚É•K—v‚È‹¤’ÊƒRƒ“ƒeƒLƒXƒg‚ğ‚Ü‚Æ‚ß‚½\‘¢‘Ì
+	// æç”»æ™‚ã«å¿…è¦ãªå…±é€šã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆã‚’ã¾ã¨ã‚ãŸæ§‹é€ ä½“
 	struct RenderContext
 	{
 		Camera* cam;
@@ -21,7 +21,7 @@ namespace drawingSetting
 		MeshRenderer* meshRenderer;
 	};
 
-	// 1‚Â‚ÌƒƒbƒVƒ…i‚Ü‚½‚ÍƒCƒ“ƒXƒ^ƒ“ƒXj‚ğ•`‰æ‚·‚é‚½‚ß‚Ìƒf[ƒ^ŒQ
+	// 1ã¤ã®ãƒ¡ãƒƒã‚·ãƒ¥ï¼ˆã¾ãŸã¯ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ï¼‰ã‚’æç”»ã™ã‚‹ãŸã‚ã®ãƒ‡ãƒ¼ã‚¿ç¾¤
 	struct MeshDrawData
 	{
 		Transform transform;
@@ -30,12 +30,12 @@ namespace drawingSetting
 		std::vector<std::shared_ptr<Texture>>* textures;
 	};
 
-	// ƒXƒ^ƒeƒBƒbƒNƒƒbƒVƒ…İ’è
+	// ã‚¹ã‚¿ãƒ†ã‚£ãƒƒã‚¯ãƒ¡ãƒƒã‚·ãƒ¥è¨­å®š
 	StaticMesh SetStaticMesh(std::u8string modelName, std::string textureName);
 
-	// ƒ}ƒeƒŠƒAƒ‹İ’è
+	// ãƒãƒ†ãƒªã‚¢ãƒ«è¨­å®š
 	void SetMaterial(std::vector<std::shared_ptr<Material>>& materials, StaticMesh& staticmesh);
 
-	// 3D•`‰æ
+	// 3Dæç”»
 	void DrawMesh3D(RenderContext* renderContext, MeshDrawData meshDrawData);
 }

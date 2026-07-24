@@ -4,11 +4,11 @@ using namespace std;
 using namespace DirectX::SimpleMath;
 
 //=======================================
-// ‰Šú‰»ˆ—
+// åˆæœŸåŒ–å‡¦ç†
 //=======================================
 void Texture2D::Init()
 {
-	// ’¸“_ƒf[ƒ^
+	// é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿
 	m_Vertices.resize(4);
 
 	m_Vertices[0].position = Vector3(-0.5f, 0.5f, 0);
@@ -26,10 +26,10 @@ void Texture2D::Init()
 	m_Vertices[2].uv = Vector2(0, 1);
 	m_Vertices[3].uv = Vector2(1, 1);
 
-	// ’¸“_ƒoƒbƒtƒ@¶¬
+	// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	m_VertexBuffer.Create(m_Vertices);
 
-	// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@¶¬
+	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	m_Indices.resize(4);
 
 	m_Indices[0] = 0;
@@ -37,22 +37,22 @@ void Texture2D::Init()
 	m_Indices[2] = 2;
 	m_Indices[3] = 3;
 
-	// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@¶¬
+	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ç”Ÿæˆ
 	m_IndexBuffer.Create(m_Indices);
 
-	// ƒVƒF[ƒ_ƒIƒuƒWƒFƒNƒg¶¬
+	// ã‚·ã‚§ãƒ¼ãƒ€ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
 	m_Shader.Create("shader/unlitTextureVS.hlsl", "shader/unlitTexturePS.hlsl");
 
-	// ƒ}ƒeƒŠƒAƒ‹î•ñæ“¾
+	// ãƒãƒ†ãƒªã‚¢ãƒ«æƒ…å ±å–å¾—
 	m_Material = std::make_unique<Material>();
 	MATERIAL mtrl;
 	mtrl.Diffuse = Color(1, 1, 1, 1);
-	mtrl.TextureEnable = true; // ƒeƒNƒXƒ`ƒƒ‚ğg‚¤‚©”Û‚©‚Ìƒtƒ‰ƒO
+	mtrl.TextureEnable = true; // ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’ä½¿ã†ã‹å¦ã‹ã®ãƒ•ãƒ©ã‚°
 	m_Material->Create(mtrl);
 }
 
 //=======================================
-// XVˆ—
+// æ›´æ–°å‡¦ç†
 //=======================================
 void Texture2D::Update()
 {
@@ -60,27 +60,27 @@ void Texture2D::Update()
 }
 
 //=======================================
-// •`‰æˆ—
+// æç”»å‡¦ç†
 //=======================================
 void Texture2D::Draw(Camera* cam)
 {
-	//ƒJƒƒ‰‚ğ‘I‘ğ‚·‚é
+	//ã‚«ãƒ¡ãƒ©ã‚’é¸æŠã™ã‚‹
 	cam->SetCamera(CameraType::_2D);
 
-	// SRTî•ñì¬
-	Matrix r = Matrix::CreateFromYawPitchRoll(m_Transform.rot.y, m_Transform.rot.x, m_Transform.rot.z);
-	Matrix t = Matrix::CreateTranslation(m_Transform.pos.x, m_Transform.pos.y, m_Transform.pos.z);
-	Matrix s = Matrix::CreateScale(m_Transform.sca.x, m_Transform.sca.y, m_Transform.sca.z);
+	// SRTæƒ…å ±ä½œæˆ
+	Matrix r = Matrix::CreateFromYawPitchRoll(m_Transform.rotation.y, m_Transform.rotation.x, m_Transform.rotation.z);
+	Matrix t = Matrix::CreateTranslation(m_Transform.position.x, m_Transform.position.y, m_Transform.position.z);
+	Matrix s = Matrix::CreateScale(m_Transform.scale.x, m_Transform.scale.y, m_Transform.scale.z);
 
 	Matrix worldmtx;
 	worldmtx = s * r * t;
-	Renderer::SetWorldMatrix(&worldmtx); // GPU‚ÉƒZƒbƒg
+	Renderer::SetWorldMatrix(&worldmtx); // GPUã«ã‚»ãƒƒãƒˆ
 
-	// •`‰æ‚Ìˆ—
+	// æç”»ã®å‡¦ç†
 	ID3D11DeviceContext* devicecontext;
 	devicecontext = Renderer::GetDeviceContext();
 
-	// ƒgƒ|ƒƒW[‚ğƒZƒbƒgiƒvƒŠƒ~ƒeƒBƒuƒ^ƒCƒvj
+	// ãƒˆãƒãƒ­ã‚¸ãƒ¼ã‚’ã‚»ãƒƒãƒˆï¼ˆãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–ã‚¿ã‚¤ãƒ—ï¼‰
 	devicecontext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
 	m_Shader.SetGPU();
@@ -90,7 +90,7 @@ void Texture2D::Draw(Camera* cam)
 	m_Texture.SetGPU();
 	m_Material->SetGPU();
 
-	// UV‚Ìİ’è‚ğw’è
+	// UVã®è¨­å®šã‚’æŒ‡å®š
 	float u = m_NumU - 1;
 	float v = m_NumV - 1;
 	float uw = 1 / m_SplitX;
@@ -99,28 +99,28 @@ void Texture2D::Draw(Camera* cam)
 	Renderer::SetUV(u, v, uw, vh);
 
 	devicecontext->DrawIndexed(
-		(UINT)m_Indices.size(), // •`‰æ‚·‚éƒCƒ“ƒfƒbƒNƒX”
-		0, // Å‰‚ÌƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌˆÊ’u
+		(UINT)m_Indices.size(), // æç”»ã™ã‚‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+		0, // æœ€åˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½ç½®
 		0);
 }
 
 //=======================================
-// I—¹ˆ—
+// çµ‚äº†å‡¦ç†
 //=======================================
 void Texture2D::Uninit()
 {
 
 }
 
-// ƒeƒNƒXƒ`ƒƒ‚ğw’è
+// ãƒ†ã‚¯ã‚¹ãƒãƒ£ã‚’æŒ‡å®š
 void Texture2D::SetTexture(const char* imgname)
 {
-	// ƒeƒNƒXƒ`ƒƒƒ[ƒh
+	// ãƒ†ã‚¯ã‚¹ãƒãƒ£ãƒ­ãƒ¼ãƒ‰
 	bool sts = m_Texture.Load(imgname);
 	assert(sts == true);
 }
 
-// ˆÊ’u‚ğw’è
+// ä½ç½®ã‚’æŒ‡å®š
 void Texture2D::SetPosition(const float& x, const float& y, const float& z)
 {
 	Vector3 p = { x, y, z };
@@ -129,10 +129,10 @@ void Texture2D::SetPosition(const float& x, const float& y, const float& z)
 void Texture2D::SetPosition(const Vector3& pos)
 {
 	
-	m_Transform.pos = pos;
+	m_Transform.position = pos;
 }
 
-// Šp“x‚ğw’è
+// è§’åº¦ã‚’æŒ‡å®š
 void Texture2D::SetRotation(const float& x, const float& y, const float& z)
 {
 	Vector3 r = { x, y, z };
@@ -140,10 +140,10 @@ void Texture2D::SetRotation(const float& x, const float& y, const float& z)
 }
 void Texture2D::SetRotation(const Vector3& rot)
 {
-	m_Transform.rot = rot * 3.14f/180; // deg¨rad‚É•ÏŠ·
+	m_Transform.rotation = rot * 3.14f/180; // degâ†’radã«å¤‰æ›
 }
 
-// ‘å‚«‚³‚ğw’è
+// å¤§ãã•ã‚’æŒ‡å®š
 void Texture2D::SetScale(const float& x, const float& y, const float& z)
 {
 	Vector3 s = { x, y, z };
@@ -151,10 +151,10 @@ void Texture2D::SetScale(const float& x, const float& y, const float& z)
 }
 void Texture2D::SetScale(const Vector3& scl)
 {
-	m_Transform.sca = scl;
+	m_Transform.scale = scl;
 }
 
-// UVÀ•W‚ğw’è
+// UVåº§æ¨™ã‚’æŒ‡å®š
 void Texture2D::SetUV(const float& nu, const float& nv, const float& sx, const float& sy)
 {
 	m_NumU = nu;
