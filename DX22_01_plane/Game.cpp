@@ -49,7 +49,7 @@ void Game::LateUpdate()
 	{
 		if (o.object)
 		{
-			//o.object->LateUpdate();
+			o.object->LateUpdate();
 		}
 	}
 }
@@ -64,7 +64,7 @@ void Game::NonStopUpdate()
 	{
 		if (o.object)
 		{
-			//o.object->NonStopUpdate();
+			o.object->NonStopUpdate();
 		}
 	}
 }
@@ -86,7 +86,7 @@ void Game::Draw()
 	{
 		if (o.object)
 		{
-			o.object->Draw(SceneManager::GetInstance().GetCamera());
+			//o.object->Draw(SceneManager::GetInstance().GetCamera());
 		}
 	}
 

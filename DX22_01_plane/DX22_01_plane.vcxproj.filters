@@ -91,6 +91,9 @@
     <Filter Include="ソース ファイル\kari_okiba\Components">
       <UniqueIdentifier>{39bafa8a-d33a-416f-aacc-140412913be7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\kari_okiba\Objects">
+      <UniqueIdentifier>{c0b4bd46-d281-41fc-af3e-95ca0652e467}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stb_image.cpp">
@@ -107,9 +110,6 @@
     </ClCompile>
     <ClCompile Include="main.cpp">
       <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Object.cpp">
-      <Filter>ソース ファイル\Object</Filter>
     </ClCompile>
     <ClCompile Include="Ground.cpp">
       <Filter>ソース ファイル\Object</Filter>
@@ -240,6 +240,12 @@
     <ClCompile Include="Object_kari.cpp">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
+    <ClCompile Include="TestObject.cpp">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Object.cpp">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -270,9 +276,6 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Ground.h">
-      <Filter>ヘッダー ファイル\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Object.h">
       <Filter>ヘッダー ファイル\Object</Filter>
     </ClInclude>
     <ClInclude Include="Application.h">
@@ -430,6 +433,12 @@
     </ClInclude>
     <ClInclude Include="C_Draw.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="TestObject.h">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Object.h">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

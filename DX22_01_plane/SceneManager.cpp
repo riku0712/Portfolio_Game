@@ -78,10 +78,10 @@ void SceneManager::LoadScene()
 
 		break;
 	case SceneName::GAME:
-		m_current_scene = std::make_unique<Stage1Scene>();
+		m_current_scene = std::make_unique<TitleScene>();
 		break;
 	case SceneName::RESULT:
-		m_current_scene = std::make_unique<ResultScene>();
+		m_current_scene = std::make_unique<TitleScene>();
 		break;
 	}
 

@@ -26,11 +26,11 @@ public:
 	explicit C_Transform(Object& owner) : ComponentInputter(owner) {}
 	~C_Transform() override = default;
 
-	void Init() override;			// 初期化
-	void Update() override;			// 更新
-	void LateUpdate() override;		// Update完了後に更新
-	void NonStopUpdate() override;	// 時間停止を受けない更新
-	void Uninit() override;			// 終了
+	void Init() override {};			// 初期化
+	void Update() override {};			// 更新
+	void LateUpdate() override {};		// Update完了後に更新
+	void NonStopUpdate() override {};	// 時間停止を受けない更新
+	void Uninit() override {};			// 終了
 
 	Transform& GetTransform() { return m_transform; }	// トランスフォームを取得
 

@@ -21,12 +21,6 @@
 // ・全オブジェクトを取得、削除ができる。
 // ・削除されたオブジェクトのIDは再利用される。（メモリの増加防止）
 
-// オブジェクトのID
-struct ObjectID
-{
-	uint32_t index{};		// ID番号
-	uint32_t generation{};	// 再利用された回数
-};
 // オブジェクト管理用
 struct ObjectSlot
 {
@@ -64,33 +58,33 @@ public:
 			return nullptr;
 		}
 
-		return object_slot.object->GetPointer<T>();
+		return object_slot.object->GetAs<T>();
 	}
 	// 型名によるオブジェクト取得
-	//template<typename T>
-	//std::vector<T*> GetObjectByType(ObjectType type) const
-	//{
-	//	// TがObjectを継承しているか確認（そうでなければコンパイルエラー）
-	//	static_assert(std::is_base_of_v<Object, T>, "T must derive from Object");
+	template<typename T>
+	std::vector<T*> GetObjectByType(ObjectType type) const
+	{
+		// TがObjectを継承しているか確認（そうでなければコンパイルエラー）
+		static_assert(std::is_base_of_v<Object, T>, "T must derive from Object");
 
-	//	std::vector<T*> get_object;	// 取得したオブジェクト
-	//	for (const auto& slot : m_object_slots)
-	//	{
-	//		if (slot.object)
-	//		{
-	//			if (T* object = slot.object->GetAs<T>())
-	//			{
-	//				get_object.push_back(object);
-	//			}
-	//		}
-	//	}
-	//	return get_object;
-	//}
+		std::vector<T*> get_object;	// 取得したオブジェクト
+		for (const auto& slot : m_object_slots)
+		{
+			if (slot.object)
+			{
+				if (T* object = slot.object->GetAs<T>())
+				{
+					get_object.push_back(object);
+				}
+			}
+		}
+		return get_object;
+	}
 	// オブジェクト全取得
 	const std::vector<ObjectSlot>& GetAllObjects() const;
 
 	// オブジェクト追加
-	template<typename T, typename... Args> 
+	template<typename T, typename... Args>
 	ObjectID AddObject(Args&&... args)
 	{
 		// TがObjectを継承しているか確認（そうでなければコンパイルエラー）
@@ -113,13 +107,12 @@ public:
 		}
 
 		auto& object_slot = m_object_slots[free_index];
+		ObjectID id{ free_index, object_slot.generation };	// IDを確定
 
-		// オブジェクトを生成し、初期化
-		object_slot.object = std::make_unique<T>(std::forward<Args>(args)...);
+		object_slot.object = std::make_unique<T>(id, std::forward<Args>(args)...); // idを渡して生成
 		object_slot.object->Init();
 
-		// オブジェクトのIDを返す
-		return { free_index, object_slot.generation };
+		return id;
 	}
 
 private:
