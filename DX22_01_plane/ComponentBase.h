@@ -15,6 +15,7 @@ enum class ComponentType
 {
 	TRANSFORM,
 	DRAW,
+	COLLIDER,
 };
 
 // 前方宣言

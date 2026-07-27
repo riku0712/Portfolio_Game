@@ -1,24 +1,24 @@
 #pragma once
-#include "Scene.h"
+#include "SceneBase.h"
 #include "Object.h"
 
-// Stage1ScenƒNƒ‰ƒX
-class Stage1Scene : public Scene
+// Stage1Scenã‚¯ãƒ©ã‚¹
+class Stage1Scene : public SceneBase
 {
 private:
-	double m_TimeCnt;	// §ŒÀŠÔ—pƒJƒEƒ“ƒ^
-	double m_SpawnCnt;	// ƒGƒlƒ~[¶¬—pƒJƒEƒ“ƒ^
+	double m_TimeCnt;	// åˆ¶é™æ™‚é–“ç”¨ã‚«ã‚¦ãƒ³ã‚¿
+	double m_SpawnCnt;	// ã‚¨ãƒãƒŸãƒ¼ç”Ÿæˆç”¨ã‚«ã‚¦ãƒ³ã‚¿
 
-	void Init(); // ‰Šú‰»
-	void Uninit(); // I—¹ˆ—
+	void Init(); // åˆæœŸåŒ–
+	void Uninit(); // çµ‚äº†å‡¦ç†
 
-	ObjectID m_playerID;				// ƒvƒŒƒCƒ„[‚ÌID
-	std::vector<ObjectID> m_enemyIDs;	// “G‚ÌIDŒQ
+	ObjectID m_playerID;				// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ID
+	std::vector<ObjectID> m_enemyIDs;	// æ•µã®IDç¾¤
 
 public:
-	Stage1Scene(); // ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~Stage1Scene(); // ƒfƒXƒgƒ‰ƒNƒ^
+	Stage1Scene(); // ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~Stage1Scene(); // ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
-	void Update(); // XV
+	void Update(); // æ›´æ–°
 };
 

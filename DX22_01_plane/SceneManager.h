@@ -17,7 +17,7 @@
 // ・現在のシーンのカメラを取得できる。（現状）
 
 // 前方宣言
-class Scene;
+class SceneBase;
 class Camera;
 
 // シーン名称
@@ -48,6 +48,6 @@ private:
 
 	void LoadScene();	// シーン遷移
 
-	std::unique_ptr<Scene> m_current_scene;	// 現在のシーン
-	std::optional<SceneName> m_next_scene;	// 予約されたシーン
+	std::unique_ptr<SceneBase> m_current_scene;	// 現在のシーン
+	std::optional<SceneName> m_next_scene;		// 予約されたシーン
 };

@@ -1,19 +1,19 @@
 #pragma once
-#include "Scene.h"
+#include "SceneBase.h"
 #include "Object.h"
 
-// ResultSceneƒNƒ‰ƒX
-class ResultScene : public Scene
+// ResultSceneã‚¯ãƒ©ã‚¹
+class ResultScene : public SceneBase
 {
 private:
-	void Init(); // ‰Šú‰»
-	void Uninit(); // I—¹ˆ—
+	void Init(); // åˆæœŸåŒ–
+	void Uninit(); // çµ‚äº†å‡¦ç†
 
 public:
-	ResultScene(); // ƒRƒ“ƒXƒgƒ‰ƒNƒ^
-	~ResultScene(); // ƒfƒXƒgƒ‰ƒNƒ^
+	ResultScene(); // ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	~ResultScene(); // ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 
-	void Update(); // XV
+	void Update(); // æ›´æ–°
 
 	//void SetScore(int c);
 };

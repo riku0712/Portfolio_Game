@@ -4,13 +4,11 @@
 #include "SceneManager.h"
 #include "ObjectContainer.h"
 #include "TestObject.h"
+#include "SoundManager.h"
 
-// コンストラクタ
 TitleScene::TitleScene()
 {
 }
-
-// デストラクタ
 TitleScene::~TitleScene()
 {
 }
@@ -18,6 +16,8 @@ TitleScene::~TitleScene()
 // 初期化
 void TitleScene::Init()
 {
+	SoundManager::GetInstance().Play(STAGE_BGM);
+
 	// カメラを設定
 	m_Cameras.emplace_back(std::make_unique<NoopCamera>());
 
@@ -64,8 +64,3 @@ void TitleScene::Update()
 		SceneManager::GetInstance().NextScene(SceneName::GAME);
 	}
 }
-//
-//// 終了処理
-//void TitleScene::Uninit()
-//{
-//}

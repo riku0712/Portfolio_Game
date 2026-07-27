@@ -94,6 +94,9 @@
     <Filter Include="ソース ファイル\kari_okiba\Objects">
       <UniqueIdentifier>{c0b4bd46-d281-41fc-af3e-95ca0652e467}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\kari_okiba\Scenes">
+      <UniqueIdentifier>{d87e0031-9a25-4f80-896e-8aa0313a0c49}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stb_image.cpp">
@@ -125,18 +128,6 @@
     </ClCompile>
     <ClCompile Include="Window.cpp">
       <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="ResultScene.cpp">
-      <Filter>ソース ファイル\Scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="Scene.cpp">
-      <Filter>ソース ファイル\Scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="Stage1Scene.cpp">
-      <Filter>ソース ファイル\Scenes</Filter>
-    </ClCompile>
-    <ClCompile Include="TitleScene.cpp">
-      <Filter>ソース ファイル\Scenes</Filter>
     </ClCompile>
     <ClCompile Include="Texture2D.cpp">
       <Filter>ソース ファイル\Object</Filter>
@@ -243,6 +234,21 @@
     <ClCompile Include="Object.cpp">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClCompile>
+    <ClCompile Include="ResultScene.cpp">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Stage1Scene.cpp">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="TitleScene.cpp">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Collider.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Collision_suzuki.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -286,18 +292,6 @@
     </ClInclude>
     <ClInclude Include="Window.h">
       <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="ResultScene.h">
-      <Filter>ヘッダー ファイル\Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="Scene.h">
-      <Filter>ヘッダー ファイル\Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="Stage1Scene.h">
-      <Filter>ヘッダー ファイル\Scenes</Filter>
-    </ClInclude>
-    <ClInclude Include="TitleScene.h">
-      <Filter>ヘッダー ファイル\Scenes</Filter>
     </ClInclude>
     <ClInclude Include="Texture2D.h">
       <Filter>ヘッダー ファイル\Object</Filter>
@@ -433,6 +427,24 @@
     </ClInclude>
     <ClInclude Include="Object.h">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Stage1Scene.h">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultScene.h">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="SceneBase.h">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleScene.h">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClInclude>
+    <ClInclude Include="C_Collider.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Collision_suzuki.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

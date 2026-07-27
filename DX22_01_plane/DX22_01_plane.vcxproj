@@ -165,6 +165,8 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="Collision.cpp" />
+    <ClCompile Include="Collision_suzuki.cpp" />
+    <ClCompile Include="C_Collider.cpp" />
     <ClCompile Include="C_Draw.cpp" />
     <ClCompile Include="debug\DebugManager.cpp" />
     <ClCompile Include="debug\imgui\imgui.cpp" />
@@ -224,7 +226,6 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="ResultScene.cpp" />
-    <ClCompile Include="Scene.cpp" />
     <ClCompile Include="Shader.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -281,7 +282,9 @@
     <ClInclude Include="AssimpPerse.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Collision.h" />
+    <ClInclude Include="Collision_suzuki.h" />
     <ClInclude Include="ComponentBase.h" />
+    <ClInclude Include="C_Collider.h" />
     <ClInclude Include="C_Draw.h" />
     <ClInclude Include="C_Transform.h" />
     <ClInclude Include="debug\DebugManager.h" />
@@ -331,7 +334,7 @@
     <ClInclude Include="Object.h" />
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="ResultScene.h" />
-    <ClInclude Include="Scene.h" />
+    <ClInclude Include="SceneBase.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="sound.h" />
     <ClInclude Include="Stage1Scene.h" />

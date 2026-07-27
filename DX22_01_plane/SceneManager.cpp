@@ -1,5 +1,5 @@
 #include "SceneManager.h"
-#include "Scene.h"
+#include "SceneBase.h"
 #include "Camera.h"
 
 #include "TitleScene.h"
