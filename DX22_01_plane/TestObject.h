@@ -1,7 +1,5 @@
 #pragma once
 #include "Object.h"
-#include "MeshRenderer.h"
-#include "PlayerStatus.h"
 
 //
 // テストオブジェクトクラス

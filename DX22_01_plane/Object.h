@@ -142,6 +142,7 @@ protected:
 		auto component = std::make_unique<T>(*this);	// このオブジェクトを所有者に設定
 		T* p_component = component.get();
 		m_components.emplace(T::Type, std::move(component));
+		p_component->Init();
 		return p_component;
 	}
 

@@ -66,7 +66,6 @@ void Application::MainLoop()
                {
                    game.LateUpdate();   // ゲームの更新後に更新
                }
-               game.Draw();      // ゲーム描画
            }
         }
     }

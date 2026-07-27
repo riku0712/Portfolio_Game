@@ -1,4 +1,4 @@
-#include "Object_kari.h"
+#include "Object.h"
 
 // 初期化
 void Object::Init()

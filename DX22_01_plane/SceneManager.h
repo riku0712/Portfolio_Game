@@ -35,6 +35,7 @@ class SceneManager
 public:
 	void NextScene(SceneName name);	// シーン遷移を予約
 
+	void Init();			// 初期化
 	void Update();			// 更新
 	void LateUpdate();		// Update完了後に更新
 	void NonStopUpdate();	// 時間停止を受けない更新

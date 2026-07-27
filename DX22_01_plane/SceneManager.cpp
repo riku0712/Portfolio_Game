@@ -7,15 +7,21 @@
 #include "ResultScene.h"
 
 SceneManager::SceneManager()
-	: m_current_scene(std::make_unique<TitleScene>())	// タイトルシーンで初期化
 {
-	// カメラ初期化（一旦）
-	m_current_scene.get()->GetCamera()->Init();
 }
 SceneManager::~SceneManager()
 {
 	// カメラ削除（一旦）
 	m_current_scene.get()->GetCamera()->Uninit();
+}
+
+void SceneManager::Init()
+{
+	// タイトルシーンで初期化
+	m_current_scene = std::make_unique<TitleScene>();
+	m_current_scene.get()->Init();
+	// カメラ初期化（一旦）
+	m_current_scene.get()->GetCamera()->Init();
 }
 
 // シーン遷移を予約

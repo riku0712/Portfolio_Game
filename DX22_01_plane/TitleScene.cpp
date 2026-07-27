@@ -8,13 +8,11 @@
 // コンストラクタ
 TitleScene::TitleScene()
 {
-	Init();
 }
 
 // デストラクタ
 TitleScene::~TitleScene()
 {
-	Uninit();
 }
 
 // 初期化
@@ -66,8 +64,8 @@ void TitleScene::Update()
 		SceneManager::GetInstance().NextScene(SceneName::GAME);
 	}
 }
-
-// 終了処理
-void TitleScene::Uninit()
-{
-}
+//
+//// 終了処理
+//void TitleScene::Uninit()
+//{
+//}

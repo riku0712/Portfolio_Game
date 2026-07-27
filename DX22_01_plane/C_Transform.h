@@ -32,7 +32,7 @@ public:
 	void NonStopUpdate() override {};	// 時間停止を受けない更新
 	void Uninit() override {};			// 終了
 
-	Transform& GetTransform() { return m_transform; }	// トランスフォームを取得
+	Transform& GetTransform() { return m_transform; }	// トランスフォーム取得
 
 private:
 	Transform m_transform{};	// トランスフォーム

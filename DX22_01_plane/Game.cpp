@@ -17,6 +17,9 @@ void Game::Init()
 	RenderAssetsContainer::GetInstance().LoadAllAssets();
 	// エネミーのリストを読み込む
 	EnemyFactory::GetInstance().Load();
+
+	// シーン初期化
+	SceneManager::GetInstance().Init();
 }
 
 // 更新
@@ -57,21 +60,6 @@ void Game::LateUpdate()
 // 時間停止を受けない更新
 void Game::NonStopUpdate()
 {
-	SceneManager::GetInstance().NonStopUpdate();
-	// オブジェクト更新	
-	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
-	for (auto& o : objects)
-	{
-		if (o.object)
-		{
-			o.object->NonStopUpdate();
-		}
-	}
-}
-
-// 描画
-void Game::Draw()
-{
 	// 新規フレーム（Debug時のみ）
 #if defined(DEBUG) || defined(_DEBUG)
 	DebugManager::GetInstance().NewFrame();
@@ -80,13 +68,14 @@ void Game::Draw()
 	// 描画前処理
 	Renderer::DrawStart();
 
-	// オブジェクト描画
+	SceneManager::GetInstance().NonStopUpdate();
+	// オブジェクト更新	
 	const auto& objects = ObjectContainer::GetInstance().GetAllObjects();
 	for (auto& o : objects)
 	{
 		if (o.object)
 		{
-			//o.object->Draw(SceneManager::GetInstance().GetCamera());
+			o.object->NonStopUpdate();
 		}
 	}
 

@@ -16,6 +16,7 @@ public:
 	Scene(); // コンストラクタ
 	virtual ~Scene(); // デストラクタ(virtualが必要)
 	virtual void Update() = 0; // 更新（純粋仮想関数）
+	virtual void Init() = 0;
 	Camera* GetCamera() { return m_Cameras[0].get(); }
 
 protected:

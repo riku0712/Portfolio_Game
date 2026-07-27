@@ -237,9 +237,6 @@
     <ClCompile Include="C_Draw.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
-    <ClCompile Include="Object_kari.cpp">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClCompile>
     <ClCompile Include="TestObject.cpp">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClCompile>
@@ -414,9 +411,6 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="ComponentBase.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClInclude>
-    <ClInclude Include="Object_kari.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="SoundManager.h">
