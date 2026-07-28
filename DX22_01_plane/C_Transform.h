@@ -18,6 +18,28 @@ struct Transform
 	DirectX::SimpleMath::Vector3 position{ 0.0f,0.0f,0.0f };	// 座標
 	DirectX::SimpleMath::Vector3 rotation{ 0.0f,0.0f,0.0f };	// 回転
 	DirectX::SimpleMath::Vector3 scale{ 1.0f,1.0f,1.0f };		// 大きさ
+
+	DirectX::SimpleMath::Matrix GetMatrix() const {
+		// 移動
+		DirectX::SimpleMath::Matrix position_mtx;
+		position_mtx =
+			DirectX::SimpleMath::Matrix::CreateTranslation(position.x, position.y, position.z);
+
+		// 回転
+		DirectX::SimpleMath::Matrix rotation_mtx;
+		rotation_mtx =
+			DirectX::SimpleMath::Matrix::CreateFromYawPitchRoll(rotation.y, rotation.x, rotation.z);
+
+		// 拡大縮小
+		DirectX::SimpleMath::Matrix scale_mtx;
+		scale_mtx =
+			DirectX::SimpleMath::Matrix::CreateScale(scale.x, scale.y, scale.z);
+
+		// 合成
+		DirectX::SimpleMath::Matrix mtx = scale_mtx * rotation_mtx * position_mtx;
+
+		return mtx;
+	}
 };
 
 class C_Transform : public ComponentInputter<ComponentType::TRANSFORM>
