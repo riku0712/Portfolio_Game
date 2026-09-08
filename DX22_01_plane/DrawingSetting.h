@@ -35,9 +35,6 @@ namespace drawingSetting
 	// スタティックメッシュを設定
 	StaticMesh SetStaticMesh(std::u8string modelName, std::string textureName);
 
-	// ボックスメッシュを設定
-	BoxMesh SetBoxMesh(Transform transform, DirectX::SimpleMath::Color color);
-
 	// マテリアルを設定
 	void SetMaterial(std::vector<std::shared_ptr<Material>>& materials, StaticMesh& staticmesh);
 

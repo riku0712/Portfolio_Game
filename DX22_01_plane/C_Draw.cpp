@@ -6,6 +6,7 @@
 #include "Texture.h"
 #include "Camera.h"
 #include "SceneManager.h"
+#include "C_Transform.h"
 
 // 初期化
 void C_Draw::Init()

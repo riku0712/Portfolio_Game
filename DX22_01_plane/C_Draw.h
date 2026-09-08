@@ -5,7 +5,6 @@
 #include "MeshRenderer.h"
 #include "Renderer.h"
 #include "Shader.h"
-#include "C_Transform.h"
 
 //
 // 描画コンポーネント
@@ -18,6 +17,7 @@
 // ・オブジェクトの種類に応じて、メッシュ・シェーダー・サブセット・テクスチャ・マテリアル一式を読み込む。
 
 // 前方宣言
+class C_Transform;
 class Material;
 class Texture;
 class Camera;
@@ -37,9 +37,8 @@ public:
 private:
 	C_Transform* m_c_transform;	// トランスフォームコンポーネント
 
-	Shader m_shader;	// シェーダー
-
-	MeshRenderer m_mesh_renderer; // 頂点バッファ・インデックスバッファ・インデックス数
+	Shader m_shader;				// シェーダー
+	MeshRenderer m_mesh_renderer;	// 頂点バッファ・インデックスバッファ・インデックス数
 
 	std::vector<std::shared_ptr<Material>> m_materials;	// マテリアル
 	std::vector<SUBSET> m_subsets;						// サブセット

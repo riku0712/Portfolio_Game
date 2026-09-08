@@ -255,6 +255,9 @@
     <ClCompile Include="BoxMesh.cpp">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
     </ClCompile>
+    <ClCompile Include="TestObject2.cpp">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -454,6 +457,9 @@
     </ClInclude>
     <ClInclude Include="BoxMesh.h">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
+    </ClInclude>
+    <ClInclude Include="TestObject2.h">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

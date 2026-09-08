@@ -18,16 +18,6 @@ namespace drawingSetting
 		return staticMesh;
 	}
 
-	// ボックスメッシュを設定
-	BoxMesh SetBoxMesh(Transform transform, DirectX::SimpleMath::Color color)
-	{
-		// メッシュを読み込む
-		BoxMesh boxMesh;
-		boxMesh.Init(transform.scale, color);
-
-		return boxMesh;
-	}
-
 	// マテリアル設定
 	void SetMaterial(std::vector<std::shared_ptr<Material>>& materials, StaticMesh& staticmesh)
 	{

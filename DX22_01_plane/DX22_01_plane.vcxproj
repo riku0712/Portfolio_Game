@@ -192,6 +192,7 @@
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="TestObject.cpp" />
+    <ClCompile Include="TestObject2.cpp" />
     <ClCompile Include="Zombie.cpp" />
     <ClCompile Include="ScoreManager.cpp" />
     <ClCompile Include="TimeManager.cpp" />
@@ -320,6 +321,7 @@
     <ClInclude Include="SoundData.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="TestObject.h" />
+    <ClInclude Include="TestObject2.h" />
     <ClInclude Include="TimeManager.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Ground.h">

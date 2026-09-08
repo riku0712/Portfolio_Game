@@ -5,8 +5,6 @@
 #include "BoxMesh.h"
 #include "MeshRenderer.h"
 #include "Shader.h"
-#include "Material.h"
-#include "C_Transform.h"
 
 //
 // BOX状の当たり判定コンポーネント
@@ -18,6 +16,8 @@
 // ・
 
 // 前方宣言
+class C_Transform;
+class Material;
 class Camera;
 
 class C_BoundingBox : public ComponentInputter<ComponentType::BOUNDING_BOX>
@@ -44,10 +44,13 @@ private:
 
 	C_Transform* m_c_transform;	// トランスフォームコンポーネント
 
-	std::unique_ptr<BoxMesh> m_box_mesh;	// ボックスメッシュ
+	std::unique_ptr<BoxMesh> m_box_mesh;	// 当たり判定表示用ボックスメッシュ
 
-	Shader m_shader;	// シェーダー
-	MeshRenderer m_mesh_renderer; // 頂点バッファ・インデックスバッファ・インデックス数
+	Shader m_shader;				// シェーダー
+	MeshRenderer m_mesh_renderer;	// 頂点バッファ・インデックスバッファ・インデックス数
+
+	std::vector<std::shared_ptr<Material>> m_materials;	// マテリアル
+	std::vector<SUBSET> m_subsets;						// サブセット
 
 	Camera* m_camera;	// カメラ
 };

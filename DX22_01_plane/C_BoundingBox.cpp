@@ -19,58 +19,75 @@ void C_BoundingBox::Init()
 
 	Transform transform = m_c_transform->GetTransform();
 
-	m_bounding_box = 
+	// 当たり判定を作成
+	m_bounding_box =
 		Collision::MakeOBB(transform.rotation, transform.position, transform.scale.x, transform.scale.y, transform.scale.z);
 
+	// 当たり判定表示用ボックスメッシュを作成
 	m_box_mesh = std::make_unique<BoxMesh>();
-	m_box_mesh->Init(transform.scale, DirectX::SimpleMath::Color(1, 0, 0, 0.5f));
+	m_box_mesh->Init(transform.scale, DirectX::SimpleMath::Color(1.0f, 0.0f, 0.0f, 0.5f));
 
 	m_mesh_renderer.Init(*m_box_mesh);
-	m_shader.Create("shader/litTextureVS.hlsl", "shader/litTexturePS.hlsl");
+
+	// シェーダオブジェクト生成
+	m_shader.Create("shader/unlitTextureVS.hlsl", "shader/unlitTexturePS.hlsl");
+
+	// サブセット情報取得
+	SUBSET box_subset;
+	box_subset.MaterialIdx = 0;
+	box_subset.IndexNum = m_box_mesh->GetIndices().size();
+	box_subset.IndexBase = 0;
+	box_subset.VertexBase = 0;
+
+	m_subsets = { box_subset };
+
+	// マテリアル設定
+	MATERIAL material{};
+	material.Ambient = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+	material.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+	material.Specular = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
+	material.Emission = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
+	material.Shiness = 0.0f;
+	material.TextureEnable = FALSE;
+
+	std::shared_ptr<Material> box_material = std::make_shared<Material>();
+	box_material->Create(material);
+
+	m_materials = { box_material };
 }
 
 void C_BoundingBox::NonStopUpdate()
 {
-	const std::vector<ObjectSlot>& test = ObjectContainer::GetInstance().GetAllObjects();
+	Transform transform = m_c_transform->GetTransform();
 
-	// ボックス用のSUBSETを作る(全インデックスを1つのサブセットとして扱う)
-	SUBSET boxSubset;
-	boxSubset.MaterialIdx = 0;
-	boxSubset.IndexNum = m_box_mesh->GetIndices().size();  // インデックス総数
-	boxSubset.IndexBase = 0;
-	boxSubset.VertexBase = 0;
+	// 全オブジェクトを取得
+	const std::vector<ObjectSlot>& objects = ObjectContainer::GetInstance().GetAllObjects();
 
-	std::vector<SUBSET> subsets = { boxSubset };
+	// 当たり判定更新
+	m_bounding_box = Collision::MakeOBB(
+		transform.rotation, transform.position,
+		transform.scale.x, transform.scale.y, transform.scale.z);
 
-	MATERIAL boxMtrl{};
-	boxMtrl.Ambient = DirectX::XMFLOAT4(1, 1, 1, 1);
-	boxMtrl.Diffuse = DirectX::XMFLOAT4(1, 1, 1, 1);  // 白(頂点カラーをそのまま活かす)
-	boxMtrl.Specular = DirectX::XMFLOAT4(0, 0, 0, 0);
-	boxMtrl.Emission = DirectX::XMFLOAT4(0, 0, 0, 0);
-	boxMtrl.Shiness = 0.0f;
-	boxMtrl.TextureEnable = FALSE;                          // テクスチャ不使用
+	// 衝突したかどうか
+	m_hit_objects.clear();
+	for (int i = 0; i < objects.size(); ++i)
+	{
+		// 自分自身とは判定は行わない
+		if (objects[i].object.get() == &GetOwner())
+		{
+			continue;
+		}
 
-	std::shared_ptr<Material> boxMaterial = std::make_shared<Material>();
-	boxMaterial->Create(boxMtrl);   // ← ここでコンスタントバッファが生成され、値がGPUに送られる
+		Collision::BoundingBoxOBB hit_bounding_box = 
+			objects[i].object->GetComponent<C_BoundingBox>()->GetBoundingBox();
 
-	std::vector<std::shared_ptr<Material>> materials = { boxMaterial };
+		if (Collision::IsHit(m_bounding_box, hit_bounding_box))
+		{
+			m_hit_objects.emplace_back(objects[i].object->GetID());
+		}
+	}
 
-	// テクスチャは使わないので空でOK(isTextureEnable()がfalseならアクセスされない)
-	std::vector<std::shared_ptr<Texture>> textures = {};
-
-	// MeshDrawDataに詰める
-	drawingSetting::MeshDrawData meshDrawData;
-	meshDrawData.transform = m_c_transform->GetTransform();
-	meshDrawData.subsets = &subsets;
-	meshDrawData.materials = &materials;
-	meshDrawData.textures = &textures;
-
-	// RenderContextを用意
-	drawingSetting::RenderContext context;
-	context.cam = m_camera;
-	context.shader = &m_shader;
-	context.meshRenderer = &m_mesh_renderer;
-
-	// 描画実行
-	drawingSetting::DrawMesh3D(&context, meshDrawData);
+	drawingSetting::RenderContext renderContext = { m_camera, &m_shader, &m_mesh_renderer };
+	drawingSetting::MeshDrawData meshDrawData = { transform, &m_subsets, &m_materials, NULL };
+	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
 }

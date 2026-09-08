@@ -4,6 +4,7 @@
 #include "SceneManager.h"
 #include "ObjectContainer.h"
 #include "TestObject.h"
+#include "TestObject2.h"
 #include "SoundManager.h"
 
 TitleScene::TitleScene()
@@ -22,6 +23,7 @@ void TitleScene::Init()
 	m_Cameras.emplace_back(std::make_unique<NoopCamera>());
 
 	ObjectContainer::GetInstance().AddObject<TestObject>();
+	ObjectContainer::GetInstance().AddObject<TestObject2>();
 
 	//// スコアをリセット
 	//ScoreManager::GetInstance().ResetScore();
