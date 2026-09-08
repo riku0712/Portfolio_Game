@@ -15,7 +15,9 @@ enum class ComponentType
 {
 	TRANSFORM,
 	DRAW,
-	COLLIDER,
+	BOUNDING_BOX,
+	BOUNDING_SPHERE,
+
 };
 
 // 前方宣言

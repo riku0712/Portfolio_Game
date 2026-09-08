@@ -1,20 +1,34 @@
 #pragma once
-#include	<vector>
-#include	"renderer.h"
+#include <vector>
+#include "renderer.h"
 
-class Mesh {
-protected:
-	std::vector<VERTEX_3D>		m_vertices;		// ���_���W�Q
-	std::vector<unsigned int>	m_indices;		// �C���f�b�N�X�f�[�^�Q
+//
+// メッシュ基底クラス
+//
+
+// メッシュを作成するための基底クラス。
+
+// 機能
+// ・メッシュを構成する頂点データを管理する。
+// ・頂点データを取得できる。
+// ・インデックスデータを取得できる。
+
+class Mesh 
+{
 public:
-	// ���_�f�[�^�擾
+	// 頂点データ取得
 	const std::vector<VERTEX_3D>& GetVertices() {
 		return m_vertices;
 	}
 
-	// �C���f�b�N�X�f�[�^�擾
-	const std::vector<unsigned int>& GetIndices() {
+	// インデックスデータ取得
+	const std::vector<uint32_t>& GetIndices() {
 		return m_indices;
 	}
+
+protected:
+	std::vector<VERTEX_3D>	m_vertices;		// 頂点座標群
+	std::vector<uint32_t>	m_indices;		// インデックスデータ群
+
 };
 

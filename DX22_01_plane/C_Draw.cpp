@@ -7,10 +7,6 @@
 #include "Camera.h"
 #include "SceneManager.h"
 
-C_Draw::~C_Draw()
-{
-}
-
 // 初期化
 void C_Draw::Init()
 {
@@ -58,10 +54,4 @@ void C_Draw::NonStopUpdate()
 	drawingSetting::RenderContext renderContext = { m_camera, &m_shader, &m_mesh_renderer};
 	drawingSetting::MeshDrawData meshDrawData = { m_c_transform->GetTransform(), &m_subsets, &m_materials, &m_textures};
 	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
-}
-
-// 終了
-void C_Draw::Uninit()
-{
-
 }

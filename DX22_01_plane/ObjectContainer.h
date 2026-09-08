@@ -81,7 +81,7 @@ public:
 		return get_object;
 	}
 	// オブジェクト全取得
-	const std::vector<ObjectSlot>& GetAllObjects() const;
+	const std::vector<ObjectSlot>& GetAllObjects();
 
 	// オブジェクト追加
 	template<typename T, typename... Args>

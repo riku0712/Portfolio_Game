@@ -1,5 +1,6 @@
 #include "DrawingSetting.h"
 #include "StaticMesh.h"
+#include "BoxMesh.h"
 #include "Camera.h"
 #include "Shader.h"
 #include "MeshRenderer.h"
@@ -7,16 +8,24 @@
 
 namespace drawingSetting
 {
-	// スタティックメッシュ設定
+	// スタティックメッシュを設定
 	StaticMesh SetStaticMesh(std::u8string modelFile, std::string texDirectory)
 	{
-		// メッシュ読み込み
-		StaticMesh staticmesh;
-
-		//Meshを読み込む
+		// メッシュを読み込む
+		StaticMesh staticMesh;
 		std::string tmpStr1(reinterpret_cast<const char*>(modelFile.c_str()), modelFile.size());
-		staticmesh.Load(tmpStr1, texDirectory);
-		return staticmesh;
+		staticMesh.Load(tmpStr1, texDirectory);
+		return staticMesh;
+	}
+
+	// ボックスメッシュを設定
+	BoxMesh SetBoxMesh(Transform transform, DirectX::SimpleMath::Color color)
+	{
+		// メッシュを読み込む
+		BoxMesh boxMesh;
+		boxMesh.Init(transform.scale, color);
+
+		return boxMesh;
 	}
 
 	// マテリアル設定
@@ -48,12 +57,7 @@ namespace drawingSetting
 		Transform transform = meshDrawData.transform;
 
 		// SRT情報作成
-		Matrix r = Matrix::CreateFromYawPitchRoll(transform.rotation.y, transform.rotation.x, transform.rotation.z);
-		Matrix t = Matrix::CreateTranslation(transform.position.x, transform.position.y, transform.position.z);
-		Matrix s = Matrix::CreateScale(transform.scale.x, transform.scale.y, transform.scale.z);
-
-		Matrix worldmtx;
-		worldmtx = s * r * t;
+		Matrix worldmtx = transform.GetMatrix();
 		Renderer::SetWorldMatrix(&worldmtx); // GPUにセット
 
 		renderContext->shader->SetGPU();

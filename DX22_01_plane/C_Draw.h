@@ -18,7 +18,6 @@
 // ・オブジェクトの種類に応じて、メッシュ・シェーダー・サブセット・テクスチャ・マテリアル一式を読み込む。
 
 // 前方宣言
-class Shader;
 class Material;
 class Texture;
 class Camera;
@@ -27,15 +26,13 @@ class C_Draw : public ComponentInputter<ComponentType::DRAW>
 {
 public:
 	explicit C_Draw(Object& owner) : ComponentInputter(owner) {}
-	~C_Draw() override;
+	~C_Draw() override {};
 
 	void Init() override;			// 初期化
 	void Update() override {};		// 更新
 	void LateUpdate() override {};	// Update完了後に更新
 	void NonStopUpdate() override;	// 時間停止を受けない更新
-	void Uninit() override;			// 終了
-
-	void SetCamera(Camera camera);	// カメラを設定（仮）
+	void Uninit() override {};		// 終了
 
 private:
 	C_Transform* m_c_transform;	// トランスフォームコンポーネント
@@ -48,5 +45,5 @@ private:
 	std::vector<SUBSET> m_subsets;						// サブセット
 	std::vector<std::shared_ptr<Texture>> m_textures;	// テクスチャ
 
-	Camera* m_camera;	// カメラ（仮）
+	Camera* m_camera;	// カメラ
 };

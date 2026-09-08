@@ -3,10 +3,6 @@
 // 初期化
 void Object::Init()
 {
-	for (auto& [type, component] : m_components)
-	{
-		component->Init();
-	}
 	UniqueInit();
 }
 

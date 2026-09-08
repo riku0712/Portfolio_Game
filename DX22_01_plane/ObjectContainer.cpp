@@ -52,7 +52,7 @@ void ObjectContainer::DeleteAllObjects()
 }
 
 // オブジェクト全取得
-const std::vector<ObjectSlot>& ObjectContainer::GetAllObjects() const
+const std::vector<ObjectSlot>& ObjectContainer::GetAllObjects()
 {
 	return m_object_slots;
 }

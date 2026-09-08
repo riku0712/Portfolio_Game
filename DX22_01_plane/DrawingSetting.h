@@ -1,14 +1,16 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <SimpleMath.h>
 #include "Material.h"
 #include "C_Transform.h"
+#include "Shader.h"
+
 class StaticMesh;
+class BoxMesh;
 class Camera;
-class Shader;
 class MeshRenderer;
 class Texture;
-
 
 // 描画設定関係
 namespace drawingSetting
@@ -30,12 +32,15 @@ namespace drawingSetting
 		std::vector<std::shared_ptr<Texture>>* textures;
 	};
 
-	// スタティックメッシュ設定
+	// スタティックメッシュを設定
 	StaticMesh SetStaticMesh(std::u8string modelName, std::string textureName);
 
-	// マテリアル設定
+	// ボックスメッシュを設定
+	BoxMesh SetBoxMesh(Transform transform, DirectX::SimpleMath::Color color);
+
+	// マテリアルを設定
 	void SetMaterial(std::vector<std::shared_ptr<Material>>& materials, StaticMesh& staticmesh);
 
-	// 3D描画
+	// 描画（3D）
 	void DrawMesh3D(RenderContext* renderContext, MeshDrawData meshDrawData);
 }
