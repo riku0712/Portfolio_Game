@@ -17,7 +17,7 @@ enum class ComponentType
 	DRAW,
 	BOUNDING_BOX,
 	BOUNDING_SPHERE,
-
+	HEALTH_SYSTEM,
 };
 
 // 前方宣言
@@ -52,7 +52,6 @@ protected:
 private:
 	Object* m_owner;		// このコンポーネントの所有者
 	ComponentType m_type;	// 型名
-
 };
 
 // 型設定用

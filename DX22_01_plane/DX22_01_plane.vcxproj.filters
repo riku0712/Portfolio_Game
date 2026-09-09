@@ -180,9 +180,6 @@
     <ClCompile Include="HPControl.cpp">
       <Filter>ソース ファイル\Control</Filter>
     </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>ソース ファイル\Object\Player</Filter>
-    </ClCompile>
     <ClCompile Include="DrawingSetting.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
@@ -257,6 +254,9 @@
     </ClCompile>
     <ClCompile Include="TestObject2.cpp">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="C_HealthSystem.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -359,9 +359,6 @@
     <ClInclude Include="HPControl.h">
       <Filter>ヘッダー ファイル\Control</Filter>
     </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>ヘッダー ファイル\Object\Player</Filter>
-    </ClInclude>
     <ClInclude Include="PlayerStatus.h">
       <Filter>ヘッダー ファイル\Object\Player</Filter>
     </ClInclude>
@@ -460,6 +457,9 @@
     </ClInclude>
     <ClInclude Include="TestObject2.h">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="C_HealthSystem.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

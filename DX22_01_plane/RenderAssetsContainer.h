@@ -3,6 +3,7 @@
 #include "Renderer.h"
 #include "MeshRenderer.h"
 #include "StaticMesh.h"
+#include "BoxMesh.h"
 #include "Material.h"
 #include "Singleton.h"
 
@@ -47,4 +48,7 @@ private:
 
     // ロード済みの描画用アセットを保存しているマップ
     std::unordered_map<std::string, RenderAsset> m_assets_map;
+
+    // ボックスメッシュ
+	BoxMesh m_box_mesh;
 };
