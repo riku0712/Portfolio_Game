@@ -20,10 +20,12 @@ void C_BoundingBox::Init()
 	Transform transform = m_c_transform->GetTransform();
 
 	// 当たり判定を作成
-	m_bounding_box =
-		Collision::MakeOBB(transform.rotation, transform.position, transform.scale.x, transform.scale.y, transform.scale.z);
+	m_bounding_box = Collision::MakeOBB(
+			transform.rotation, transform.position, 
+			transform.scale.x, transform.scale.y, transform.scale.z);
 
-	// 当たり判定表示用ボックスメッシュを作成
+#ifdef _DEBUG
+	// 当たり判定表示用ボックスメッシュを作成（デバッグ時のみ）
 	m_box_mesh = std::make_unique<BoxMesh>();
 	m_box_mesh->Init(transform.scale, DirectX::SimpleMath::Color(1.0f, 0.0f, 0.0f, 0.5f));
 
@@ -54,9 +56,11 @@ void C_BoundingBox::Init()
 	box_material->Create(material);
 
 	m_materials = { box_material };
+#endif
 }
 
-void C_BoundingBox::NonStopUpdate()
+// Update完了後に更新
+void C_BoundingBox::LateUpdate()
 {
 	Transform transform = m_c_transform->GetTransform();
 
@@ -69,25 +73,41 @@ void C_BoundingBox::NonStopUpdate()
 		transform.scale.x, transform.scale.y, transform.scale.z);
 
 	// 衝突したかどうか
+	// 衝突したオブジェクトのID群を初期化
 	m_hit_objects.clear();
 	for (int i = 0; i < objects.size(); ++i)
 	{
-		// 自分自身とは判定は行わない
+		// 自分自身とは判定を行わない
 		if (objects[i].object.get() == &GetOwner())
 		{
 			continue;
 		}
 
-		Collision::BoundingBoxOBB hit_bounding_box = 
-			objects[i].object->GetComponent<C_BoundingBox>()->GetBoundingBox();
+		// 当たり判定コンポーネントを持たなければ判定を行わない
+		C_BoundingBox* hit_c_bounding_box = objects[i].object->GetComponent<C_BoundingBox>();
+		if (hit_c_bounding_box == nullptr)
+		{
+			continue;
+		}
 
+		// 指定のオブジェクトの当たり判定を取得し、この当たり判定を衝突しているか判定
+		Collision::BoundingBoxOBB hit_bounding_box = hit_c_bounding_box->GetBoundingBox();
 		if (Collision::IsHit(m_bounding_box, hit_bounding_box))
 		{
+			// そのオブジェクトのIDを衝突したオブジェクトのID群に保存
 			m_hit_objects.emplace_back(objects[i].object->GetID());
 		}
 	}
+}
 
+// 時間停止を受けない更新
+void C_BoundingBox::NonStopUpdate()
+{
+#ifdef _DEBUG
+	Transform transform = m_c_transform->GetTransform();
+	// 当たり判定描画（デバッグ時のみ）
 	drawingSetting::RenderContext renderContext = { m_camera, &m_shader, &m_mesh_renderer };
 	drawingSetting::MeshDrawData meshDrawData = { transform, &m_subsets, &m_materials, NULL };
 	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
+#endif
 }

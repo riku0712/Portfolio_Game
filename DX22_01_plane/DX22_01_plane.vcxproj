@@ -169,6 +169,7 @@
     <ClCompile Include="Collision_suzuki.cpp" />
     <ClCompile Include="C_BoundingBox.cpp" />
     <ClCompile Include="C_Draw.cpp" />
+    <ClCompile Include="C_HealthSystem.cpp" />
     <ClCompile Include="debug\DebugManager.cpp" />
     <ClCompile Include="debug\imgui\imgui.cpp" />
     <ClCompile Include="debug\imgui\imgui_draw.cpp" />
@@ -184,7 +185,6 @@
     <ClCompile Include="NoopCamera.cpp" />
     <ClCompile Include="ObjectContainer.cpp" />
     <ClCompile Include="ObjectManager.cpp" />
-    <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerFollowingCamera.cpp" />
     <ClCompile Include="RandomWalk.cpp" />
     <ClCompile Include="RenderAssetsContainer.cpp" />
@@ -289,6 +289,7 @@
     <ClInclude Include="ComponentBase.h" />
     <ClInclude Include="C_BoundingBox.h" />
     <ClInclude Include="C_Draw.h" />
+    <ClInclude Include="C_HealthSystem.h" />
     <ClInclude Include="C_Transform.h" />
     <ClInclude Include="debug\DebugManager.h" />
     <ClInclude Include="debug\imgui\imconfig.h" />
@@ -310,7 +311,6 @@
     <ClInclude Include="DrawingSetting.h" />
     <ClInclude Include="NoopCamera.h" />
     <ClInclude Include="ObjectManager.h" />
-    <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerFollowingCamera.h" />
     <ClInclude Include="PlayerSpeedManager.h" />
     <ClInclude Include="PlayerStatus.h" />

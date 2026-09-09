@@ -13,7 +13,10 @@
 // オブジェクトの当たり判定を制御するコンポーネント。
 
 // 機能
-// ・
+// ・OBBによる当たり判定の管理をする。
+// ・Transformに応じた当たり判定の更新し、シーン上の全てのオブジェクトと衝突判定を行う。
+// ・衝突したオブジェクトはHitObjects()で取得可能。
+// ・デバッグ時のみ当たり判定を表示する。
 
 // 前方宣言
 class C_Transform;
@@ -26,11 +29,11 @@ public:
 	explicit C_BoundingBox(Object& owner) : ComponentInputter(owner) {}
 	~C_BoundingBox() override {};
 
-	void Init() override;				// 初期化
-	void Update() override {};			// 更新
-	void LateUpdate() override {};		// Update完了後に更新
-	void NonStopUpdate() override;		// 時間停止を受けない更新
-	void Uninit() override {};			// 終了
+	void Init() override;			// 初期化
+	void Update() override {};		// 更新
+	void LateUpdate() override;		// Update完了後に更新
+	void NonStopUpdate() override;	// 時間停止を受けない更新
+	void Uninit() override {};		// 終了
 
 	// 当たり判定を取得
 	const Collision::BoundingBoxOBB& GetBoundingBox() const { return m_bounding_box; }
@@ -42,7 +45,7 @@ private:
 	Collision::BoundingBoxOBB m_bounding_box;	// 当たり判定
 	std::vector<ObjectID> m_hit_objects;		// 衝突したオブジェクト
 
-	C_Transform* m_c_transform;	// トランスフォームコンポーネント
+	C_Transform* m_c_transform = nullptr;	// トランスフォームコンポーネント
 
 	std::unique_ptr<BoxMesh> m_box_mesh;	// 当たり判定表示用ボックスメッシュ
 
@@ -52,5 +55,5 @@ private:
 	std::vector<std::shared_ptr<Material>> m_materials;	// マテリアル
 	std::vector<SUBSET> m_subsets;						// サブセット
 
-	Camera* m_camera;	// カメラ
+	Camera* m_camera = nullptr;	// カメラ
 };
