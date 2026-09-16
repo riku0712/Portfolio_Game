@@ -18,7 +18,7 @@ namespace drawingSetting
 	// 描画時に必要な共通コンテキストをまとめた構造体
 	struct RenderContext
 	{
-		Camera* cam;
+		Camera* camera;
 		Shader* shader;
 		MeshRenderer* meshRenderer;
 	};

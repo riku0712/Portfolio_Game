@@ -18,6 +18,10 @@ enum class ComponentType
 	BOUNDING_BOX,
 	BOUNDING_SPHERE,
 	HEALTH_SYSTEM,
+	PLAYER_MOVEMENT,
+	TRACKING,
+
+	CAMERA_SYSTEM,
 };
 
 // 前方宣言

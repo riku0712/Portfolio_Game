@@ -60,6 +60,26 @@ public:
 
 		return object_slot.object->GetAs<T>();
 	}
+	// IDによるオブジェクト取得（型不問）
+	Object* GetObjectByID(ObjectID id) const
+	{
+		// ID番号が存在しないのならば以下の処理を行わない
+		if (id.index >= m_object_slots.size())
+		{
+			return nullptr;
+		}
+
+		const ObjectSlot& object_slot = m_object_slots[id.index];
+
+		// 再利用された回数が異なるのならば以下の処理を行わない
+		if (!object_slot.object || object_slot.generation != id.generation)
+		{
+			return nullptr;
+		}
+
+		return object_slot.object.get();
+	}
+
 	// 型名によるオブジェクト取得
 	template<typename T>
 	std::vector<T*> GetObjectByType(ObjectType type) const
@@ -80,6 +100,7 @@ public:
 		}
 		return get_object;
 	}
+
 	// オブジェクト全取得
 	const std::vector<ObjectSlot>& GetAllObjects();
 

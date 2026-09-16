@@ -55,5 +55,5 @@ private:
 	std::vector<std::shared_ptr<Material>> m_materials;	// マテリアル
 	std::vector<SUBSET> m_subsets;						// サブセット
 
-	Camera* m_camera = nullptr;	// カメラ
+	Camera* m_camera;
 };

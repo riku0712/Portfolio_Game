@@ -1,24 +1,24 @@
-#include "NoopCamera.h"
-
-NoopCamera::NoopCamera()
-{
-}
-
-NoopCamera::~NoopCamera()
-{
-}
-
-// ‰Šú‰»ˆ—
-void NoopCamera::Init()
-{
-}
-
-// XVˆ—
-void NoopCamera::Update()
-{
-}
-
-//I—¹ˆ—
-void NoopCamera::Uninit()
-{
-}
+//#include "NoopCamera.h"
+//
+//NoopCamera::NoopCamera()
+//{
+//}
+//
+//NoopCamera::~NoopCamera()
+//{
+//}
+//
+//// åˆæœŸåŒ–å‡¦ç†
+//void NoopCamera::Init()
+//{
+//}
+//
+//// æ›´æ–°å‡¦ç†
+//void NoopCamera::Update()
+//{
+//}
+//
+////çµ‚äº†å‡¦ç†
+//void NoopCamera::Uninit()
+//{
+//}

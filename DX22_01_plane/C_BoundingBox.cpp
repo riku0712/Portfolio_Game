@@ -13,8 +13,8 @@ void C_BoundingBox::Init()
 	m_c_transform = GetOwner().GetComponent<C_Transform>();
 	assert(m_c_transform != nullptr);
 
-	// シーンのカメラを取得
-	m_camera = SceneManager::GetInstance().GetCamera();
+	// カメラを取得
+	m_camera = &SceneManager::GetInstance().GetCamera();
 	assert(m_camera != nullptr);
 
 	Transform transform = m_c_transform->GetTransform();

@@ -1,20 +1,20 @@
-#pragma once
-#include "Camera.h"
-
-// PlayerFollowingCameraƒNƒ‰ƒX
-// ƒvƒŒƒCƒ„[‚É’Ç]‚·‚éƒJƒƒ‰
-
-class PlayerFollowingCamera : public Camera
-{
-public:
-	PlayerFollowingCamera();
-	~PlayerFollowingCamera();
-
-	void Init() override;
-	void Update() override;
-	void Uninit() override;
-
-private:
-	// ƒJƒƒ‰‚ÌUŒü
-	float m_CameraYaw;
-};
+//#pragma once
+//#include "Camera.h"
+//
+//// PlayerFollowingCameraã‚¯ãƒ©ã‚¹
+//// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«è¿½å¾“ã™ã‚‹ã‚«ãƒ¡ãƒ©
+//
+//class PlayerFollowingCamera : public Camera
+//{
+//public:
+//	PlayerFollowingCamera();
+//	~PlayerFollowingCamera();
+//
+//	void Init() override;
+//	void Update() override;
+//	void Uninit() override;
+//
+//private:
+//	// ã‚«ãƒ¡ãƒ©ã®æŒ¯å‘
+//	float m_CameraYaw;
+//};

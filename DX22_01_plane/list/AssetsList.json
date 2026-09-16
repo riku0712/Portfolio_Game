@@ -1,0 +1,4 @@
+[
+  { "name": "Player", "model": "assets/model/car/delivery.obj", "texture_dir": "assets/model/enemy" },
+  { "name": "Zombie", "model": "assets/model/enemy/character-zombie.obj", "texture_dir": "assets/model/enemy" }
+]

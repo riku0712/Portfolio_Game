@@ -1,32 +1,33 @@
 #pragma once
 #include <d3d11.h>
+#include "Singleton.h"
 
-// WindowƒNƒ‰ƒX
-// ƒEƒBƒ“ƒhƒE‚Ì¶¬AƒƒbƒZ[ƒWƒ‹[ƒv‚ğŠÇ—‚·‚é
+//
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹
+//
+
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç”Ÿæˆã€ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒ«ãƒ¼ãƒ—ã‚’ç®¡ç†ã™ã‚‹ã€‚
+
+// æ©Ÿèƒ½
+// ãƒ»
+
 class Window
 {
+    SINGLETON(Window)
 public:
-    Window(const Window&) = delete;
-    Window& operator=(const Window&) = delete;
-    static Window& GetInstance()
-    {
-        static Window instance;
-        return instance;
-    }
+    bool Create();    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ä½œæˆ
 
-    bool Create();    // ƒEƒBƒ“ƒhƒEì¬
-
-    // •‚ğæ“¾
+    // å¹…ã‚’å–å¾—
     uint32_t GetWidth() const{
         return m_Width;
     }
 
-    // ‚‚³‚ğæ“¾
+    // é«˜ã•ã‚’å–å¾—
     uint32_t GetHeight() const{
         return m_Height;
     }
 
-    // ƒEƒCƒ“ƒhƒEƒnƒ“ƒhƒ‹‚ğ•Ô‚·
+    // ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«ã‚’è¿”ã™
     HWND GetWindow() const{
         return m_hWnd;
     }
@@ -35,11 +36,11 @@ private:
     Window();
     ~Window();
 
-    static HINSTANCE m_hInst;   // ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹
-    static HWND m_hWnd;         // ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
-    static uint32_t m_Width;    // ƒEƒBƒ“ƒhƒE‚Ì‰¡•
-    static uint32_t m_Height;   // ƒEƒBƒ“ƒhƒE‚Ìc•
+    static HINSTANCE m_hInst;   // ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«
+    static HWND m_hWnd;         // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
+    static uint32_t m_Width;    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®æ¨ªå¹…
+    static uint32_t m_Height;   // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç¸¦å¹…
 
-    // ƒEƒBƒ“ƒhƒEƒvƒƒV[ƒWƒƒ
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£
     static LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wp, LPARAM lp);
 };

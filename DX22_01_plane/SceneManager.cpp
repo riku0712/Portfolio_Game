@@ -1,3 +1,4 @@
+#include "ObjectContainer.h"
 #include "SceneManager.h"
 #include "SceneBase.h"
 #include "Camera.h"
@@ -11,8 +12,7 @@ SceneManager::SceneManager()
 }
 SceneManager::~SceneManager()
 {
-	// カメラ削除（一旦）
-	m_current_scene.get()->GetCamera()->Uninit();
+	GetCamera().Uninit();
 }
 
 void SceneManager::Init()
@@ -20,8 +20,7 @@ void SceneManager::Init()
 	// タイトルシーンで初期化
 	m_current_scene = std::make_unique<TitleScene>();
 	m_current_scene.get()->Init();
-	// カメラ初期化（一旦）
-	m_current_scene.get()->GetCamera()->Init();
+	GetCamera().Init();
 }
 
 // シーン遷移を予約
@@ -34,18 +33,13 @@ void SceneManager::NextScene(SceneName name)
 void SceneManager::Update()
 {
 	m_current_scene->Update();
-
-	// カメラ更新（一旦）
-	m_current_scene.get()->GetCamera()->Update();
+	GetCamera().Update();
 }
 
 // Update完了後に更新
 void SceneManager::LateUpdate()
 {
-	m_current_scene->Update();
-
-	// カメラ更新（一旦）
-	m_current_scene.get()->GetCamera()->Update();
+	m_current_scene->LateUpdate();
 
 	// シーンが予約されているならシーン遷移を行う
 	if (m_next_scene.has_value())
@@ -57,15 +51,16 @@ void SceneManager::LateUpdate()
 // 時間停止を受けない更新
 void SceneManager::NonStopUpdate()
 {
-	m_current_scene->Update();
-
-	// カメラ更新（一旦）
-	m_current_scene.get()->GetCamera()->Update();
+	m_current_scene->NonStopUpdate();
 }
 
-Camera* SceneManager::GetCamera()
+Camera& SceneManager::GetCamera()
 {
-	return m_current_scene.get()->GetCamera();
+	return m_current_scene->GetCamera();
+}
+const Camera& SceneManager::GetCamera() const
+{
+	return m_current_scene->GetCamera();
 }
 
 // シーン遷移

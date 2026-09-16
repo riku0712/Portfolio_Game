@@ -40,6 +40,9 @@ enum class ObjectType
 	// エフェクト
 	EFFECT,
 
+	// カメラ
+	CAMERA,
+
 	// UI関係
 	UI_BUTTON,
 	UI_HEALTH,
@@ -155,10 +158,12 @@ private:
 };
 
 // 型設定用
+// vector<std::unique_ptr<Object>>にまとめて入れられるようにするため、挟ませている。
 template <ObjectType type>
 class ObjectInputter : public Object
 {
 public:
+	// コンパイル時に決まるため、変更不可
 	static constexpr ObjectType Type = type;
 
 protected:

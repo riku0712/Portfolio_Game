@@ -4,41 +4,48 @@
 
 Input::Input()
 {
-	// ƒEƒBƒ“ƒhƒE‚Ì’†SÀ•W‚ğİ’è
+	// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ä¸­å¿ƒåº§æ¨™ã‚’è¨­å®š
 	cursorCenter = { (int)Window::GetInstance().GetWidth() / 2, (int)Window::GetInstance().GetHeight() / 2 };
 
 	DebugManager::GetInstance().SetDebugTarget(&cursorFixed, "CursorFixed");
 
 	VibrationTime = 0;
+
+	ZeroMemory(keyState, sizeof(keyState));
+	ZeroMemory(keyState_old, sizeof(keyState_old));
+	ZeroMemory(&controllerState, sizeof(controllerState));
+	ZeroMemory(&controllerState_old, sizeof(controllerState_old));
 }
 
 void Input::Update()
 {
-	// 1ƒtƒŒ[ƒ€‘O‚Ì“ü—Í‚ğ‹L˜^‚µ‚Ä‚¨‚­
+	// 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®å…¥åŠ›ã‚’è¨˜éŒ²ã—ã¦ãŠã
 	for (int i = 0; i < 256; i++) {keyState_old[i] = keyState[i]; }
 	controllerState_old = controllerState;
 
-	// ƒL[“ü—Í‚ğXV
+	// ã‚­ãƒ¼å…¥åŠ›ã‚’æ›´æ–°
 	BOOL hr = GetKeyboardState(keyState);
 
-	// ƒJ[ƒ\ƒ‹‚ÌÀ•W‚ğXV
+	// ã‚«ãƒ¼ã‚½ãƒ«ã®åº§æ¨™ã‚’æ›´æ–°
 	GetCursorPos(&cursorPosition);
-	// ƒJ[ƒ\ƒ‹‚ğ’†‰›‚ÉŒÅ’è
-	if (cursorFixed){
-		SetCursorPos(cursorCenter.x, cursorCenter.y);
-		ShowCursor(false);
+	// ã‚«ãƒ¼ã‚½ãƒ«ã‚’ä¸­å¤®ã«å›ºå®š
+	if (cursorFixed != cursorFixed_old) 
+	{
+		ShowCursor(!cursorFixed);
+		cursorFixed_old = cursorFixed;
 	}
-	else {
-		ShowCursor(true);
+	if (cursorFixed) 
+	{
+		SetCursorPos(cursorCenter.x, cursorCenter.y);
 	}
 
-	// ƒRƒ“ƒgƒ[ƒ‰[“ü—Í‚ğXV(XInput)
+	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼å…¥åŠ›ã‚’æ›´æ–°(XInput)
 	XInputGetState(0, &(controllerState));
 
-	// U“®Œp‘±ŠÔ‚ğƒJƒEƒ“ƒg
+	// æŒ¯å‹•ç¶™ç¶šæ™‚é–“ã‚’ã‚«ã‚¦ãƒ³ãƒˆ
 	if (VibrationTime > 0) {
 		VibrationTime--;
-		if (VibrationTime == 0) { //U“®Œp‘±ŠÔ‚ªŒo‚Á‚½‚ÉU“®‚ğ~‚ß‚é
+		if (VibrationTime == 0) { //æŒ¯å‹•ç¶™ç¶šæ™‚é–“ãŒçµŒã£ãŸæ™‚ã«æŒ¯å‹•ã‚’æ­¢ã‚ã‚‹
 			XINPUT_VIBRATION vibration;
 			ZeroMemory(&vibration, sizeof(XINPUT_VIBRATION));
 			vibration.wLeftMotorSpeed = 0;
@@ -50,7 +57,7 @@ void Input::Update()
 
 void Input::Release()
 {
-	// U“®‚ğI—¹‚³‚¹‚é
+	// æŒ¯å‹•ã‚’çµ‚äº†ã•ã›ã‚‹
 	XINPUT_VIBRATION vibration;
 	ZeroMemory(&vibration, sizeof(XINPUT_VIBRATION));
 	vibration.wLeftMotorSpeed = 0;
@@ -58,105 +65,104 @@ void Input::Release()
 	XInputSetState(0, &vibration);
 }
 
-// ƒL[“ü—Í
-bool Input::GetKeyPress(int key) //		ƒvƒŒƒX
+// ã‚­ãƒ¼å…¥åŠ›
+bool Input::GetKeyPress(int key) //		ãƒ—ãƒ¬ã‚¹
 {
 	return keyState[key] & 0x80;
 }
-bool Input::GetKeyTrigger(int key) //	ƒgƒŠƒK[
+bool Input::GetKeyTrigger(int key) //	ãƒˆãƒªã‚¬ãƒ¼
 {
 	return (keyState[key] & 0x80) && !(keyState_old[key] & 0x80);
 }
-bool Input::GetKeyRelease(int key) //	ƒŠƒŠ[ƒX
+bool Input::GetKeyRelease(int key) //	ãƒªãƒªãƒ¼ã‚¹
 {
 	return !(keyState[key] & 0x80) && (keyState_old[key] & 0x80);
 }
 
-// ƒJ[ƒ\ƒ‹‚ÌˆÚ“®—Êæ“¾
+// ã‚«ãƒ¼ã‚½ãƒ«ã®ç§»å‹•é‡å–å¾—
 DirectX::XMINT2 Input::GetCursorMovingDistance()
 {
-	// ˆÚ“®—Ê
 	DirectX::XMINT2 movingDistance = { 0, 0 };
-	movingDistance.x = cursorPosition.y - cursorCenter.y;
-	movingDistance.y = cursorPosition.x - cursorCenter.x;
+	movingDistance.x = cursorPosition.x - cursorCenter.x;
+	movingDistance.y = cursorPosition.y - cursorCenter.y;
 
 	return movingDistance;
 }
-// ƒJ[ƒ\ƒ‹‚ªŒÅ’è‚³‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©æ“¾
+// ã‚«ãƒ¼ã‚½ãƒ«ãŒå›ºå®šã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹å–å¾—
 bool Input::GetCursorFixed()
 {
 	return cursorFixed;
 }
-// ƒJ[ƒ\ƒ‹‚ğŒÅ’è‚·‚é‚©‚Ç‚¤‚©
+// ã‚«ãƒ¼ã‚½ãƒ«ã‚’å›ºå®šã™ã‚‹ã‹ã©ã†ã‹
 void Input::IsCursorFixed(const bool isFixed)
 {
 	cursorFixed = isFixed;
 }
 
 
-// ¶ƒAƒiƒƒOƒXƒeƒBƒbƒN
+// å·¦ã‚¢ãƒŠãƒ­ã‚°ã‚¹ãƒ†ã‚£ãƒƒã‚¯
 DirectX::XMFLOAT2 Input::GetLeftAnalogStick(void)
 {
-	SHORT x = controllerState.Gamepad.sThumbLX; // -32768`32767
-	SHORT y = controllerState.Gamepad.sThumbLY; // -32768`32767
+	SHORT x = controllerState.Gamepad.sThumbLX; // -32768ï½32767
+	SHORT y = controllerState.Gamepad.sThumbLY; // -32768ï½32767
 
 	DirectX::XMFLOAT2 res;
-	res.x = x / 32767.0f; // -1`1
-	res.y = y / 32767.0f; // -1`1
+	res.x = x / 32767.0f; // -1ï½1
+	res.y = y / 32767.0f; // -1ï½1
 	return res;
 }
-// ‰EƒAƒiƒƒOƒXƒeƒBƒbƒN
+// å³ã‚¢ãƒŠãƒ­ã‚°ã‚¹ãƒ†ã‚£ãƒƒã‚¯
 DirectX::XMFLOAT2 Input::GetRightAnalogStick(void)
 {
-	SHORT x = controllerState.Gamepad.sThumbRX; // -32768`32767
-	SHORT y = controllerState.Gamepad.sThumbRY; // -32768`32767
+	SHORT x = controllerState.Gamepad.sThumbRX; // -32768ï½32767
+	SHORT y = controllerState.Gamepad.sThumbRY; // -32768ï½32767
 
 	DirectX::XMFLOAT2 res;
-	res.x = x / 32767.0f; // -1`1
-	res.y = y / 32767.0f; // -1`1
+	res.x = x / 32767.0f; // -1ï½1
+	res.y = y / 32767.0f; // -1ï½1
 	return res;
 }
 
-// ¶ƒgƒŠƒK[
+// å·¦ãƒˆãƒªã‚¬ãƒ¼
 float Input::GetLeftTrigger(void)
 {
-	BYTE t = controllerState.Gamepad.bLeftTrigger; // 0`255
+	BYTE t = controllerState.Gamepad.bLeftTrigger; // 0ï½255
 	return t / 255.0f;
 }
-// ‰EƒgƒŠƒK[
+// å³ãƒˆãƒªã‚¬ãƒ¼
 float Input::GetRightTrigger(void)
 {
-	BYTE t = controllerState.Gamepad.bRightTrigger; // 0`255
+	BYTE t = controllerState.Gamepad.bRightTrigger; // 0ï½255
 	return t / 255.0f;
 }
 
-// ƒ{ƒ^ƒ““ü—Í
-bool Input::GetButtonPress(WORD btn) //		ƒvƒŒƒX
+// ãƒœã‚¿ãƒ³å…¥åŠ›
+bool Input::GetButtonPress(WORD btn) //		ãƒ—ãƒ¬ã‚¹
 {
 	return (controllerState.Gamepad.wButtons & btn) != 0;
 }
-bool Input::GetButtonTrigger(WORD btn) //	ƒgƒŠƒK[
+bool Input::GetButtonTrigger(WORD btn) //	ãƒˆãƒªã‚¬ãƒ¼
 {
 	return (controllerState.Gamepad.wButtons & btn) != 0 && (controllerState_old.Gamepad.wButtons & btn) == 0;
 }
-bool Input::GetButtonRelease(WORD btn) //	ƒŠƒŠ[ƒX
+bool Input::GetButtonRelease(WORD btn) //	ãƒªãƒªãƒ¼ã‚¹
 {
 	return (controllerState.Gamepad.wButtons & btn) == 0 && (controllerState_old.Gamepad.wButtons & btn) != 0;
 }
 
-// U“®
+// æŒ¯å‹•
 void Input::SetVibration(int frame, float powor)
 {
-	// XINPUT_VIBRATION\‘¢‘Ì‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ğì¬
+	// XINPUT_VIBRATIONæ§‹é€ ä½“ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ä½œæˆ
 	XINPUT_VIBRATION vibration;
 	ZeroMemory(&vibration, sizeof(XINPUT_VIBRATION));
 
-	// ƒ‚[ƒ^[‚Ì‹­“x‚ğİ’èi0`65535j
+	// ãƒ¢ãƒ¼ã‚¿ãƒ¼ã®å¼·åº¦ã‚’è¨­å®šï¼ˆ0ï½65535ï¼‰
 	vibration.wLeftMotorSpeed = (WORD)(powor * 65535.0f);
 	vibration.wRightMotorSpeed = (WORD)(powor * 65535.0f);
 	XInputSetState(0, &vibration);
 
-	// U“®Œp‘±ŠÔ‚ğ‘ã“ü
+	// æŒ¯å‹•ç¶™ç¶šæ™‚é–“ã‚’ä»£å…¥
 	VibrationTime = frame;
 }
 

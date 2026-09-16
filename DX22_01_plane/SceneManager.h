@@ -40,7 +40,8 @@ public:
 	void LateUpdate();		// Update完了後に更新
 	void NonStopUpdate();	// 時間停止を受けない更新
 
-	Camera* GetCamera();	// カメラ取得（一旦）
+	Camera& GetCamera();	// カメラ取得
+	const Camera& GetCamera() const;	// カメラ取得
 
 private:
 	SceneManager();

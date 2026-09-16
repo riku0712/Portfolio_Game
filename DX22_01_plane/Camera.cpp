@@ -1,45 +1,71 @@
 #include "Renderer.h"
 #include "Camera.h"
 #include "Window.h"
-#include "input.h"
-#include "Game.h"
-#include "TimeManager.h"
+#include "ObjectContainer.h"
+#include "C_Transform.h"
+#include "debug//DebugManager.h"
 
 #include "Player.h"
-#include "Material.h"
-#include "Texture.h"
+#include "C_Tracking.h"
 
-#include "debug//DebugManager.h"
-#include "ObjectManager.h"
-
-Camera::Camera()
-	:m_Transform(Vector3{ 0.0f, 10.0f, -60.0f }, Vector3{ 0.0f, 0.0f, 0.0f }, Vector3{ 1.0f, 1.0f, 1.0f })
-	,m_Target()
-	,m_ViewMatrix()
+void Camera::UniqueInit()
 {
+	AddComponent<C_Transform>();
+	AddComponent<C_Tracking>();
+
+	C_Transform* p_transform = GetComponent<C_Transform>();
+	Transform transform;
+	transform.position = { 0.0f, 10.0f, -30.0f };
+	transform.rotation = { 0.0f, 0.0f, 0.0f };
+	transform.scale = { 1.0f, 1.0f, 1.0f };
+	p_transform->SetTransform(transform);
+
+	C_Tracking* p_tracking = GetComponent<C_Tracking>();
+	p_tracking->Start();
+}
+
+void Camera::UniqueUpdate()
+{
+	auto t = ObjectContainer::GetInstance().GetObjectByType<Player>(ObjectType::PLAYER);
+
+	C_Tracking* p_tracking = GetComponent<C_Tracking>();
+	p_tracking->SetTarget(t[0]->GetID());
+}
+
+void Camera::UniqueUninit()
+{
+
 }
 
 // 描画処理
-void Camera::SetCamera(const CameraType cameraType)
+void Camera::SetCamera(CameraType cameraType)
 {
 	switch (cameraType)
 	{
 	case CameraType::_3D:
 	{
-		// 前後
-		float pitch = DirectX::XMConvertToRadians(m_Transform.rotation.x);
-		// 左右
-		float yaw = DirectX::XMConvertToRadians(m_Transform.rotation.y);
-		// 傾き
-		float roll = DirectX::XMConvertToRadians(m_Transform.rotation.z);
+		C_Transform* p_transform = GetComponent<C_Transform>();
+		Transform transform = p_transform->GetTransform();
 
-		Matrix rotationMatrix = Matrix::CreateFromYawPitchRoll(yaw, pitch, roll);
+		DirectX::SimpleMath::Vector3 rotation = transform.rotation;
 
-		// ビュー変換後列作成
-		Vector3 up = Vector3::Transform(Vector3(0, 1, 0), rotationMatrix);
-		m_ViewMatrix = DirectX::XMMatrixLookAtLH(m_Transform.position, m_Target, up);	// 左手系
+		// カメラの向きから回転行列を作成
+		DirectX::SimpleMath::Matrix rotationMatrix = 
+			DirectX::SimpleMath::Matrix::CreateFromYawPitchRoll(rotation.y, rotation.x, rotation.z);
 
-		Renderer::SetViewMatrix(&m_ViewMatrix);
+		// カメラの前方向を求める
+		DirectX::SimpleMath::Vector3 forward =
+			DirectX::SimpleMath::Vector3::Transform(DirectX::SimpleMath::Vector3(0.0f, 0.0f, 1.0f), rotationMatrix);
+		// カメラの上方向を求める
+		DirectX::SimpleMath::Vector3 up =
+			DirectX::SimpleMath::Vector3::Transform(DirectX::SimpleMath::Vector3(0.0f, 1.0f, 0.0f), rotationMatrix);
+
+		// 注視点の座標
+		DirectX::SimpleMath::Vector3 FocusPosition = transform.position + forward;
+
+		// ビュー行列を作成し、レンダラーに設定
+		m_viewMatrix = DirectX::XMMatrixLookAtLH(transform.position, FocusPosition, up);
+		Renderer::SetViewMatrix(&m_viewMatrix);
 
 		// プロジェクション行列の生成
 		constexpr float fieldOfView = DirectX::XMConvertToRadians(45.0f);    // 視野角
@@ -49,7 +75,7 @@ void Camera::SetCamera(const CameraType cameraType)
 		float farPlane = 1000.0f;      // ファークリップ
 
 		// プロジェクション行列の生成
-		Matrix projectionMatrix;
+		DirectX::SimpleMath::Matrix projectionMatrix;
 		projectionMatrix = DirectX::XMMatrixPerspectiveFovLH(fieldOfView, aspectRatio, nearPlane, farPlane);	//左手系
 
 		Renderer::SetProjectionMatrix(&projectionMatrix);
@@ -58,16 +84,17 @@ void Camera::SetCamera(const CameraType cameraType)
 	case CameraType::_2D:
 	{
 		// ビュー変換後列作成
-		Vector3 pos = { 0.0f, 0.0f, -10.0f };
-		Vector3 tgt = { 0.0f, 0.0f, 1.0f };
-		Vector3 up = Vector3(0.0f, 1.0f, 0.0f);
-		m_ViewMatrix = DirectX::XMMatrixLookAtLH(pos, tgt, up);	// 左手系
-		Renderer::SetViewMatrix(&m_ViewMatrix);
+		DirectX::SimpleMath::Vector3 pos = { 0.0f, 0.0f, -10.0f };
+		DirectX::SimpleMath::Vector3 tgt = { 0.0f, 0.0f, 1.0f };
+		DirectX::SimpleMath::Vector3 up = DirectX::SimpleMath::Vector3(0.0f, 1.0f, 0.0f);
+		m_viewMatrix = DirectX::XMMatrixLookAtLH(pos, tgt, up);	// 左手系
+		Renderer::SetViewMatrix(&m_viewMatrix);
 
 		float nearPlane = 1.0f;        // ニアクリップ
 		float farPlane = 1000.0f;      // ファークリップ
+
 		// プロジェクション行列の生成
-		Matrix projectionMatrix;
+		DirectX::SimpleMath::Matrix projectionMatrix;
 		projectionMatrix = DirectX::XMMatrixOrthographicLH(static_cast<float>(Window::GetInstance().GetWidth()), static_cast<float>(Window::GetInstance().GetHeight()), nearPlane, farPlane);
 		projectionMatrix = DirectX::XMMatrixTranspose(projectionMatrix);
 		Renderer::SetProjectionMatrix(&projectionMatrix);

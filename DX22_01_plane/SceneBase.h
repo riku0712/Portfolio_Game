@@ -2,7 +2,6 @@
 #include <iostream>
 #include <memory>
 #include <vector>
-#include "ObjectContainer.h"
 #include "Camera.h"
 
 //
@@ -12,14 +11,14 @@
 // シーンを作成するための基底クラス。
 
 // 機能
-// ・
+// ・シーンの初期化、更新、終了処理を定義している。
+// ・シーンで唯一のカメラを持つ。
 
-//Scene クラス
 class SceneBase
 {
 public:
-	SceneBase() = default;
-	virtual ~SceneBase() { m_Cameras.clear(); }
+	SceneBase();
+	virtual ~SceneBase() = default;
 
 	virtual void Init() = 0;			// 初期化
 	virtual void Update() = 0;			// 更新
@@ -27,8 +26,8 @@ public:
 	virtual void NonStopUpdate() = 0;	// 時間停止を受けない更新
 	virtual void Uninit() = 0;			// 終了
 
-	Camera* GetCamera() { return m_Cameras[0].get(); }
+	Camera& GetCamera() { return *m_camera; }
 
 protected:
-	std::vector<std::unique_ptr<Camera>> m_Cameras;	// カメラ群
+	std::unique_ptr<Camera> m_camera;	// カメラ
 };

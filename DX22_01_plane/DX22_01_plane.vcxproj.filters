@@ -100,6 +100,12 @@
     <Filter Include="ソース ファイル\kari_okiba\Meshs">
       <UniqueIdentifier>{b646d221-8a49-4d1f-8d49-72c4ccb016b1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\kari_okiba\Systems">
+      <UniqueIdentifier>{0c85cfef-0f6e-409b-82cf-d49d43172132}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\kari_okiba\Systems\Camera">
+      <UniqueIdentifier>{2ee9e79f-b716-4ecd-9dfe-127a10478a61}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stb_image.cpp">
@@ -120,13 +126,7 @@
     <ClCompile Include="Application.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
-    <ClCompile Include="input.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
     <ClCompile Include="sound.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Window.cpp">
       <Filter>ソース ファイル\System</Filter>
     </ClCompile>
     <ClCompile Include="Texture2D.cpp">
@@ -192,9 +192,6 @@
     <ClCompile Include="ObjectManager.cpp">
       <Filter>ソース ファイル\System\Manager</Filter>
     </ClCompile>
-    <ClCompile Include="Camera.cpp">
-      <Filter>ソース ファイル\System\Camera</Filter>
-    </ClCompile>
     <ClCompile Include="NoopCamera.cpp">
       <Filter>ソース ファイル\System\Camera</Filter>
     </ClCompile>
@@ -243,9 +240,6 @@
     <ClCompile Include="C_BoundingBox.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
-    <ClCompile Include="Collision_suzuki.cpp">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClCompile>
     <ClCompile Include="StaticMesh.cpp">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
     </ClCompile>
@@ -256,6 +250,30 @@
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClCompile>
     <ClCompile Include="C_HealthSystem.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="C_PlayerMovement.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="input.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Window.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
+    <ClCompile Include="Collision_suzuki.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="SceneBase.cpp">
+      <Filter>ソース ファイル\kari_okiba\Scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="C_Tracking.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
   </ItemGroup>
@@ -287,13 +305,7 @@
     <ClInclude Include="Application.h">
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
-    <ClInclude Include="input.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
     <ClInclude Include="sound.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Window.h">
       <Filter>ヘッダー ファイル\System</Filter>
     </ClInclude>
     <ClInclude Include="Texture2D.h">
@@ -374,9 +386,6 @@
     <ClInclude Include="ObjectManager.h">
       <Filter>ヘッダー ファイル\System\Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Camera.h">
-      <Filter>ヘッダー ファイル\System\Camera</Filter>
-    </ClInclude>
     <ClInclude Include="NoopCamera.h">
       <Filter>ヘッダー ファイル\System\Camera</Filter>
     </ClInclude>
@@ -402,9 +411,6 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="RenderAssetsContainer.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClInclude>
-    <ClInclude Include="ComponentBase.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="SoundManager.h">
@@ -443,9 +449,6 @@
     <ClInclude Include="C_BoundingBox.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
-    <ClInclude Include="Collision_suzuki.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClInclude>
     <ClInclude Include="Mesh.h">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
     </ClInclude>
@@ -459,6 +462,30 @@
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClInclude>
     <ClInclude Include="C_HealthSystem.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="C_PlayerMovement.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="input.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Window.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="Collision_suzuki.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>ソース ファイル\kari_okiba\Systems\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="ComponentBase.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="C_Tracking.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
   </ItemGroup>

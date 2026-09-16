@@ -10,13 +10,13 @@
 
 // 機能
 // ・座標、回転、大きさを保持する。
-// ・トランスフォームの参照を提供する。
+// ・トランスフォームのコピーを取得、設定を行える。
 
 // トランスフォーム
 struct Transform
 {
 	DirectX::SimpleMath::Vector3 position{ 0.0f,0.0f,0.0f };	// 座標
-	DirectX::SimpleMath::Vector3 rotation{ 0.0f,0.0f,0.0f };	// 回転
+	DirectX::SimpleMath::Vector3 rotation{ 0.0f,0.0f,0.0f };	// 向き（度）
 	DirectX::SimpleMath::Vector3 scale{ 1.0f,1.0f,1.0f };		// 大きさ
 
 	DirectX::SimpleMath::Matrix GetMatrix() const {
@@ -26,9 +26,14 @@ struct Transform
 			DirectX::SimpleMath::Matrix::CreateTranslation(position.x, position.y, position.z);
 
 		// 回転
+		// 度からラジアンに変換
+		float yaw = DirectX::XMConvertToRadians(rotation.y);
+		float pitch = DirectX::XMConvertToRadians(rotation.x);
+		float roll = DirectX::XMConvertToRadians(rotation.z);
+
 		DirectX::SimpleMath::Matrix rotation_mtx;
 		rotation_mtx =
-			DirectX::SimpleMath::Matrix::CreateFromYawPitchRoll(rotation.y, rotation.x, rotation.z);
+			DirectX::SimpleMath::Matrix::CreateFromYawPitchRoll(yaw, pitch, roll);
 
 		// 拡大縮小
 		DirectX::SimpleMath::Matrix scale_mtx;
@@ -39,6 +44,18 @@ struct Transform
 		DirectX::SimpleMath::Matrix mtx = scale_mtx * rotation_mtx * position_mtx;
 
 		return mtx;
+	}
+
+	// 度からラジアンに変換
+	DirectX::SimpleMath::Vector3 GetRadians()
+	{
+		float pitch = DirectX::XMConvertToRadians(rotation.x);
+		float yaw = DirectX::XMConvertToRadians(rotation.y);
+		float roll = DirectX::XMConvertToRadians(rotation.z);
+
+		DirectX::SimpleMath::Vector3 radian = { pitch, yaw, roll };
+
+		return radian;
 	}
 };
 
@@ -54,8 +71,18 @@ public:
 	void NonStopUpdate() override {};	// 時間停止を受けない更新
 	void Uninit() override {};			// 終了
 
-	Transform& GetTransform() { return m_transform; }	// トランスフォーム取得
+	// トランスフォームを取得
+	const Transform& GetTransform() const{ return m_transform; }
+	DirectX::SimpleMath::Vector3 GetPosition() const { return m_transform.position; }
+	DirectX::SimpleMath::Vector3 GetRotation() const { return m_transform.rotation; }
+	DirectX::SimpleMath::Vector3 GetScale() const { return m_transform.scale; }
+
+	// トランスフォームを設定
+	void SetTransform(Transform transform) { m_transform = transform; }
+	void SetPosition(DirectX::SimpleMath::Vector3 positon) { m_transform.position = positon; }
+	void SetRotation(DirectX::SimpleMath::Vector3 rotation) { m_transform.rotation = rotation; }
+	void SetScale(DirectX::SimpleMath::Vector3 scale) { m_transform.scale = scale; }
 
 private:
-	Transform m_transform{};	// トランスフォーム
+	Transform m_transform {};	// トランスフォーム
 };

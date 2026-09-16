@@ -4,7 +4,7 @@
 #include "DrawingSetting.h"
 #include "Material.h"
 #include "Texture.h"
-#include "Camera.h"
+#include "camera.h"
 #include "SceneManager.h"
 #include "C_Transform.h"
 
@@ -15,8 +15,8 @@ void C_Draw::Init()
 	m_c_transform = GetOwner().GetComponent<C_Transform>();
 	assert(m_c_transform != nullptr);
 
-	// シーンのカメラを取得
-	m_camera = SceneManager::GetInstance().GetCamera();
+	// カメラを取得
+	m_camera = &SceneManager::GetInstance().GetCamera();
 	assert(m_camera != nullptr);
 
 	RenderAsset assets;

@@ -1,16 +1,16 @@
-#pragma once
-#include "Camera.h"
-
-// NoopCameraƒNƒ‰ƒX
-// ‰½‚à‚µ‚È‚¢ƒJƒƒ‰
-
-class NoopCamera : public Camera
-{
-public:
-	NoopCamera();
-	~NoopCamera();
-
-	void Init() override;
-	void Update() override;
-	void Uninit() override;
-};
+//#pragma once
+//#include "Camera.h"
+//
+//// NoopCameraã‚¯ãƒ©ã‚¹
+//// ä½•ã‚‚ã—ãªã„ã‚«ãƒ¡ãƒ©
+//
+//class NoopCamera : public Camera
+//{
+//public:
+//	NoopCamera();
+//	~NoopCamera();
+//
+//	void Init() override;
+//	void Update() override;
+//	void Uninit() override;
+//};

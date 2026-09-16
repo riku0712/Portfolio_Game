@@ -1,0 +1,64 @@
+#include <cassert>
+#include <iostream>
+#include "C_Tracking.h"
+#include "C_Transform.h"
+#include "ObjectContainer.h"
+
+// 初期化
+void C_Tracking::Init()
+{
+	// 所有者のトランスフォームコンポーネントを取得
+	m_c_transform = GetOwner().GetComponent<C_Transform>();
+	assert(m_c_transform != nullptr);
+}
+
+// 更新
+void C_Tracking::Update()
+{
+	if (m_isTracking)
+	{
+		// 追跡対象を取得
+		Object* target = ObjectContainer::GetInstance().GetObjectByID(m_targetID);
+		// 存在しなければ追跡しない
+		if (target == nullptr)
+		{
+			return;
+		}
+
+		// 追跡対象のトランスフォームコンポーネントを取得
+		C_Transform* targetTransformComponent = target->GetComponent<C_Transform>();
+		// 存在しなければ追跡しない
+		if (targetTransformComponent == nullptr)
+		{
+			return;
+		}
+
+		// このオブジェクトのトランスフォーム
+		Transform transform = m_c_transform->GetTransform();
+		// 追跡対象のトランスフォーム
+		Transform targetTransform = targetTransformComponent->GetTransform();
+
+		// このオブジェクトから追跡対象への方向ベクトル
+		DirectX::SimpleMath::Vector3 direction = targetTransform.position - transform.position;
+
+		// 追跡対象に近すぎる場合は追跡しない
+		constexpr float epsilon = 0.001f;
+		if (direction.LengthSquared() < epsilon)
+		{
+			return;
+		}
+
+		// 左右
+		const float yaw = std::atan2(direction.x, direction.z);
+		// 上下
+		const float horizontalDistance = std::sqrt(direction.x * direction.x + direction.z * direction.z);
+		const float pitch = -std::atan2(direction.y, horizontalDistance);
+
+		// 計算した向きを設定
+		transform.rotation.y = yaw;
+		transform.rotation.x = pitch;
+
+		// トランスフォームを適応
+		m_c_transform->SetRotation(transform.rotation);
+	}
+}

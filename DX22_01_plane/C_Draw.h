@@ -44,5 +44,5 @@ private:
 	std::vector<SUBSET> m_subsets;						// サブセット
 	std::vector<std::shared_ptr<Texture>> m_textures;	// テクスチャ
 
-	Camera* m_camera;	// カメラ
+	Camera* m_camera;
 };

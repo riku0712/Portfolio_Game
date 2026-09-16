@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -170,6 +170,8 @@
     <ClCompile Include="C_BoundingBox.cpp" />
     <ClCompile Include="C_Draw.cpp" />
     <ClCompile Include="C_HealthSystem.cpp" />
+    <ClCompile Include="C_PlayerMovement.cpp" />
+    <ClCompile Include="C_Tracking.cpp" />
     <ClCompile Include="debug\DebugManager.cpp" />
     <ClCompile Include="debug\imgui\imgui.cpp" />
     <ClCompile Include="debug\imgui\imgui_draw.cpp" />
@@ -185,10 +187,12 @@
     <ClCompile Include="NoopCamera.cpp" />
     <ClCompile Include="ObjectContainer.cpp" />
     <ClCompile Include="ObjectManager.cpp" />
+    <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerFollowingCamera.cpp" />
     <ClCompile Include="RandomWalk.cpp" />
     <ClCompile Include="RenderAssetsContainer.cpp" />
     <ClCompile Include="RenderAssetsManager.cpp" />
+    <ClCompile Include="SceneBase.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SoundManager.cpp" />
     <ClCompile Include="TestObject.cpp" />
@@ -290,6 +294,7 @@
     <ClInclude Include="C_BoundingBox.h" />
     <ClInclude Include="C_Draw.h" />
     <ClInclude Include="C_HealthSystem.h" />
+    <ClInclude Include="C_Tracking.h" />
     <ClInclude Include="C_Transform.h" />
     <ClInclude Include="debug\DebugManager.h" />
     <ClInclude Include="debug\imgui\imconfig.h" />
@@ -303,6 +308,8 @@
     <ClInclude Include="EnemyBreed.h" />
     <ClInclude Include="EnemyFactory.h" />
     <ClInclude Include="ObjectContainer.h" />
+    <ClInclude Include="Player.h" />
+    <ClInclude Include="C_PlayerMovement.h" />
     <ClInclude Include="RenderAssetsContainer.h" />
     <ClInclude Include="RenderAssetsManager.h" />
     <ClInclude Include="Enemy.h" />

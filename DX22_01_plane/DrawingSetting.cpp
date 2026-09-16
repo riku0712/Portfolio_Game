@@ -42,12 +42,12 @@ namespace drawingSetting
 	void DrawMesh3D(RenderContext* renderContext, MeshDrawData meshDrawData)
 	{
 		// 3D描画
-		renderContext->cam->SetCamera(CameraType::_3D);
+		renderContext->camera->SetCamera(CameraType::_3D);
 
 		Transform transform = meshDrawData.transform;
 
 		// SRT情報作成
-		Matrix worldmtx = transform.GetMatrix();
+		DirectX::SimpleMath::Matrix worldmtx = transform.GetMatrix();
 		Renderer::SetWorldMatrix(&worldmtx); // GPUにセット
 
 		renderContext->shader->SetGPU();

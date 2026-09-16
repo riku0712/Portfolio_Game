@@ -1,3 +1,4 @@
+#include "nlohmann/json.hpp"
 #include "RenderAssetsContainer.h"
 #include "DrawingSetting.h"
 #include <fstream>
@@ -7,9 +8,8 @@
 void RenderAssetsContainer::LoadAllAssets()
 {
 	// 描画用アセットをまとめたリストのファイルパス
-	const std::string filePath = "list/RenderAssetsList.txt"; 
+	const std::string filePath = "list/AssetsList.json"; 
 	std::ifstream file(filePath);	// ファイル
-	std::string line;				// ファイルから取り出した行
 
 	// ファイルが開けなかった場合、エラーを出す
 	if (!file.is_open())
@@ -19,32 +19,30 @@ void RenderAssetsContainer::LoadAllAssets()
 		std::abort();	// 強制停止（現状はこのように処理）
 	}
 
+	nlohmann::json json_data;
+	try
+	{
+		json_data = nlohmann::json::parse(file);
+	}
+	catch (const nlohmann::json::parse_error& error)
+	{
+		const std::string errorMessage = "JSON parse error: " + std::string(error.what());
+		MessageBoxA(NULL, errorMessage.c_str(), "Error", MB_OK);
+		std::abort();	// 強制停止（現状はこのように処理）
+	}
+
 	// 現在、取り出している行の番号
 	// 何行目でエラーが起きたかの判別用
-	int line_num = 0;
-	while (std::getline(file, line))
+	for (const auto & entry : json_data)
 	{
-		++line_num;
+		std::string load_name = entry.value("name", "");
+		std::string load_model = entry.value("model", "");
+		std::string load_texture = entry.value("texture_dir", "");
 
-		// 空行であれば、スキップ
-		if (line.empty())
+		if (load_name.empty() || load_model.empty())
 		{
+			// フィールド不足エラー
 			continue;
-		}
-
-		std::string load_name;		// 識別用の名前
-		std::stringstream ss(line);	// モデルのデータやテクスチャを読み込む
-		std::string load_model;		// モデル
-		std::string load_texture;	// テクスチャ
-
-		// カンマで区切られた名前、モデル、テクスチャを取得
-		// 正しく取得できなければ、エラーを出す
-		if (!std::getline(ss, load_name, ',') || !std::getline(ss, load_model, ',') || !std::getline(ss, load_texture, ','))
-		{
-			const std::string errorMessage = 
-				" This line num is invalid " + std::to_string(line_num) + " : " + line;
-			MessageBoxA(NULL, errorMessage.c_str(), "Error", MB_OK);
-			std::abort();	// 強制停止（現状はこのように処理）
 		}
 
 		// 描画用アセットを読み込む

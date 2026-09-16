@@ -1,9 +1,9 @@
 #pragma once
-#include <d3d11.h>  // DirectX11‚ğg‚¤‚½‚ß‚Ìƒwƒbƒ_[ƒtƒ@ƒCƒ‹
-#include <DirectXMath.h> // DirextX‚Ì”ŠwŠÖ˜A‚Ìƒwƒbƒ_[ƒtƒ@ƒCƒ‹
+#include <d3d11.h>  // DirectX11ã‚’ä½¿ã†ãŸã‚ã®ãƒ˜ãƒƒãƒ€ãƒ¼ãƒ•ã‚¡ã‚¤ãƒ«
+#include <DirectXMath.h> // DirextXã®æ•°å­¦é–¢é€£ã®ãƒ˜ãƒƒãƒ€ãƒ¼ãƒ•ã‚¡ã‚¤ãƒ«
 
-#include <Xinput.h> //	XInput‚ğg‚¤‚½‚ß‚Ìƒwƒbƒ_[ƒtƒ@ƒCƒ‹
-#pragma comment (lib, "xinput.lib") //	XInput‚ğg‚¤‚½‚ß‚É•K—v
+#include <Xinput.h> //	XInputã‚’ä½¿ã†ãŸã‚ã®ãƒ˜ãƒƒãƒ€ãƒ¼ãƒ•ã‚¡ã‚¤ãƒ«
+#pragma comment (lib, "xinput.lib") //	XInputã‚’ä½¿ã†ãŸã‚ã«å¿…è¦
 
 #define XINPUT_A              0x1000
 #define XINPUT_B              0x2000
@@ -15,47 +15,10 @@
 #define XINPUT_RIGHT          0x0008
 #define XINPUT_START          0x0010
 #define XINPUT_BACK           0x0020
-#define XINPUT_LEFT_THUMB     0x0040 //¶ƒXƒeƒBƒbƒN‰Ÿ‚µ‚İ
-#define XINPUT_RIGHT_THUMB    0x0080 //‰EƒXƒeƒBƒbƒN‰Ÿ‚µ‚İ
+#define XINPUT_LEFT_THUMB     0x0040 //å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯æŠ¼ã—è¾¼ã¿
+#define XINPUT_RIGHT_THUMB    0x0080 //å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯æŠ¼ã—è¾¼ã¿
 #define XINPUT_LEFT_SHOULDER  0x0100 //L
 #define XINPUT_RIGHT_SHOULDER 0x0200 //R
-
-#define VK_0 0x30
-#define VK_1 0x31
-#define VK_2 0x32
-#define VK_3 0x33
-#define VK_4 0x34
-#define VK_5 0x35
-#define VK_6 0x36
-#define VK_7 0x37
-#define VK_8 0x38
-#define VK_9 0x39
-#define VK_A 0x41
-#define VK_B 0x42
-#define VK_C 0x43
-#define VK_D 0x44
-#define VK_E 0x45
-#define VK_F 0x46
-#define VK_G 0x47
-#define VK_H 0x48
-#define VK_I 0x49
-#define VK_J 0x4A
-#define VK_K 0x4B
-#define VK_L 0x4C
-#define VK_M 0x4D
-#define VK_N 0x4E
-#define VK_O 0x4F
-#define VK_P 0x50
-#define VK_Q 0x51
-#define VK_R 0x52
-#define VK_S 0x53
-#define VK_T 0x54
-#define VK_U 0x45
-#define VK_V 0x56
-#define VK_W 0x57
-#define VK_X 0x58
-#define VK_Y 0x59
-#define VK_Z 0x5A
 
 class Input {
 public:
@@ -67,56 +30,57 @@ public:
 		return instance;
 	}
 
-	void Update(); //XV
-	void Release(); //‰ğ•ú
+	void Update(); //æ›´æ–°
+	void Release(); //è§£æ”¾
 
-	// ƒL[“ü—Í
-	bool GetKeyPress(int key);   //	ƒvƒŒƒX(‰Ÿ‚µ‚Ä‚¢‚éŠÔ‚¸‚Á‚Æ)
-	bool GetKeyTrigger(int key); //	ƒgƒŠƒK[(‰Ÿ‚µn‚ß‚½)
-	bool GetKeyRelease(int key); //	ƒŠƒŠ[ƒX(‰Ÿ‚µI‚í‚Á‚½)
+	// ã‚­ãƒ¼å…¥åŠ›
+	bool GetKeyPress(int key);   //	ãƒ—ãƒ¬ã‚¹(æŠ¼ã—ã¦ã„ã‚‹é–“ãšã£ã¨)
+	bool GetKeyTrigger(int key); //	ãƒˆãƒªã‚¬ãƒ¼(æŠ¼ã—å§‹ã‚ãŸæ™‚)
+	bool GetKeyRelease(int key); //	ãƒªãƒªãƒ¼ã‚¹(æŠ¼ã—çµ‚ã‚ã£ãŸæ™‚)
 
-	// ƒJ[ƒ\ƒ‹‚ÌˆÚ“®—Êæ“¾
+	// ã‚«ãƒ¼ã‚½ãƒ«ã®ç§»å‹•é‡å–å¾—
 	DirectX::XMINT2 GetCursorMovingDistance();
-	// ƒJ[ƒ\ƒ‹‚ªŒÅ’è‚³‚ê‚Ä‚¢‚é‚©‚Ç‚¤‚©æ“¾
+	// ã‚«ãƒ¼ã‚½ãƒ«ãŒå›ºå®šã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹å–å¾—
 	bool GetCursorFixed();
-	// ƒJ[ƒ\ƒ‹‚ğŒÅ’è‚·‚é‚©‚Ç‚¤‚©
+	// ã‚«ãƒ¼ã‚½ãƒ«ã‚’å›ºå®šã™ã‚‹ã‹ã©ã†ã‹
 	void IsCursorFixed(const bool);
 
-	// ƒAƒiƒƒOƒXƒeƒBƒbƒN(ƒRƒ“ƒgƒ[ƒ‰[)
+	// ã‚¢ãƒŠãƒ­ã‚°ã‚¹ãƒ†ã‚£ãƒƒã‚¯(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼)
 	DirectX::XMFLOAT2 GetLeftAnalogStick(void);
 	DirectX::XMFLOAT2 GetRightAnalogStick(void);
 
-	// ƒgƒŠƒK[(ƒRƒ“ƒgƒ[ƒ‰[)
+	// ãƒˆãƒªã‚¬ãƒ¼(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼)
 	float GetLeftTrigger(void);
 	float GetRightTrigger(void);
 
-	// ƒ{ƒ^ƒ““ü—Í(ƒRƒ“ƒgƒ[ƒ‰[)
-	bool GetButtonPress(WORD btn);   //	ƒvƒŒƒX(‰Ÿ‚µ‚Ä‚¢‚éŠÔ‚¸‚Á‚Æ)
-	bool GetButtonTrigger(WORD btn); //	ƒgƒŠƒK[(‰Ÿ‚µn‚ß‚½)
-	bool GetButtonRelease(WORD btn); //	ƒŠƒŠ[ƒX(‰Ÿ‚µI‚í‚Á‚½)
+	// ãƒœã‚¿ãƒ³å…¥åŠ›(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼)
+	bool GetButtonPress(WORD btn);   //	ãƒ—ãƒ¬ã‚¹(æŠ¼ã—ã¦ã„ã‚‹é–“ãšã£ã¨)
+	bool GetButtonTrigger(WORD btn); //	ãƒˆãƒªã‚¬ãƒ¼(æŠ¼ã—å§‹ã‚ãŸæ™‚)
+	bool GetButtonRelease(WORD btn); //	ãƒªãƒªãƒ¼ã‚¹(æŠ¼ã—çµ‚ã‚ã£ãŸæ™‚)
 
-	// U“®(ƒRƒ“ƒgƒ[ƒ‰[)
-	//	flameFU“®‚ğŒp‘±‚·‚éŠÔ(’PˆÊFƒtƒŒ[ƒ€)
-	//	powerFU“®‚Ì‹­‚³(0`1)
+	// æŒ¯å‹•(ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼)
+	//	flameï¼šæŒ¯å‹•ã‚’ç¶™ç¶šã™ã‚‹æ™‚é–“(å˜ä½ï¼šãƒ•ãƒ¬ãƒ¼ãƒ )
+	//	powerï¼šæŒ¯å‹•ã®å¼·ã•(0ï½1)
 	void SetVibration(int frame = 1, float powor = 1);
 
 private:
 	Input();
 
-	// ƒL[“ü—Íî•ñ‚ğ•Û‘¶‚·‚é•Ï”
+	// ã‚­ãƒ¼å…¥åŠ›æƒ…å ±ã‚’ä¿å­˜ã™ã‚‹å¤‰æ•°
 	BYTE keyState[256];
 	BYTE keyState_old[256];
 
-	// ƒJ[ƒ\ƒ‹‚ÌÀ•W‚ğ•Û‘¶‚·‚é•Ï”
+	// ã‚«ãƒ¼ã‚½ãƒ«ã®åº§æ¨™ã‚’ä¿å­˜ã™ã‚‹å¤‰æ•°
 	POINT cursorCenter = { 0, 0 };
 	POINT cursorPosition = { 0, 0 };
-	// ƒJ[ƒ\ƒ‹‚ÌÀ•W‚ğŒÅ’è‚·‚é‚©‚Ç‚¤‚©
+	// ã‚«ãƒ¼ã‚½ãƒ«ã®åº§æ¨™ã‚’å›ºå®šã™ã‚‹ã‹ã©ã†ã‹
 	bool cursorFixed = false;
+	bool cursorFixed_old = false;
 
-	// ƒRƒ“ƒgƒ[ƒ‰[“ü—Íî•ñ‚ğ•Û‘¶‚·‚é•Ï”
+	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼å…¥åŠ›æƒ…å ±ã‚’ä¿å­˜ã™ã‚‹å¤‰æ•°
 	XINPUT_STATE controllerState;
 	XINPUT_STATE controllerState_old;
 
-	int VibrationTime; //U“®Œp‘±ŠÔ‚ğƒJƒEƒ“ƒg‚·‚é•Ï”
+	int VibrationTime; //æŒ¯å‹•ç¶™ç¶šæ™‚é–“ã‚’ã‚«ã‚¦ãƒ³ãƒˆã™ã‚‹å¤‰æ•°
 };
 
