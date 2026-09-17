@@ -71,17 +71,6 @@ HRESULT Renderer::Init()
 		&m_pDeviceContext); // 作成されたデバイスコンテキストを受け取るポインタ
 	if (FAILED(hr)) return hr;
 
-	// IMGUI初期設定
-	IMGUI_CHECKVERSION();
-	ImGui::CreateContext();
-	ImGuiIO& io = ImGui::GetIO();
-
-	ImGui::StyleColorsDark();
-
-	// ImGuiのWindows用バックエンドとDirectX11用バックエンドの初期化をする
-	ImGui_ImplWin32_Init(Window::GetInstance().GetWindow());
-	ImGui_ImplDX11_Init(m_pDevice, m_pDeviceContext);
-
 	// レンダーターゲットビュー・デプスステンシルバッファ・デプスステンシルビュー作成
 	hr = CreateRenderAndDepthResources();
 	if (FAILED(hr)) return hr;

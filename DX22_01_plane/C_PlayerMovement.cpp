@@ -11,12 +11,17 @@ void C_PlayerMovement::Init()
 	assert(m_c_transform != nullptr);
 }
 
-// 更新
-void C_PlayerMovement::Update()
+// Update完了後に更新
+void C_PlayerMovement::LateUpdate()
 {
 	// 前進
 	Transform transform = m_c_transform->GetTransform();
-	//transform.position.z += 0.1f;
+
+	if (Input::GetInstance().GetKeyPress('W'))
+	{
+		transform.position.z += -0.1f;
+	}
+
 
 	//左右移動
 	if (Input::GetInstance().GetKeyPress('A') || Input::GetInstance().GetKeyPress(VK_LEFT))

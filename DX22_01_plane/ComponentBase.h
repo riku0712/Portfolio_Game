@@ -20,6 +20,7 @@ enum class ComponentType
 	HEALTH_SYSTEM,
 	PLAYER_MOVEMENT,
 	TRACKING,
+	FOLLOW,
 
 	CAMERA_SYSTEM,
 };

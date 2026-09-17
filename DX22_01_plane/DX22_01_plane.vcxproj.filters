@@ -43,9 +43,6 @@
     <Filter Include="ソース ファイル\System\Manager">
       <UniqueIdentifier>{974a68e0-e1f2-47ec-a76d-3714a1a16b71}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\Control">
-      <UniqueIdentifier>{697c1774-5a67-40fa-9664-6eca645343ab}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\EnemyAction">
       <UniqueIdentifier>{03338188-8bb8-4850-b7de-461ffec4cf60}</UniqueIdentifier>
     </Filter>
@@ -106,6 +103,9 @@
     <Filter Include="ソース ファイル\kari_okiba\Systems\Camera">
       <UniqueIdentifier>{2ee9e79f-b716-4ecd-9dfe-127a10478a61}</UniqueIdentifier>
     </Filter>
+    <Filter Include="ソース ファイル\Control">
+      <UniqueIdentifier>{697c1774-5a67-40fa-9664-6eca645343ab}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="stb_image.cpp">
@@ -134,24 +134,6 @@
     </ClCompile>
     <ClCompile Include="debug\DebugManager.cpp">
       <Filter>ソース ファイル\Debug</Filter>
-    </ClCompile>
-    <ClCompile Include="debug\imgui\imgui_widgets.cpp">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClCompile>
-    <ClCompile Include="debug\imgui\imgui_impl_dx11.cpp">
-      <Filter>ソース ファイル\Debug\ImGui</Filter>
-    </ClCompile>
-    <ClCompile Include="debug\imgui\imgui_draw.cpp">
-      <Filter>ソース ファイル\Debug\ImGui</Filter>
-    </ClCompile>
-    <ClCompile Include="debug\imgui\imgui.cpp">
-      <Filter>ソース ファイル\Debug\ImGui</Filter>
-    </ClCompile>
-    <ClCompile Include="debug\imgui\imgui_impl_win32.cpp">
-      <Filter>ソース ファイル\Debug\ImGui</Filter>
-    </ClCompile>
-    <ClCompile Include="debug\imgui\imgui_tables.cpp">
-      <Filter>ソース ファイル\Debug\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="TimeManager.cpp">
       <Filter>ソース ファイル\System\Manager</Filter>
@@ -276,6 +258,27 @@
     <ClCompile Include="C_Tracking.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
+    <ClCompile Include="C_Follow.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="debug\imgui\imgui.cpp">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="debug\imgui\imgui_draw.cpp">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="debug\imgui\imgui_impl_dx11.cpp">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="debug\imgui\imgui_impl_win32.cpp">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="debug\imgui\imgui_tables.cpp">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="debug\imgui\imgui_widgets.cpp">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -313,33 +316,6 @@
     </ClInclude>
     <ClInclude Include="Transform.h">
       <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\DebugManager.h">
-      <Filter>ヘッダー ファイル\Debug</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imconfig.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imgui.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imgui_impl_dx11.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imgui_impl_win32.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imgui_internal.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imstb_rectpack.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imstb_textedit.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </ClInclude>
-    <ClInclude Include="debug\imgui\imstb_truetype.h">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="TimeManager.h">
       <Filter>ヘッダー ファイル\System\Manager</Filter>
@@ -488,6 +464,36 @@
     <ClInclude Include="C_Tracking.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
+    <ClInclude Include="C_Follow.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\DebugManager.h">
+      <Filter>ソース ファイル\Debug</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imgui.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imstb_textedit.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imstb_truetype.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imstb_rectpack.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imgui_internal.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imgui_impl_win32.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imgui_impl_dx11.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="debug\imgui\imconfig.h">
+      <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\common.hlsl">
@@ -507,9 +513,6 @@
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="debug\imgui\imgui.ini">
-      <Filter>ヘッダー ファイル\Debug\ImGui</Filter>
-    </None>
     <None Include="ClassDiagram.cd" />
   </ItemGroup>
 </Project>

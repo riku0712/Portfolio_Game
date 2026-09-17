@@ -17,17 +17,17 @@ void C_Tracking::Update()
 {
 	if (m_isTracking)
 	{
-		// 追跡対象を取得
+		// 対象を取得
 		Object* target = ObjectContainer::GetInstance().GetObjectByID(m_targetID);
-		// 存在しなければ追跡しない
+		// 存在しなければ追視しない
 		if (target == nullptr)
 		{
 			return;
 		}
 
-		// 追跡対象のトランスフォームコンポーネントを取得
+		// 対象のトランスフォームコンポーネントを取得
 		C_Transform* targetTransformComponent = target->GetComponent<C_Transform>();
-		// 存在しなければ追跡しない
+		// 存在しなければ追視しない
 		if (targetTransformComponent == nullptr)
 		{
 			return;
@@ -35,13 +35,14 @@ void C_Tracking::Update()
 
 		// このオブジェクトのトランスフォーム
 		Transform transform = m_c_transform->GetTransform();
-		// 追跡対象のトランスフォーム
+		// 対象のトランスフォーム
 		Transform targetTransform = targetTransformComponent->GetTransform();
+		targetTransform.position += m_offset;
 
-		// このオブジェクトから追跡対象への方向ベクトル
+		// このオブジェクトから対象への方向ベクトル
 		DirectX::SimpleMath::Vector3 direction = targetTransform.position - transform.position;
 
-		// 追跡対象に近すぎる場合は追跡しない
+		// 対象に近すぎる場合は追視しない
 		constexpr float epsilon = 0.001f;
 		if (direction.LengthSquared() < epsilon)
 		{
@@ -58,7 +59,7 @@ void C_Tracking::Update()
 		transform.rotation.y = yaw;
 		transform.rotation.x = pitch;
 
-		// トランスフォームを適応
+		// 向きを更新
 		m_c_transform->SetRotation(transform.rotation);
 	}
 }

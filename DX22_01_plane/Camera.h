@@ -22,13 +22,9 @@ public:
 protected:
 	void UniqueInit() override;				// オブジェクトごとの初期化
 	void UniqueUpdate() override;			// オブジェクトごとの更新
-	void UniqueLateUpdate() override {};	// オブジェクトごとのUpdate完了後に更新
-	void UniqueNonStopUpdate() override {};	// オブジェクトごとの時間停止を受けない更新
+	void UniqueLateUpdate() override;		// オブジェクトごとのUpdate完了後に更新
+	void UniqueNonStopUpdate() override;	// オブジェクトごとの時間停止を受けない更新
 	void UniqueUninit() override;			// オブジェクトごとの終了
-
-	DirectX::SimpleMath::Vector3 m_target;		// 注視点
-	DirectX::SimpleMath::Matrix	m_viewMatrix;
-
 private:
 
 };

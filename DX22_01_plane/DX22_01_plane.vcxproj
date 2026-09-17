@@ -169,6 +169,7 @@
     <ClCompile Include="Collision_suzuki.cpp" />
     <ClCompile Include="C_BoundingBox.cpp" />
     <ClCompile Include="C_Draw.cpp" />
+    <ClCompile Include="C_Follow.cpp" />
     <ClCompile Include="C_HealthSystem.cpp" />
     <ClCompile Include="C_PlayerMovement.cpp" />
     <ClCompile Include="C_Tracking.cpp" />
@@ -293,6 +294,7 @@
     <ClInclude Include="ComponentBase.h" />
     <ClInclude Include="C_BoundingBox.h" />
     <ClInclude Include="C_Draw.h" />
+    <ClInclude Include="C_Follow.h" />
     <ClInclude Include="C_HealthSystem.h" />
     <ClInclude Include="C_Tracking.h" />
     <ClInclude Include="C_Transform.h" />
@@ -400,7 +402,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />
-    <None Include="debug\imgui\imgui.ini" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

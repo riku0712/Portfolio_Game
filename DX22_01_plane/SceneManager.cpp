@@ -40,6 +40,7 @@ void SceneManager::Update()
 void SceneManager::LateUpdate()
 {
 	m_current_scene->LateUpdate();
+	GetCamera().LateUpdate();
 
 	// シーンが予約されているならシーン遷移を行う
 	if (m_next_scene.has_value())
@@ -52,6 +53,7 @@ void SceneManager::LateUpdate()
 void SceneManager::NonStopUpdate()
 {
 	m_current_scene->NonStopUpdate();
+	GetCamera().NonStopUpdate();
 }
 
 Camera& SceneManager::GetCamera()

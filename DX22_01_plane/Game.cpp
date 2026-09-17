@@ -91,9 +91,6 @@ void Game::NonStopUpdate()
 // 終了
 void Game::Uninit()
 {
-	// デバッグ終了
-	DebugManager::GetInstance().Uninit();
-
 	// オブジェクトをすべて削除
 	ObjectContainer::GetInstance().DeleteAllObjects();
 

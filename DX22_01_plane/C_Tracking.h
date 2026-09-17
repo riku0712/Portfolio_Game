@@ -4,10 +4,10 @@
 #include "Object.h"
 
 //
-// 追跡コンポーネント
+// 追視コンポーネント
 //
 
-// 指定のオブジェクトを追跡する機能を持たせるコンポーネント。
+// 指定のオブジェクトを追視する機能を持たせるコンポーネント。
 
 // 機能
 // ・追跡対象となるオブジェクトを設定し、
@@ -31,13 +31,19 @@ public:
 	void NonStopUpdate() override {};	// 時間停止を受けない更新
 	void Uninit() override {};			// 終了
 
-	void SetTarget(ObjectID id) { m_targetID = id; }			// 追跡対象を設定
-	void Start() { m_isTracking = true; }	// 追跡開始
-	void Stop() { m_isTracking = false; }	// 追跡終了
+	// 対象を設定
+	void SetTarget(ObjectID id) { m_targetID = id; }
+	// 対象からどれだけ注視点をずらすかを設定
+	void SetOffset(DirectX::SimpleMath::Vector3 offset) { m_offset = offset; }
+
+	void Start() { m_isTracking = true; }	// 開始
+	void Stop() { m_isTracking = false; }	// 終了
 
 private:
 	C_Transform* m_c_transform;		// トランスフォームコンポーネント
-	ObjectID m_targetID = { 0,0 };	// 追跡対象ID
+	ObjectID m_targetID = { 0,0 };	// 対象ID
 
-	bool m_isTracking = false;	// 追跡するかどうか
+	DirectX::SimpleMath::Vector3 m_offset{};	// 対象からどれだけ注視点をずらすか
+
+	bool m_isTracking = false;	// 追視するかどうか
 };

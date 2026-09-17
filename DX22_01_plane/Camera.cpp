@@ -7,21 +7,31 @@
 
 #include "Player.h"
 #include "C_Tracking.h"
+#include "C_Follow.h"
 
 void Camera::UniqueInit()
 {
 	AddComponent<C_Transform>();
 	AddComponent<C_Tracking>();
+	AddComponent<C_Follow>();
 
 	C_Transform* p_transform = GetComponent<C_Transform>();
 	Transform transform;
-	transform.position = { 0.0f, 10.0f, -30.0f };
+	transform.position = { 0.0f, 0.0f, 0.0f };
 	transform.rotation = { 0.0f, 0.0f, 0.0f };
 	transform.scale = { 1.0f, 1.0f, 1.0f };
 	p_transform->SetTransform(transform);
 
 	C_Tracking* p_tracking = GetComponent<C_Tracking>();
+	DirectX::SimpleMath::Vector3 offset = { 0.0f, 2.5f, 0.0f };
+	p_tracking->SetOffset(offset);
 	p_tracking->Start();
+
+	C_Follow* p_follow = GetComponent<C_Follow>();
+	DirectX::SimpleMath::Vector3 distance = { 0.0f, 3.0f, 8.0f };
+	p_follow->SetDistance(distance);
+	p_follow->SetFollowSpeed(2.5f);
+	p_follow->Start();
 }
 
 void Camera::UniqueUpdate()
@@ -30,6 +40,19 @@ void Camera::UniqueUpdate()
 
 	C_Tracking* p_tracking = GetComponent<C_Tracking>();
 	p_tracking->SetTarget(t[0]->GetID());
+
+	C_Follow* p_follow = GetComponent<C_Follow>();
+	p_follow->SetTarget(t[0]->GetID());
+}
+
+void Camera::UniqueLateUpdate()
+{
+
+}
+
+void Camera::UniqueNonStopUpdate()
+{
+
 }
 
 void Camera::UniqueUninit()
@@ -64,8 +87,8 @@ void Camera::SetCamera(CameraType cameraType)
 		DirectX::SimpleMath::Vector3 FocusPosition = transform.position + forward;
 
 		// ビュー行列を作成し、レンダラーに設定
-		m_viewMatrix = DirectX::XMMatrixLookAtLH(transform.position, FocusPosition, up);
-		Renderer::SetViewMatrix(&m_viewMatrix);
+		DirectX::SimpleMath::Matrix viewMatrix = DirectX::XMMatrixLookAtLH(transform.position, FocusPosition, up);
+		Renderer::SetViewMatrix(&viewMatrix);
 
 		// プロジェクション行列の生成
 		constexpr float fieldOfView = DirectX::XMConvertToRadians(45.0f);    // 視野角
@@ -87,8 +110,8 @@ void Camera::SetCamera(CameraType cameraType)
 		DirectX::SimpleMath::Vector3 pos = { 0.0f, 0.0f, -10.0f };
 		DirectX::SimpleMath::Vector3 tgt = { 0.0f, 0.0f, 1.0f };
 		DirectX::SimpleMath::Vector3 up = DirectX::SimpleMath::Vector3(0.0f, 1.0f, 0.0f);
-		m_viewMatrix = DirectX::XMMatrixLookAtLH(pos, tgt, up);	// 左手系
-		Renderer::SetViewMatrix(&m_viewMatrix);
+		DirectX::SimpleMath::Matrix viewMatrix = DirectX::XMMatrixLookAtLH(pos, tgt, up);	// 左手系
+		Renderer::SetViewMatrix(&viewMatrix);
 
 		float nearPlane = 1.0f;        // ニアクリップ
 		float farPlane = 1000.0f;      // ファークリップ
