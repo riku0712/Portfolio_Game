@@ -28,21 +28,20 @@ public:
 	void Uninit() override {};			// 終了
 
 	// 対象を設定
-	void SetTarget(ObjectID id) { m_targetID = id; }
+	void SetTarget(ObjectID id) { m_target_id = id; }
 	// 対象との距離を設定
 	void SetDistance(DirectX::SimpleMath::Vector3 distance) { m_distance = distance; }
 	// 尾行する速度を設定
-	void SetFollowSpeed(float speed) { m_followSpeed = speed; }
+	void SetFollowSpeed(float speed) { m_follow_speed = speed; }
 
-	void Start() { m_isFollow = true; }	// 開始
-	void Stop() { m_isFollow = false; }	// 終了
+	void Start() { m_is_follow = true; }	// 開始
+	void Stop() { m_is_follow = false; }	// 終了
 
 private:
 	C_Transform* m_c_transform;		// トランスフォームコンポーネント
-	ObjectID m_targetID = { 0,0 };	// 対象ID
+	ObjectID m_target_id = { 0,0 };	// 対象ID
 
 	DirectX::SimpleMath::Vector3 m_distance{};	// 対象との距離
-	float m_followSpeed = 1.0f;					// 尾行する速度
-
-	bool m_isFollow = false;	// 尾行するかどうか
+	float m_follow_speed = 1.0f;					// 尾行する速度
+	bool m_is_follow = false;	// 尾行するかどうか
 };

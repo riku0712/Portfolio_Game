@@ -5,46 +5,79 @@
 
 class MeshRenderer {
 protected:
-	VertexBuffer<VERTEX_3D>	m_VertexBuffer;		// ’¸“_ƒoƒbƒtƒ@
-	IndexBuffer				m_IndexBuffer;		// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@
-	int						m_IndexNum = 0;		// ƒCƒ“ƒfƒbƒNƒX”
+	IndexBuffer				m_index_buffer;		// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡
+	int32_t					m_index_num = 0;	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+	std::vector<VERTEX_3D>	m_vertices;			// é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿
+	VertexBuffer<VERTEX_3D>	m_vertex_buffer;	// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡
+
 public:
 	virtual void Init(Mesh& mesh) 
 	{
-		m_VertexBuffer.Create(mesh.GetVertices());
-		m_IndexBuffer.Create(mesh.GetIndices());
-		m_IndexNum = static_cast<int>(mesh.GetIndices().size());
+		m_vertices = mesh.GetVertices();
+		m_vertex_buffer.Create(mesh.GetVertices());
+		m_index_buffer.Create(mesh.GetIndices());
+		m_index_num = static_cast<int32_t>(mesh.GetIndices().size());
 	}
 
-	// •`‰æ‘Oˆ—
+	void SetUVOffset(float u, float v)
+	{
+		for (auto& vertex : m_vertices)
+		{
+			vertex.uv.x += u;
+			vertex.uv.y += v;
+		}
+		m_vertex_buffer.Modify(m_vertices);
+	}
+
+	void SetUV(int32_t index, float u, float v)
+	{
+		if (index >= m_vertices.size()) return;
+
+		m_vertices[index].uv.x = u;
+		m_vertices[index].uv.y = v;
+		m_vertex_buffer.Modify(m_vertices);
+	}
+
+	void SetUVScale(float scale_u, float scale_v)
+	{
+		for (auto& vertex : m_vertices)
+		{
+			vertex.uv.x *= scale_u;
+			vertex.uv.y *= scale_v;
+		}
+		m_vertex_buffer.Modify(m_vertices);
+	}
+
+
+	// æç”»å‰å‡¦ç†
 	virtual void BeforeDraw()
 	{
 		ID3D11DeviceContext* devicecontext = Renderer::GetDeviceContext();
 
-		// ƒgƒ|ƒƒW[‚ğƒZƒbƒgi‹ŒƒvƒŠƒ~ƒeƒBƒuƒ^ƒCƒvj
+		// ãƒˆãƒãƒ­ã‚¸ãƒ¼ã‚’ã‚»ãƒƒãƒˆï¼ˆæ—§ãƒ—ãƒªãƒŸãƒ†ã‚£ãƒ–ã‚¿ã‚¤ãƒ—ï¼‰
 		devicecontext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
-		m_VertexBuffer.SetGPU();			// ’¸“_ƒoƒbƒtƒ@‚ğƒZƒbƒg
-		m_IndexBuffer.SetGPU();				// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ğƒZƒbƒg
+		m_vertex_buffer.SetGPU();	// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
+		m_index_buffer.SetGPU();	// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 	}
 
-	// ƒTƒuƒZƒbƒg•`‰æ
-	virtual void DrawSubset(unsigned int indexnum,unsigned int baseindex,unsigned int basevertexindex ) 
+	// ã‚µãƒ–ã‚»ãƒƒãƒˆæç”»
+	virtual void DrawSubset(int32_t index_num, int32_t base_index, int32_t base_vertex_index )
 	{
 		Renderer::GetDeviceContext()->DrawIndexed(
-			indexnum,								// •`‰æ‚·‚éƒCƒ“ƒfƒbƒNƒX”i–Ê”~‚Rj
-			baseindex,								// Å‰‚ÌƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌˆÊ’u
-			basevertexindex);						// ’¸“_ƒoƒbƒtƒ@‚ÌÅ‰‚©‚çg‚¤
+			index_num,								// æç”»ã™ã‚‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°ï¼ˆé¢æ•°Ã—ï¼“ï¼‰
+			base_index,								// æœ€åˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½ç½®
+			base_vertex_index);						// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æœ€åˆã‹ã‚‰ä½¿ã†
 	}
 
-	// •`‰æ
+	// æç”»
 	virtual void Draw() 
 	{
-		BeforeDraw();								// •`‰æ‘Oˆ—
+		BeforeDraw();	// æç”»å‰å‡¦ç†
 
 		Renderer::GetDeviceContext()->DrawIndexed(
-			m_IndexNum,								// •`‰æ‚·‚éƒCƒ“ƒfƒbƒNƒX”i–Ê”~‚Rj
-			0,										// Å‰‚ÌƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ÌˆÊ’u
-			0);										// ’¸“_ƒoƒbƒtƒ@‚ÌÅ‰‚©‚çg‚¤
+			m_index_num,	// æç”»ã™ã‚‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°ï¼ˆé¢æ•°Ã—ï¼“ï¼‰
+			0,				// æœ€åˆã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã®ä½ç½®
+			0);				// é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ã®æœ€åˆã‹ã‚‰ä½¿ã†
 	}
 };

@@ -21,6 +21,7 @@ enum class ComponentType
 	PLAYER_MOVEMENT,
 	TRACKING,
 	FOLLOW,
+	UV_SCROLL,
 
 	CAMERA_SYSTEM,
 };

@@ -158,7 +158,6 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="BoxMesh.cpp" />
     <ClCompile Include="Camera.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -173,6 +172,7 @@
     <ClCompile Include="C_HealthSystem.cpp" />
     <ClCompile Include="C_PlayerMovement.cpp" />
     <ClCompile Include="C_Tracking.cpp" />
+    <ClCompile Include="C_UVScroll.cpp" />
     <ClCompile Include="debug\DebugManager.cpp" />
     <ClCompile Include="debug\imgui\imgui.cpp" />
     <ClCompile Include="debug\imgui\imgui_draw.cpp" />
@@ -183,6 +183,7 @@
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyAction.cpp" />
     <ClCompile Include="EnemyFactory.cpp" />
+    <ClCompile Include="Floor.cpp" />
     <ClCompile Include="HPControl.cpp" />
     <ClCompile Include="DrawingSetting.cpp" />
     <ClCompile Include="NoopCamera.cpp" />
@@ -196,8 +197,6 @@
     <ClCompile Include="SceneBase.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SoundManager.cpp" />
-    <ClCompile Include="TestObject.cpp" />
-    <ClCompile Include="TestObject2.cpp" />
     <ClCompile Include="Zombie.cpp" />
     <ClCompile Include="ScoreManager.cpp" />
     <ClCompile Include="TimeManager.cpp" />
@@ -289,6 +288,7 @@
     <ClInclude Include="AssimpPerse.h" />
     <ClInclude Include="BoxMesh.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="CardMesh.h" />
     <ClInclude Include="Collision.h" />
     <ClInclude Include="Collision_suzuki.h" />
     <ClInclude Include="ComponentBase.h" />
@@ -298,6 +298,7 @@
     <ClInclude Include="C_HealthSystem.h" />
     <ClInclude Include="C_Tracking.h" />
     <ClInclude Include="C_Transform.h" />
+    <ClInclude Include="C_UVScroll.h" />
     <ClInclude Include="debug\DebugManager.h" />
     <ClInclude Include="debug\imgui\imconfig.h" />
     <ClInclude Include="debug\imgui\imgui.h" />
@@ -309,6 +310,7 @@
     <ClInclude Include="debug\imgui\imstb_truetype.h" />
     <ClInclude Include="EnemyBreed.h" />
     <ClInclude Include="EnemyFactory.h" />
+    <ClInclude Include="Floor.h" />
     <ClInclude Include="ObjectContainer.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="C_PlayerMovement.h" />
@@ -329,8 +331,6 @@
     <ClInclude Include="Singleton.h" />
     <ClInclude Include="SoundData.h" />
     <ClInclude Include="SoundManager.h" />
-    <ClInclude Include="TestObject.h" />
-    <ClInclude Include="TestObject2.h" />
     <ClInclude Include="TimeManager.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="Ground.h">

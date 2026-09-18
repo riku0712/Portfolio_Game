@@ -1,8 +1,13 @@
+#include <iostream>
+#include <fstream>
+#include <sstream>
 #include "nlohmann/json.hpp"
 #include "RenderAssetsContainer.h"
 #include "DrawingSetting.h"
-#include <fstream>
-#include <sstream>
+
+#include "StaticMesh.h"
+#include "BoxMesh.h"
+#include "CardMesh.h"
 
 // すべてのアセットをロード
 void RenderAssetsContainer::LoadAllAssets()
@@ -61,6 +66,51 @@ void RenderAssetsContainer::LoadAllAssets()
 
 		m_assets_map[load_name] = std::move(asset);
 	}
+
+	LoadPrimitive();
+}
+
+void RenderAssetsContainer::LoadPrimitive()
+{
+	RenderAsset asset;
+
+	std::unique_ptr<CardMesh> card_mesh = std::make_unique<CardMesh>();
+	DirectX::SimpleMath::Vector2 scale = { 1.0f, 1.0f };
+	card_mesh->Init(scale, DirectX::SimpleMath::Color(1.0f, 1.0f, 1.0f, 1.0f));
+
+	asset.mesh_renderer.Init(*card_mesh);
+
+	// シェーダオブジェクト生成
+	asset.shader.Create("shader/unlitTextureVS.hlsl", "shader/unlitTexturePS.hlsl");
+
+	// サブセット情報取得
+	SUBSET card_subset;
+	card_subset.MaterialIdx = 0;
+	card_subset.IndexNum = card_mesh->GetIndices().size();
+	card_subset.IndexBase = 0;
+	card_subset.VertexBase = 0;
+
+	asset.subsets = { card_subset };
+
+	// テクスチャ読み込み
+	std::shared_ptr<Texture> floor_texture = std::make_shared<Texture>();
+	floor_texture->Load("assets/texture/Designer.png");
+	asset.textures = { floor_texture };
+
+	// マテリアル設定
+	MATERIAL material{};
+	material.Ambient = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+	material.Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+	material.Specular = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
+	material.Emission = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 0.0f);
+	material.Shiness = 0.0f;
+	material.TextureEnable = TRUE;
+
+	std::shared_ptr<Material> card_material = std::make_shared<Material>();
+	card_material->Create(material);
+	asset.materials = { card_material };
+
+	m_assets_map["StageFloor"] = std::move(asset);
 }
 
 // アセット取得

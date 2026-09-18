@@ -2,18 +2,19 @@
 #include "Object.h"
 
 //
-// テストオブジェクトクラス
+// 床オブジェクトクラス
 //
 
-// テスト用。
+// 床を構成するオブジェクトクラス。
 
-class TestObject : public ObjectInputter<ObjectType::TEST>
+// 機能
+// ・
+
+class Floor : public ObjectInputter<ObjectType::STAGE_FLOOR>
 {
-private:
-
 public:
-	explicit TestObject(ObjectID id) : ObjectInputter(id) {}
-	~TestObject() = default;
+	explicit Floor(ObjectID id) : ObjectInputter(id) {}
+	~Floor() = default;
 
 protected:
 	void UniqueInit() override;				// オブジェクトごとの初期化
@@ -21,4 +22,6 @@ protected:
 	void UniqueLateUpdate() override;		// オブジェクトごとのUpdate完了後に更新
 	void UniqueNonStopUpdate() override;	// オブジェクトごとの時間停止を受けない更新
 	void UniqueUninit() override;			// オブジェクトごとの終了
+
+private:
 };

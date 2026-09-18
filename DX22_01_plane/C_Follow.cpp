@@ -14,10 +14,10 @@ void C_Follow::Init()
 // Update完了後に更新
 void C_Follow::LateUpdate()
 {
-	if (m_isFollow)
+	if (m_is_follow)
 	{
 		// 対象を取得
-		Object* target = ObjectContainer::GetInstance().GetObjectByID(m_targetID);
+		Object* target = ObjectContainer::GetInstance().GetObjectByID(m_target_id);
 		// 存在しなければ尾行しない
 		if (target == nullptr)
 		{
@@ -25,9 +25,9 @@ void C_Follow::LateUpdate()
 		}
 
 		// 対象のトランスフォームコンポーネントを取得
-		C_Transform* targetTransformComponent = target->GetComponent<C_Transform>();
+		C_Transform* target_transform_component = target->GetComponent<C_Transform>();
 		// 存在しなければ尾行しない
-		if (targetTransformComponent == nullptr)
+		if (target_transform_component == nullptr)
 		{
 			return;
 		}
@@ -35,11 +35,11 @@ void C_Follow::LateUpdate()
 		// このオブジェクトのトランスフォーム
 		Transform transform = m_c_transform->GetTransform();
 		// 対象のトランスフォーム
-		const Transform targetTransform = targetTransformComponent->GetTransform();
+		const Transform target_transform = target_transform_component->GetTransform();
 
 		// このオブジェクトから対象への方向ベクトル
 		DirectX::SimpleMath::Vector3 direction 
-			= (targetTransform.position + m_distance) - transform.position;
+			= (target_transform.position + m_distance) - transform.position;
 
 		// 対象に近すぎる場合は尾行しない
 		constexpr float epsilon = 0.01f;
@@ -48,13 +48,13 @@ void C_Follow::LateUpdate()
 			return;
 		}
 
-		const float deltaTime = TimeManager::GetInstance().GetDeltaTime();	// デルタタイム
+		const float delta_time = TimeManager::GetInstance().GetDeltaTime();	// デルタタイム
 
 		// 接近中の座標を作成
-		float alpha = 1.0f - std::exp(-m_followSpeed * deltaTime);
-		DirectX::SimpleMath::Vector3 newPosition = transform.position + direction * alpha;
+		float alpha = 1.0f - std::exp(-m_follow_speed * delta_time);
+		DirectX::SimpleMath::Vector3 new_position = transform.position + direction * alpha;
 
 		// 座標を更新
-		m_c_transform->SetPosition(newPosition);
+		m_c_transform->SetPosition(new_position);
 	}
 }

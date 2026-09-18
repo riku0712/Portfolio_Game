@@ -2,7 +2,17 @@
 #include "Mesh.h"
 #include <simplemath.h>
 
-class BoxMesh : public Mesh {
+//
+// ボックスメッシュクラス
+//
+
+// ボックスメッシュを作成するためのクラス。
+
+// 機能
+// ・指定した大きさのボックスメッシュを生成する。
+
+class BoxMesh : public Mesh 
+{
 	// 法線ベクトルを計算
 	// 頂点座標をノーマライズ
 	void Normalize(DirectX::SimpleMath::Vector3 vec, DirectX::SimpleMath::Vector3& Normal) 
@@ -23,10 +33,10 @@ public:
 		// カラー値を保存
 		m_color = color;
 
-		// 球のインデックスデータを作成
+		// インデックスデータを作成
 		CreateIndex();
 
-		// 球の頂点データを作成
+		// 頂点データを作成
 		CreateVertex();
 	}
 
@@ -79,8 +89,10 @@ public:
 	}
 
 	// インデックス生成
-	void CreateIndex() {
-		struct FACE {
+	void CreateIndex() 
+	{
+		struct FACE 
+		{
 			unsigned int idx[3];
 		};
 
@@ -139,7 +151,8 @@ public:
 		faces[11].idx[2] = 2;
 
 		// インデックス登録
-		for (int i = 0; i < 12; i++) {
+		for (int i = 0; i < 12; i++) 
+		{
 			m_indices.emplace_back(faces[i].idx[0]);
 			m_indices.emplace_back(faces[i].idx[1]);
 			m_indices.emplace_back(faces[i].idx[2]);

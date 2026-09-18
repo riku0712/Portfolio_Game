@@ -30,6 +30,9 @@ void C_Draw::Init()
 	case ObjectType::ENEMY:
 		assets = RenderAssetsContainer::GetInstance().GetAssets("Zombie");
 		break;
+	case ObjectType::STAGE_FLOOR:
+		assets = RenderAssetsContainer::GetInstance().GetAssets("StageFloor");
+		break;
 	default:
 		assets = RenderAssetsContainer::GetInstance().GetAssets("Player");
 		break;
@@ -55,4 +58,19 @@ void C_Draw::NonStopUpdate()
 	drawingSetting::RenderContext renderContext = { m_camera, &m_shader, &m_mesh_renderer};
 	drawingSetting::MeshDrawData meshDrawData = { m_c_transform->GetTransform(), &m_subsets, &m_materials, &m_textures};
 	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
+}
+
+void C_Draw::SetUVOffset(float u, float v) 
+{
+	m_mesh_renderer.SetUVOffset(u, v);
+}
+
+void C_Draw::SetUV(int32_t index, float u, float v)
+{
+	m_mesh_renderer.SetUV(index, u, v);
+}
+
+void C_Draw::SetUVScale(float scale_u, float scale_v)
+{
+	m_mesh_renderer.SetUVScale(scale_u, scale_v);
 }

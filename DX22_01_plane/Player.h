@@ -7,6 +7,9 @@
 
 // プレイヤーを構成するオブジェクトクラス。
 
+// 機能
+// ・
+
 class Player : public ObjectInputter<ObjectType::PLAYER>
 {
 public:

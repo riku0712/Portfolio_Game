@@ -204,9 +204,6 @@
     <ClCompile Include="C_Draw.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
-    <ClCompile Include="TestObject.cpp">
-      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
-    </ClCompile>
     <ClCompile Include="Object.cpp">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClCompile>
@@ -224,12 +221,6 @@
     </ClCompile>
     <ClCompile Include="StaticMesh.cpp">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
-    </ClCompile>
-    <ClCompile Include="BoxMesh.cpp">
-      <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
-    </ClCompile>
-    <ClCompile Include="TestObject2.cpp">
-      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClCompile>
     <ClCompile Include="C_HealthSystem.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
@@ -278,6 +269,12 @@
     </ClCompile>
     <ClCompile Include="debug\imgui\imgui_widgets.cpp">
       <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="Floor.cpp">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="C_UVScroll.cpp">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -404,9 +401,6 @@
     <ClInclude Include="C_Draw.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
-    <ClInclude Include="TestObject.h">
-      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
-    </ClInclude>
     <ClInclude Include="Object.h">
       <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClInclude>
@@ -433,9 +427,6 @@
     </ClInclude>
     <ClInclude Include="BoxMesh.h">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
-    </ClInclude>
-    <ClInclude Include="TestObject2.h">
-      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
     </ClInclude>
     <ClInclude Include="C_HealthSystem.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
@@ -493,6 +484,15 @@
     </ClInclude>
     <ClInclude Include="debug\imgui\imconfig.h">
       <Filter>ソース ファイル\Debug\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="Floor.h">
+      <Filter>ソース ファイル\kari_okiba\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="CardMesh.h">
+      <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
+    </ClInclude>
+    <ClInclude Include="C_UVScroll.h">
+      <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -32,18 +32,17 @@ public:
 	void Uninit() override {};			// 終了
 
 	// 対象を設定
-	void SetTarget(ObjectID id) { m_targetID = id; }
+	void SetTarget(ObjectID id) { m_target_id = id; }
 	// 対象からどれだけ注視点をずらすかを設定
 	void SetOffset(DirectX::SimpleMath::Vector3 offset) { m_offset = offset; }
 
-	void Start() { m_isTracking = true; }	// 開始
-	void Stop() { m_isTracking = false; }	// 終了
+	void Start() { m_is_tracking = true; }	// 開始
+	void Stop() { m_is_tracking = false; }	// 終了
 
 private:
 	C_Transform* m_c_transform;		// トランスフォームコンポーネント
-	ObjectID m_targetID = { 0,0 };	// 対象ID
+	ObjectID m_target_id = { 0,0 };	// 対象ID
 
 	DirectX::SimpleMath::Vector3 m_offset{};	// 対象からどれだけ注視点をずらすか
-
-	bool m_isTracking = false;	// 追視するかどうか
+	bool m_is_tracking = false;	// 追視するかどうか
 };

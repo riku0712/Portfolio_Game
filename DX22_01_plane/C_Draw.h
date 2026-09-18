@@ -34,6 +34,11 @@ public:
 	void NonStopUpdate() override;	// 時間停止を受けない更新
 	void Uninit() override {};		// 終了
 
+	void SetUVOffset(float u, float v);
+	DirectX::SimpleMath::Vector2 GetUVOffset();
+	void SetUV(int32_t index, float u, float v);
+	void SetUVScale(float scale_u, float scale_v);
+
 private:
 	C_Transform* m_c_transform;	// トランスフォームコンポーネント
 

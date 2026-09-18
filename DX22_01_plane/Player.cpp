@@ -4,7 +4,6 @@
 #include "C_BoundingBox.h"
 #include "C_HealthSystem.h"
 #include "C_PlayerMovement.h"
-#include "C_Tracking.h"
 
 void Player::UniqueInit()
 {
@@ -12,12 +11,13 @@ void Player::UniqueInit()
 	AddComponent<C_Draw>();
 	AddComponent<C_BoundingBox>();
 	AddComponent<C_PlayerMovement>();
+
+	GetComponent<C_Transform>()->SetPosition({ 0.0f, 0.0f, 40.0f });
 }
 
 void Player::UniqueUpdate()
 {
-	C_Transform* p_transform = GetComponent<C_Transform>();
-	Transform transform = p_transform->GetTransform();
+
 }
 
 void Player::UniqueLateUpdate()

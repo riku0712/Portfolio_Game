@@ -3,6 +3,7 @@
 #include "NoopCamera.h"
 #include "SceneManager.h"
 #include "ObjectContainer.h"
+#include "Floor.h"
 #include "Player.h"
 #include "SoundManager.h"
 
@@ -17,7 +18,9 @@ TitleScene::~TitleScene()
 void TitleScene::Init()
 {
 	SoundManager::GetInstance().Play(STAGE_BGM);
+	ObjectContainer::GetInstance().AddObject<Floor>();
 	ObjectContainer::GetInstance().AddObject<Player>();
+
 }
 
 // 更新

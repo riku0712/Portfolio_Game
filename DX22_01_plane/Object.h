@@ -34,7 +34,7 @@ enum class ObjectType
 	BULLET,
 
 	// ステージ関連
-	STAGE_GROUND,
+	STAGE_FLOOR,
 	STAGE_WALL,
 
 	// エフェクト
