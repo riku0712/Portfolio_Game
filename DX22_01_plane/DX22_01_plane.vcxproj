@@ -158,12 +158,14 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="BoxMesh.cpp" />
     <ClCompile Include="Camera.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="CardMesh.cpp" />
     <ClCompile Include="Collision.cpp" />
     <ClCompile Include="Collision_suzuki.cpp" />
     <ClCompile Include="C_BoundingBox.cpp" />
@@ -183,9 +185,11 @@
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyAction.cpp" />
     <ClCompile Include="EnemyFactory.cpp" />
+    <ClCompile Include="FileLoad.cpp" />
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="HPControl.cpp" />
     <ClCompile Include="DrawingSetting.cpp" />
+    <ClCompile Include="MeshRenderer.cpp" />
     <ClCompile Include="NoopCamera.cpp" />
     <ClCompile Include="ObjectContainer.cpp" />
     <ClCompile Include="ObjectManager.cpp" />
@@ -310,6 +314,7 @@
     <ClInclude Include="debug\imgui\imstb_truetype.h" />
     <ClInclude Include="EnemyBreed.h" />
     <ClInclude Include="EnemyFactory.h" />
+    <ClInclude Include="FileLoad.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="ObjectContainer.h" />
     <ClInclude Include="Player.h" />

@@ -276,6 +276,18 @@
     <ClCompile Include="C_UVScroll.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
+    <ClCompile Include="FileLoad.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="CardMesh.cpp">
+      <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
+    </ClCompile>
+    <ClCompile Include="BoxMesh.cpp">
+      <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshRenderer.cpp">
+      <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IndexBuffer.h">
@@ -291,9 +303,6 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="Material.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="MeshRenderer.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="utility.h">
@@ -493,6 +502,12 @@
     </ClInclude>
     <ClInclude Include="C_UVScroll.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="FileLoad.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshRenderer.h">
+      <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

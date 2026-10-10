@@ -26,21 +26,22 @@ void C_Tracking::Update()
 		}
 
 		// 対象のトランスフォームコンポーネントを取得
-		C_Transform* targetTransformComponent = target->GetComponent<C_Transform>();
+		C_Transform* target_c_transform = target->GetComponent<C_Transform>();
 		// 存在しなければ追視しない
-		if (targetTransformComponent == nullptr)
+		if (target_c_transform == nullptr)
 		{
 			return;
 		}
 
-		// このオブジェクトのトランスフォーム
-		Transform transform = m_c_transform->GetTransform();
-		// 対象のトランスフォーム
-		Transform target_transform = targetTransformComponent->GetTransform();
-		target_transform.position += m_offset;
+		// このオブジェクトの座標
+		DirectX::SimpleMath::Vector3 position = m_c_transform->GetPosition();
+
+		// 対象の座標
+		DirectX::SimpleMath::Vector3 target_position = target_c_transform->GetPosition();
+		target_position += m_offset;
 
 		// このオブジェクトから対象への方向ベクトル
-		DirectX::SimpleMath::Vector3 direction = target_transform.position - transform.position;
+		DirectX::SimpleMath::Vector3 direction = target_position - position;
 
 		// 対象に近すぎる場合は追視しない
 		constexpr float epsilon = 0.001f;
@@ -55,11 +56,13 @@ void C_Tracking::Update()
 		const float horizontal_distance = std::sqrt(direction.x * direction.x + direction.z * direction.z);
 		const float pitch = -std::atan2(direction.y, horizontal_distance);
 
+		DirectX::SimpleMath::Vector3 rotation = m_c_transform->GetRotation();
+
 		// 計算した向きを設定
-		transform.rotation.y = yaw;
-		transform.rotation.x = pitch;
+		rotation.y = yaw;
+		rotation.x = pitch;
 
 		// 向きを更新
-		m_c_transform->SetRotation(transform.rotation);
+		m_c_transform->SetRotation(rotation);
 	}
 }

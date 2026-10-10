@@ -42,6 +42,6 @@ private:
 	ObjectID m_target_id = { 0,0 };	// 対象ID
 
 	DirectX::SimpleMath::Vector3 m_distance{};	// 対象との距離
-	float m_follow_speed = 1.0f;					// 尾行する速度
+	float m_follow_speed = 1.0f;				// 尾行する速度
 	bool m_is_follow = false;	// 尾行するかどうか
 };

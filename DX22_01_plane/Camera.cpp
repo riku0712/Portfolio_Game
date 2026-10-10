@@ -15,23 +15,23 @@ void Camera::UniqueInit()
 	AddComponent<C_Tracking>();
 	AddComponent<C_Follow>();
 
-	C_Transform* p_transform = GetComponent<C_Transform>();
+	C_Transform* c_transform = GetComponent<C_Transform>();
 	Transform transform;
 	transform.position = { 0.0f, 0.0f, 0.0f };
 	transform.rotation = { 0.0f, 0.0f, 0.0f };
 	transform.scale = { 1.0f, 1.0f, 1.0f };
-	p_transform->SetTransform(transform);
+	c_transform->SetTransform(transform);
 
-	C_Tracking* p_tracking = GetComponent<C_Tracking>();
+	C_Tracking* c_tracking = GetComponent<C_Tracking>();
 	DirectX::SimpleMath::Vector3 offset = { 0.0f, 2.5f, 0.0f };
-	p_tracking->SetOffset(offset);
-	p_tracking->Start();
+	c_tracking->SetOffset(offset);
+	c_tracking->Start();
 
-	C_Follow* p_follow = GetComponent<C_Follow>();
-	DirectX::SimpleMath::Vector3 distance = { 0.0f, 3.0f, 8.0f };
-	p_follow->SetDistance(distance);
-	p_follow->SetFollowSpeed(2.5f);
-	p_follow->Start();
+	C_Follow* c_follow = GetComponent<C_Follow>();
+	DirectX::SimpleMath::Vector3 distance = { 0.0f, 3.0f, -8.0f };
+	c_follow->SetDistance(distance);
+	c_follow->SetFollowSpeed(5.0f);
+	c_follow->Start();
 }
 
 void Camera::UniqueUpdate()
@@ -67,10 +67,8 @@ void Camera::SetCamera(CameraType cameraType)
 	{
 	case CameraType::_3D:
 	{
-		C_Transform* p_transform = GetComponent<C_Transform>();
-		Transform transform = p_transform->GetTransform();
-
-		DirectX::SimpleMath::Vector3 rotation = transform.rotation;
+		DirectX::SimpleMath::Vector3 position = GetComponent<C_Transform>()->GetPosition();
+		DirectX::SimpleMath::Vector3 rotation = GetComponent<C_Transform>()->GetRotation();
 
 		// カメラの向きから回転行列を作成
 		DirectX::SimpleMath::Matrix rotationMatrix = 
@@ -84,10 +82,10 @@ void Camera::SetCamera(CameraType cameraType)
 			DirectX::SimpleMath::Vector3::Transform(DirectX::SimpleMath::Vector3(0.0f, 1.0f, 0.0f), rotationMatrix);
 
 		// 注視点の座標
-		DirectX::SimpleMath::Vector3 FocusPosition = transform.position + forward;
+		DirectX::SimpleMath::Vector3 FocusPosition = position + forward;
 
 		// ビュー行列を作成し、レンダラーに設定
-		DirectX::SimpleMath::Matrix viewMatrix = DirectX::XMMatrixLookAtLH(transform.position, FocusPosition, up);
+		DirectX::SimpleMath::Matrix viewMatrix = DirectX::XMMatrixLookAtLH(position, FocusPosition, up);
 		Renderer::SetViewMatrix(&viewMatrix);
 
 		// プロジェクション行列の生成

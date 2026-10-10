@@ -17,7 +17,7 @@ TitleScene::~TitleScene()
 // 初期化
 void TitleScene::Init()
 {
-	SoundManager::GetInstance().Play(STAGE_BGM);
+	//SoundManager::GetInstance().Play(STAGE_BGM);
 	ObjectContainer::GetInstance().AddObject<Floor>();
 	ObjectContainer::GetInstance().AddObject<Player>();
 
@@ -26,9 +26,9 @@ void TitleScene::Init()
 // 更新
 void TitleScene::Update()
 {
-	// スペースキーを押してステージへ
-	if (Input::GetInstance().GetKeyTrigger(VK_SPACE))
-	{
-		SceneManager::GetInstance().NextScene(SceneName::GAME);
-	}
+	//// スペースキーを押してステージへ
+	//if (Input::GetInstance().GetKeyTrigger(VK_SPACE))
+	//{
+	//	SceneManager::GetInstance().NextScene(SceneName::GAME);
+	//}
 }

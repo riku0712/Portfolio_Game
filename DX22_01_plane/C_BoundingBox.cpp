@@ -17,19 +17,20 @@ void C_BoundingBox::Init()
 	m_camera = &SceneManager::GetInstance().GetCamera();
 	assert(m_camera != nullptr);
 
-	Transform transform = m_c_transform->GetTransform();
+	DirectX::SimpleMath::Vector3 position = m_c_transform->GetPosition();
+	DirectX::SimpleMath::Vector3 rotation = m_c_transform->GetRotation();
+	DirectX::SimpleMath::Vector3 scale = m_c_transform->GetScale();
 
 	// 当たり判定を作成
-	m_bounding_box = Collision::MakeOBB(
-			transform.rotation, transform.position, 
-			transform.scale.x, transform.scale.y, transform.scale.z);
+	m_bounding_box = Collision::MakeOBB(rotation, position, scale.x, scale.y, scale.z);
 
 #ifdef _DEBUG
 	// 当たり判定表示用ボックスメッシュを作成（デバッグ時のみ）
 	m_box_mesh = std::make_unique<BoxMesh>();
-	m_box_mesh->Init(transform.scale, DirectX::SimpleMath::Color(1.0f, 0.0f, 0.0f, 0.5f));
+	m_box_mesh->Init(scale);
 
 	m_mesh_renderer.Init(*m_box_mesh);
+	m_mesh_renderer.SetColor({ 1.0f, 0.0f, 0.0f, 0.5f });
 
 	// シェーダオブジェクト生成
 	m_shader.Create("shader/unlitTextureVS.hlsl", "shader/unlitTexturePS.hlsl");
@@ -62,15 +63,15 @@ void C_BoundingBox::Init()
 // Update完了後に更新
 void C_BoundingBox::LateUpdate()
 {
-	Transform transform = m_c_transform->GetTransform();
-
 	// 全オブジェクトを取得
 	const std::vector<ObjectSlot>& objects = ObjectContainer::GetInstance().GetAllObjects();
 
-	// 当たり判定更新
-	m_bounding_box = Collision::MakeOBB(
-		transform.rotation, transform.position,
-		transform.scale.x, transform.scale.y, transform.scale.z);
+	DirectX::SimpleMath::Vector3 position = m_c_transform->GetPosition();
+	DirectX::SimpleMath::Vector3 rotation = m_c_transform->GetRotation();
+	DirectX::SimpleMath::Vector3 scale = m_c_transform->GetScale();
+
+	// 当たり判定を更新
+	m_bounding_box = Collision::MakeOBB(rotation, position, scale.x, scale.y, scale.z);
 
 	// 衝突したかどうか
 	// 衝突したオブジェクトのID群を初期化
@@ -104,7 +105,12 @@ void C_BoundingBox::LateUpdate()
 void C_BoundingBox::NonStopUpdate()
 {
 #ifdef _DEBUG
-	Transform transform = m_c_transform->GetTransform();
+	DirectX::SimpleMath::Vector3 position = m_c_transform->GetPosition();
+	DirectX::SimpleMath::Vector3 rotation = m_c_transform->GetRotation();
+	DirectX::SimpleMath::Vector3 scale = m_c_transform->GetScale();
+
+	Transform transform = { position, rotation, scale };
+
 	// 当たり判定描画（デバッグ時のみ）
 	drawingSetting::RenderContext renderContext = { m_camera, &m_shader, &m_mesh_renderer };
 	drawingSetting::MeshDrawData meshDrawData = { transform, &m_subsets, &m_materials, NULL };

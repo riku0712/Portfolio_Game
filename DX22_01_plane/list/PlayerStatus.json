@@ -1,1 +1,6 @@
-{ "max_speed": 100.0, "acceleration": 5.0, "turn_speed": 10.0, "slipperiness": 10.0, "charge_speed": 10.0 }
+{
+ "max_speed": 40.0,
+ "acceleration": 1.0,
+ "rush_power": 70.0,
+ "charge_speed": 5.0
+}

@@ -36,8 +36,6 @@ class RenderAssetsContainer
 public:
     // 全アセット読み込み
     void LoadAllAssets();
-    // 全プリミティブ読み込み
-    void LoadPrimitive();
 
     // アセット取得
     RenderAsset& GetAssets(const std::string& name);
@@ -46,6 +44,9 @@ public:
 private:
     RenderAssetsContainer() = default;
     ~RenderAssetsContainer() = default;
+
+    // 全プリミティブ読み込み
+    void LoadPrimitive();
 
     // ロード済みの描画用アセットを保存しているマップ
     std::unordered_map<std::string, RenderAsset> m_assets_map;

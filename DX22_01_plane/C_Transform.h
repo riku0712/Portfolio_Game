@@ -72,7 +72,6 @@ public:
 	void Uninit() override {};			// 終了
 
 	// トランスフォームを取得
-	const Transform& GetTransform() const{ return m_transform; }
 	DirectX::SimpleMath::Vector3 GetPosition() const { return m_transform.position; }
 	DirectX::SimpleMath::Vector3 GetRotation() const { return m_transform.rotation; }
 	DirectX::SimpleMath::Vector3 GetScale() const { return m_transform.scale; }

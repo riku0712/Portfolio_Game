@@ -9,12 +9,13 @@ void Floor::UniqueInit()
 	AddComponent<C_Draw>();
 	AddComponent<C_UVScroll>();
 
+	GetComponent<C_Transform>()->SetPosition({ 0.0f, 0.0f, 100.0f });
 	GetComponent<C_Transform>()->SetRotation({ 90.0f, 0.0f, 0.0f });
-	GetComponent<C_Transform>()->SetScale({ 100.0f, 100.0f, 1.0f });
+	GetComponent<C_Transform>()->SetScale({ 300.0f, 300.0f, 1.0f });
 
-	GetComponent<C_Draw>()->SetUVScale(20, 20);
+	GetComponent<C_Draw>()->SetUVScale(60, 60);
 
-	GetComponent<C_UVScroll>()->SetYScrollSpeed(0.1f);
+	//GetComponent<C_UVScroll>()->SetYScrollSpeed(-0.1f);
 	GetComponent<C_UVScroll>()->Start();
 }
 

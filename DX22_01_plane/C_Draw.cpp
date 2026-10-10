@@ -55,9 +55,24 @@ void C_Draw::Init()
 // 時間停止を受けない更新
 void C_Draw::NonStopUpdate()
 {
+	DirectX::SimpleMath::Vector3 position = m_c_transform->GetPosition();
+	DirectX::SimpleMath::Vector3 rotation = m_c_transform->GetRotation();
+	DirectX::SimpleMath::Vector3 scale = m_c_transform->GetScale();
+
+	Transform transform = { position, rotation, scale };
+
 	drawingSetting::RenderContext renderContext = { m_camera, &m_shader, &m_mesh_renderer};
-	drawingSetting::MeshDrawData meshDrawData = { m_c_transform->GetTransform(), &m_subsets, &m_materials, &m_textures};
+	drawingSetting::MeshDrawData meshDrawData = { transform, &m_subsets, &m_materials, &m_textures};
 	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
+}
+
+void C_Draw::SetColor(float r, float g, float b, float a)
+{
+	m_mesh_renderer.SetColor({r, g, b, a});
+}
+void C_Draw::SetColor(DirectX::SimpleMath::Color color)
+{
+	m_mesh_renderer.SetColor(color);
 }
 
 void C_Draw::SetUVOffset(float u, float v) 
