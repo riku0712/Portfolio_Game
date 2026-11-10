@@ -1,20 +1,20 @@
-#pragma once
+ï»¿#pragma once
 #include "EnemyAction.h"
 
-// RandomWalkƒNƒ‰ƒX
-// ƒ‰ƒ“ƒ_ƒ€‚É•à‚«‰ñ‚és“®
+// RandomWalkã‚¯ãƒ©ã‚¹
+// ãƒ©ãƒ³ãƒ€ãƒ ã«æ­©ãå›ã‚‹è¡Œå‹•
 class RandomWalk : public EnemyAction
 {
 private:
-	float m_Speed;		// ˆÚ“®‘¬“x
-	float m_ChangeCnt;	// •ûŒü“]Š·—pƒJƒEƒ“ƒ^
+	float m_Speed;		// ç§»å‹•é€Ÿåº¦
+	float m_ChangeCnt;	// æ–¹å‘è»¢æ›ç”¨ã‚«ã‚¦ãƒ³ã‚¿
 
 public:
-	RandomWalk() = default; // ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	RandomWalk() = default; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	RandomWalk(Transform& targetTransform);
 
-	// ˆÚ“®‘¬“xİ’è
+	// ç§»å‹•é€Ÿåº¦è¨­å®š
 	void SetSpeed(float speed) { m_Speed = speed; }
 
-	void Update() override;	// XV
+	void Update() override;	// æ›´æ–°
 };

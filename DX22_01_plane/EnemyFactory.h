@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
 #include "EnemyBreed.h"
 #include <unordered_map>
 
-// EnemyFactoryƒNƒ‰ƒX
-// ŠeƒGƒlƒ~[‚ğ¶¬‚·‚éƒNƒ‰ƒX
+// EnemyFactoryã‚¯ãƒ©ã‚¹
+// å„ã‚¨ãƒãƒŸãƒ¼ã‚’ç”Ÿæˆã™ã‚‹ã‚¯ãƒ©ã‚¹
 class EnemyFactory
 {
 public:
@@ -15,7 +15,7 @@ public:
 		return instance;
 	}
 
-	// “Ç‚İ‚İ
+	// èª­ã¿è¾¼ã¿
 	void Load();
 
 	const EnemyBreed& GetEnemyBreed(const std::string& name) {return m_EnemyTable.at(name); }
@@ -25,6 +25,6 @@ private:
 	EnemyFactory() = default;
 	~EnemyFactory() = default;
 
-	// ¶¬Ï‚İƒGƒlƒ~[‚ÌƒLƒƒƒbƒVƒ…
+	// ç”Ÿæˆæ¸ˆã¿ã‚¨ãƒãƒŸãƒ¼ã®ã‚­ãƒ£ãƒƒã‚·ãƒ¥
 	std::unordered_map<std::string, EnemyBreed> m_EnemyTable;
 };

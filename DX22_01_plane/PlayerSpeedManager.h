@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 
-// PlayerSpeedManagerƒNƒ‰ƒX
-// ƒvƒŒƒCƒ„[‚Ì‘¬“x‚ğŠÇ—‚·‚éƒNƒ‰ƒX
+// PlayerSpeedManagerã‚¯ãƒ©ã‚¹
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
 class PlayerSpeedManager
 {
 public:
@@ -13,12 +13,12 @@ public:
 		return instance;
 	}
 
-	// ƒvƒŒƒCƒ„[‚Ì‘¬“x‚ğİ’è
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦ã‚’è¨­å®š
 	void SetPlayerSpeed(float speed) { m_PlayerSpeed = speed; }
-	// ƒvƒŒƒCƒ„[‚Ì‘¬“x‚ğæ“¾
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦ã‚’å–å¾—
 	float GetPlayerSpeed() const { return m_PlayerSpeed; }
 
 private:
 	PlayerSpeedManager() : m_PlayerSpeed(0.0f) {}
-	float m_PlayerSpeed; // ƒvƒŒƒCƒ„[‚ÌŒ»İ‚Ì‘¬“x
+	float m_PlayerSpeed; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ç¾åœ¨ã®é€Ÿåº¦
 };

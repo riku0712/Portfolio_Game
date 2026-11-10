@@ -1,27 +1,27 @@
-#pragma once
+ï»¿#pragma once
 /*
 #include "Enemy.h"
 
-// zombieƒNƒ‰ƒX
-// ƒ]ƒ“ƒr‚Ì“®ì‚âƒXƒe[ƒ^ƒX‚ğŠÇ—‚·‚é
+// zombieã‚¯ãƒ©ã‚¹
+// ã‚¾ãƒ³ãƒ“ã®å‹•ä½œã‚„ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹ã‚’ç®¡ç†ã™ã‚‹
 class Zombie : public Enemy
 {
 private:
-	// •`‰æ‚Ìˆ×‚Ìî•ñiƒƒbƒVƒ…‚ÉŠÖ‚í‚éî•ñj
-	MeshRenderer m_MeshRenderer; // ’¸“_ƒoƒbƒtƒ@EƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@EƒCƒ“ƒfƒbƒNƒX”
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆãƒ¡ãƒƒã‚·ãƒ¥ã«é–¢ã‚ã‚‹æƒ…å ±ï¼‰
+	MeshRenderer m_MeshRenderer; // é ‚ç‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ãƒ»ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
 
-	// •`‰æ‚Ìˆ×‚Ìî•ñiŒ©‚½–Ú‚ÉŠÖ‚í‚é•”•ªj
-	std::vector<std::shared_ptr<Material>> m_Materials;	// ƒ}ƒeƒŠƒAƒ‹
-	std::vector<SUBSET> m_Subsets;						// ƒTƒuƒZƒbƒg
-	std::vector<std::shared_ptr<Texture>> m_Textures;	// ƒeƒNƒXƒ`ƒƒ
+	// æç”»ã®ç‚ºã®æƒ…å ±ï¼ˆè¦‹ãŸç›®ã«é–¢ã‚ã‚‹éƒ¨åˆ†ï¼‰
+	std::vector<std::shared_ptr<Material>> m_Materials;	// ãƒãƒ†ãƒªã‚¢ãƒ«
+	std::vector<SUBSET> m_Subsets;						// ã‚µãƒ–ã‚»ãƒƒãƒˆ
+	std::vector<std::shared_ptr<Texture>> m_Textures;	// ãƒ†ã‚¯ã‚¹ãƒãƒ£
 
 public:
-	Zombie() = default; // ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^
+	Zombie() = default; // ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 	Zombie(Transform transform);
 
-	void Init() override;				// ‰Šú‰»
-	void Update() override;				// XV
-	void Draw(Camera* cam) override;	// •`‰æ
-	void Uninit() override;				// I—¹
+	void Init() override;				// åˆæœŸåŒ–
+	void Update() override;				// æ›´æ–°
+	void Draw(Camera* cam) override;	// æç”»
+	void Uninit() override;				// çµ‚äº†
 };
 */

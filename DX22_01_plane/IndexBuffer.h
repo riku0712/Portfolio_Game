@@ -1,11 +1,11 @@
-#pragma once
+ï»¿#pragma once
 #include	<vector>
 #include	<wrl/client.h>
 #include	"renderer.h"
 
 using Microsoft::WRL::ComPtr;
 
-// IndexBufferƒNƒ‰ƒX
+// IndexBufferã‚¯ãƒ©ã‚¹
 class IndexBuffer {
 
 	ComPtr<ID3D11Buffer> m_IndexBuffer;
@@ -13,27 +13,27 @@ class IndexBuffer {
 public:
 	void Create(const std::vector<unsigned int>& indices)
 	{
-		// ƒfƒoƒCƒXŽæ“¾
+		// ãƒ‡ãƒã‚¤ã‚¹å–å¾—
 		ID3D11Device* device = nullptr;
 		device = Renderer::GetDevice();
-		assert(device); //device‚ª‘¶Ý‚·‚é‚±‚Æ‚ðŠm”F
+		assert(device); //deviceãŒå­˜åœ¨ã™ã‚‹ã“ã¨ã‚’ç¢ºèª
 
-		// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@ì¬
+		// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ä½œæˆ
 		bool sts = Renderer::CreateIndexBuffer(
-			(unsigned int)(indices.size()),				// ƒCƒ“ƒfƒbƒNƒX”
-			(void*)indices.data(),						// ƒCƒ“ƒfƒbƒNƒXƒf[ƒ^æ“ªƒAƒhƒŒƒX
-			&m_IndexBuffer);							// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@
+			(unsigned int)(indices.size()),				// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+			(void*)indices.data(),						// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒ‡ãƒ¼ã‚¿å…ˆé ­ã‚¢ãƒ‰ãƒ¬ã‚¹
+			&m_IndexBuffer);							// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡
 
-		assert(sts == true); //Œ‹‰Ê‚ðŠm”F
+		assert(sts == true); //çµæžœã‚’ç¢ºèª
 	}
 
 	void SetGPU()
 	{
-		// ƒfƒoƒCƒXƒRƒ“ƒeƒLƒXƒgŽæ“¾
+		// ãƒ‡ãƒã‚¤ã‚¹ã‚³ãƒ³ãƒ†ã‚­ã‚¹ãƒˆå–å¾—
 		ID3D11DeviceContext* devicecontext = nullptr;
 		devicecontext = Renderer::GetDeviceContext();
 
-		// ƒCƒ“ƒfƒbƒNƒXƒoƒbƒtƒ@‚ðƒZƒbƒg
+		// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ãƒãƒƒãƒ•ã‚¡ã‚’ã‚»ãƒƒãƒˆ
 		devicecontext->IASetIndexBuffer(m_IndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 	}
 };

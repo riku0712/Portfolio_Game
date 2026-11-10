@@ -1,4 +1,4 @@
-#include <functional>
+ï»¿#include <functional>
 #pragma warning(push)
 #pragma warning(disable:4005)
 #pragma warning(pop)
@@ -6,14 +6,14 @@
 
 #include "Application.h"
 
-// ƒGƒ“ƒgƒŠ[ƒ|ƒCƒ“ƒg
+// ã‚¨ãƒ³ãƒˆãƒªãƒ¼ãƒã‚¤ãƒ³ãƒˆ
 int main(void)
 {
 #if defined(DEBUG) || defined(_DEBUG)
 	_CrtSetDbgFlag(_CrtSetDbgFlag(_CRTDBG_REPORT_FLAG) | _CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
 #endif
 
-	// ƒAƒvƒŠƒP[ƒVƒ‡ƒ“Às
+	// ã‚¢ãƒ—ãƒªã‚±ãƒ¼ã‚·ãƒ§ãƒ³å®Ÿè¡Œ
 	Application::GetInstance().Run();
 
 	return 0;

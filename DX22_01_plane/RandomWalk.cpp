@@ -1,12 +1,12 @@
-#include <algorithm>
+ï»¿#include <algorithm>
 #include <random>
 #define _USE_MATH_DEFINES
 #include <cmath>
 #include "RandomWalk.h"
 #include "TimeManager.h"
 
-std::mt19937 rng{ std::random_device{}() };						// —”ƒGƒ“ƒWƒ“
-std::uniform_real_distribution<float> rotDist(-180.0f, 180.0f);	// ‰ñ“]—p—”•ª•z
+std::mt19937 rng{ std::random_device{}() };						// ä¹±æ•°ã‚¨ãƒ³ã‚¸ãƒ³
+std::uniform_real_distribution<float> rotDist(-180.0f, 180.0f);	// å›è»¢ç”¨ä¹±æ•°åˆ†å¸ƒ
 
 RandomWalk::RandomWalk(Transform& targetTransform)
 	: EnemyAction(targetTransform)
@@ -15,47 +15,47 @@ RandomWalk::RandomWalk(Transform& targetTransform)
 {
 }
 
-// XV
+// æ›´æ–°
 void RandomWalk::Update()
 {
-	const float deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ƒfƒ‹ƒ^ƒ^ƒCƒ€
+	const float deltaTime = TimeManager::GetInstance().GetDeltaTime();	// ãƒ‡ãƒ«ã‚¿ã‚¿ã‚¤ãƒ 
 
-	// ‘ÎÛ‚ÌˆÊ’uæ“¾
+	// å¯¾è±¡ã®ä½ç½®å–å¾—
 	DirectX::SimpleMath::Vector3 pos = GetTargetPosition();
-	// ‘ÎÛ‚Ì‰ñ“]æ“¾
+	// å¯¾è±¡ã®å›è»¢å–å¾—
 	DirectX::SimpleMath::Vector3 rot = GetTargetRotation();
 
-	// ƒ‰ƒ“ƒ_ƒ€‚É•ûŒü“]Š·
-	constexpr float changeInterval = 2.5f;	// •ûŒü“]Š·‚ÌŠÔŠui•bj
+	// ãƒ©ãƒ³ãƒ€ãƒ ã«æ–¹å‘è»¢æ›
+	constexpr float changeInterval = 2.5f;	// æ–¹å‘è»¢æ›ã®é–“éš”ï¼ˆç§’ï¼‰
 	m_ChangeCnt += deltaTime;
 	
 	if (m_ChangeCnt >= changeInterval)
 	{
-		// ƒ‰ƒ“ƒ_ƒ€‚É•ûŒü“]Š·
+		// ãƒ©ãƒ³ãƒ€ãƒ ã«æ–¹å‘è»¢æ›
 		rot.y += rotDist(rng) * (M_PI / 180.0f);
 		m_ChangeCnt = 0.0f;
 	}
 
 
-	// ¶‰E
+	// å·¦å³
 	const float yaw = rot.y;
 	const float dirX = std::sin(yaw);
 	const float dirZ = std::cos(yaw);
 
-	float step = m_Speed * deltaTime;	// 1•b‚ ‚½‚è‚ÌˆÚ“®—Ê
+	float step = m_Speed * deltaTime;	// 1ç§’ã‚ãŸã‚Šã®ç§»å‹•é‡
 
-	// ƒvƒŒƒCƒ„[‚ÌŒü‚¢‚Ä‚¢‚é•ûŒü‚É‘Oi
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‘ã„ã¦ã„ã‚‹æ–¹å‘ã«å‰é€²
 	pos.x -= dirX * step;
 	pos.z -= dirZ * step;
 
-	// ”ÍˆÍ§ŒÀ
+	// ç¯„å›²åˆ¶é™
 	constexpr float posX_limit = 70.0f;
 	constexpr float posZ_limit = 70.0f;
 	pos.x = std::clamp(pos.x, -posX_limit, posX_limit);
 	pos.z = std::clamp(pos.z, -posZ_limit + 5.0f, posZ_limit);
 
-	// ‘ÎÛ‚ÌˆÊ’uİ’è
+	// å¯¾è±¡ã®ä½ç½®è¨­å®š
 	SetTargetPosition(pos);
-	// ‘ÎÛ‚Ì‰ñ“]İ’è
+	// å¯¾è±¡ã®å›è»¢è¨­å®š
 	SetTargetRotation(rot);
 }

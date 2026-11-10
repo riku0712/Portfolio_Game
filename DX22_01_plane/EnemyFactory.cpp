@@ -1,20 +1,20 @@
-#include "EnemyFactory.h"
+ï»¿#include "EnemyFactory.h"
 #include <fstream>
 #include <sstream>
 
-// “Ç‚İ‚İ
+// èª­ã¿è¾¼ã¿
 void EnemyFactory::Load()
 {
-	std::ifstream file("list/EnemyList.txt");   // ƒGƒlƒ~[ƒŠƒXƒg‚Ìƒtƒ@ƒCƒ‹ƒpƒX
-    std::string line;                           // ƒtƒ@ƒCƒ‹‚Ì1s
+	std::ifstream file("list/EnemyList.txt");   // ã‚¨ãƒãƒŸãƒ¼ãƒªã‚¹ãƒˆã®ãƒ•ã‚¡ã‚¤ãƒ«ãƒ‘ã‚¹
+    std::string line;                           // ãƒ•ã‚¡ã‚¤ãƒ«ã®1è¡Œ
 
     while (std::getline(file, line))
     {
         std::stringstream ss(line);
-        std::string loadName;       // –¼‘O
-        std::string loadAssetsName; // ƒAƒZƒbƒg
-        std::string loadMaxHP;      // Å‘åHP
-        std::string loadSpeed;      // ‘¬“x
+        std::string loadName;       // åå‰
+        std::string loadAssetsName; // ã‚¢ã‚»ãƒƒãƒˆ
+        std::string loadMaxHP;      // æœ€å¤§HP
+        std::string loadSpeed;      // é€Ÿåº¦
 
         if (!std::getline(ss, loadName, ','))
         {

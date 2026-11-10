@@ -7,53 +7,53 @@
 #include "debug//imgui//imgui_impl_dx11.h"
 #include "debug//imgui//imgui_impl_win32.h"
 
-constexpr auto ClassName = TEXT("2025 framework ‚Ğ‚ÈŒ^");     //ƒEƒBƒ“ƒhƒEƒNƒ‰ƒX–¼
-constexpr auto WindowName = TEXT("2025 framework ‚Ğ‚ÈŒ^");    //ƒEƒBƒ“ƒhƒE–¼
+constexpr wchar_t ClassName[] = L"2025 framework ã²ãªå‹";  //ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚¯ãƒ©ã‚¹å
+constexpr wchar_t WindowName[] = L"2025 framework ã²ãªå‹"; //ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦å
 
-HINSTANCE   Window::m_hInst;   // ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹
-HWND        Window::m_hWnd;    // ƒEƒBƒ“ƒhƒEƒnƒ“ƒhƒ‹
-uint32_t    Window::m_Width;   // ƒEƒBƒ“ƒhƒE‚Ì‰¡•
-uint32_t    Window::m_Height;  // ƒEƒBƒ“ƒhƒE‚Ìc•
+HINSTANCE   Window::m_hInst;   // ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«
+HWND        Window::m_hWnd;    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒãƒ³ãƒ‰ãƒ«
+uint32_t    Window::m_Width;   // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®æ¨ªå¹…
+uint32_t    Window::m_Height;  // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç¸¦å¹…
 
-constexpr uint32_t SCREEN_WIDTH = 1280;     // ƒEƒBƒ“ƒhƒE‚Ì•
-constexpr uint32_t SCREEN_HEIGHT = 720;     // ƒEƒBƒ“ƒhƒE‚Ì‚‚³
+constexpr uint32_t SCREEN_WIDTH = 1280;     // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®å¹…
+constexpr uint32_t SCREEN_HEIGHT = 720;     // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®é«˜ã•
 
-// ‘O•ûéŒ¾
+// å‰æ–¹å®£è¨€
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
-// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 Window::Window()
 {
     m_Height = SCREEN_HEIGHT;
     m_Width = SCREEN_WIDTH;
 }
 
-// ƒfƒXƒgƒ‰ƒNƒ^
+// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 Window::~Window()
 {
-    // ƒEƒBƒ“ƒhƒE‚Ì“o˜^‚ğ‰ğœ
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç™»éŒ²ã‚’è§£é™¤
     if (m_hInst != nullptr)
     {
-        UnregisterClass(ClassName, m_hInst);
+        UnregisterClassW(ClassName, m_hInst);
     }
 
     m_hInst = nullptr;
     m_hWnd = nullptr;
 }
 
-// ƒEƒBƒ“ƒhƒEì¬
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ä½œæˆ
 bool Window::Create()
 {
-    // ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹‚ğæ“¾
+    // ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«ã‚’å–å¾—
     auto hInst = GetModuleHandle(nullptr);
     if (hInst == nullptr)
     {
         return false;
     }
 
-    // ƒEƒBƒ“ƒhƒE‚Ìİ’è
-    WNDCLASSEX wc = {};
-    wc.cbSize = sizeof(WNDCLASSEX);
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®è¨­å®š
+    WNDCLASSEXW  wc = {};
+    wc.cbSize = sizeof(WNDCLASSEXW);
     wc.style = CS_HREDRAW | CS_VREDRAW;
     wc.lpfnWndProc = WndProc;
     wc.hIcon = LoadIcon(hInst, IDI_APPLICATION);
@@ -63,26 +63,26 @@ bool Window::Create()
     wc.lpszClassName = ClassName;
     wc.hIconSm = LoadIcon(hInst, IDI_APPLICATION);
 
-    // ƒEƒBƒ“ƒhƒE‚Ì“o˜^
-    if (!RegisterClassEx(&wc))
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ç™»éŒ²
+    if (!RegisterClassExW(&wc))
     {
         return false;
     }
 
-    // ƒCƒ“ƒXƒ^ƒ“ƒXƒnƒ“ƒhƒ‹İ’è
+    // ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ãƒãƒ³ãƒ‰ãƒ«è¨­å®š
     m_hInst = hInst;
 
-    // ƒEƒBƒ“ƒhƒE‚ÌƒTƒCƒY‚ğİ’è
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã®ã‚µã‚¤ã‚ºã‚’è¨­å®š
     RECT rc = {};
     rc.right = static_cast<LONG>(m_Width);
     rc.bottom = static_cast<LONG>(m_Height);
 
-    // ƒEƒBƒ“ƒhƒEƒTƒCƒY‚ğ’²®
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã‚’èª¿æ•´
     auto style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU;
     AdjustWindowRect(&rc, style, FALSE);
 
-    // ƒEƒBƒ“ƒhƒE‚ğ¶¬
-    m_hWnd = CreateWindowEx(
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’ç”Ÿæˆ
+    m_hWnd = CreateWindowExW(
         0,
         // WS_EX_TOPMOST,
         ClassName,
@@ -102,23 +102,23 @@ bool Window::Create()
         return false;
     }
 
-    // ƒEƒBƒ“ƒhƒE‚ğ•\¦
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’è¡¨ç¤º
     ShowWindow(m_hWnd, SW_SHOWNORMAL);
 
-    // ƒEƒBƒ“ƒhƒE‚ğXV
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚’æ›´æ–°
     UpdateWindow(m_hWnd);
 
-    // ƒEƒBƒ“ƒhƒE‚ÉƒtƒH[ƒJƒX‚ğİ’è
+    // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«ãƒ•ã‚©ãƒ¼ã‚«ã‚¹ã‚’è¨­å®š
     SetFocus(m_hWnd);
 
-    // ³íI—¹
+    // æ­£å¸¸çµ‚äº†
     return true;
 }
 
-// ƒEƒBƒ“ƒhƒEƒvƒƒV[ƒWƒƒ
+// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ãƒ—ãƒ­ã‚·ãƒ¼ã‚¸ãƒ£
 LRESULT CALLBACK Window::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
-    // imgui‚ğƒ}ƒEƒX‚Å‘€ì‚Å‚«‚é‚æ‚¤‚É‚·‚é
+    // imguiã‚’ãƒã‚¦ã‚¹ã§æ“ä½œã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹
     if (ImGui_ImplWin32_WndProcHandler(hWnd, uMsg, wParam, lParam))
         return 0;
 
@@ -126,37 +126,37 @@ LRESULT CALLBACK Window::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
     static bool isMessageBoxShowed = false;
     switch (uMsg)
     {
-    case WM_DESTROY:// ƒEƒBƒ“ƒhƒE”jŠü‚ÌƒƒbƒZ[ƒW
-        PostQuitMessage(0);// uWM_QUITvƒƒbƒZ[ƒW‚ğ‘—‚é@¨@ƒAƒvƒŠI—¹
+    case WM_DESTROY:// ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ç ´æ£„ã®ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+        PostQuitMessage(0);// ã€ŒWM_QUITã€ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’é€ã‚‹ã€€â†’ã€€ã‚¢ãƒ—ãƒªçµ‚äº†
         break;
 
-    case WM_CLOSE:  // uxvƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚ç
+    case WM_CLOSE:  // ã€Œxã€ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‚‰
     {
-        DestroyWindow(hWnd);  // uWM_DESTROYvƒƒbƒZ[ƒW‚ğ‘—‚é
+        DestroyWindow(hWnd);  // ã€ŒWM_DESTROYã€ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’é€ã‚‹
     }
     break;
 
-    case WM_KEYDOWN:    // ƒL[“ü—Í‚ª‚ ‚Á‚½ƒƒbƒZ[ƒW
+    case WM_KEYDOWN:    // ã‚­ãƒ¼å…¥åŠ›ãŒã‚ã£ãŸãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
         if (LOWORD(wParam) == VK_ESCAPE)
         {
-            // “ü—Í‚³‚ê‚½ƒL[‚ªESCAPE‚È‚ç
-            PostMessage(hWnd, WM_CLOSE, wParam, lParam);// uWM_CLOSEv‚ğ‘—‚é
+            // å…¥åŠ›ã•ã‚ŒãŸã‚­ãƒ¼ãŒESCAPEãªã‚‰
+            PostMessage(hWnd, WM_CLOSE, wParam, lParam);// ã€ŒWM_CLOSEã€ã‚’é€ã‚‹
         }
 
         else if (LOWORD(wParam) == VK_F11)
         {
             isFullscreen = !isFullscreen;
             if (isFullscreen) {
-                // ‹^—ƒtƒ‹ƒXƒNƒŠ[ƒ“ƒ‚[ƒh‚É•ÏX
-                SetWindowLongPtr(hWnd, GWL_STYLE, WS_POPUP | WS_MINIMIZEBOX); // ƒEƒBƒ“ƒhƒE˜g‚ğíœ
-                // ƒfƒBƒXƒvƒŒƒC‰ğ‘œ“x‚ğæ“¾
+                // ç–‘ä¼¼ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³ãƒ¢ãƒ¼ãƒ‰ã«å¤‰æ›´
+                SetWindowLongPtr(hWnd, GWL_STYLE, WS_POPUP | WS_MINIMIZEBOX); // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æ ã‚’å‰Šé™¤
+                // ãƒ‡ã‚£ã‚¹ãƒ—ãƒ¬ã‚¤è§£åƒåº¦ã‚’å–å¾—
                 int screenWidth = GetSystemMetrics(SM_CXSCREEN);
                 int screenHeight = GetSystemMetrics(SM_CYSCREEN);
                 SetWindowPos(hWnd, HWND_TOP, 0, 0, screenWidth, screenHeight, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
             }
             else {
-                // ’ÊíƒEƒBƒ“ƒhƒE‚É–ß‚·
-                SetWindowLongPtr(hWnd, GWL_STYLE, WS_OVERLAPPEDWINDOW); // ƒEƒBƒ“ƒhƒE˜g‚ğ–ß‚·
+                // é€šå¸¸ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã«æˆ»ã™
+                SetWindowLongPtr(hWnd, GWL_STYLE, WS_OVERLAPPEDWINDOW); // ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦æ ã‚’æˆ»ã™
                 SetWindowPos(hWnd, HWND_TOP, 100, 100, m_Width, m_Height, SWP_FRAMECHANGED | SWP_SHOWWINDOW);
             }
         }
@@ -164,28 +164,28 @@ LRESULT CALLBACK Window::WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 
     case WM_ACTIVATE:
         if (wParam == WA_INACTIVE) {
-            // ƒtƒ‹ƒXƒNƒŠ[ƒ“•\¦‚©‚ÂƒƒbƒZ[ƒWƒ{ƒbƒNƒX”ñ•\¦‚È‚ç
+            // ãƒ•ãƒ«ã‚¹ã‚¯ãƒªãƒ¼ãƒ³è¡¨ç¤ºã‹ã¤ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ãƒœãƒƒã‚¯ã‚¹éè¡¨ç¤ºãªã‚‰
             if (isFullscreen && !isMessageBoxShowed)
             {
-                // ƒEƒCƒ“ƒhƒE‚ğÅ¬‰»‚·‚éiƒ^ƒXƒNØ‘Ö‚É”wŒã‚Éc‚é–â‘è‘Îôj
+                // ã‚¦ã‚¤ãƒ³ãƒ‰ã‚¦ã‚’æœ€å°åŒ–ã™ã‚‹ï¼ˆã‚¿ã‚¹ã‚¯åˆ‡æ›¿æ™‚ã«èƒŒå¾Œã«æ®‹ã‚‹å•é¡Œå¯¾ç­–ï¼‰
                 ShowWindow(hWnd, SW_MINIMIZE);
             }
         }
-        // •W€‹““®‚ğÀs
+        // æ¨™æº–æŒ™å‹•ã‚’å®Ÿè¡Œ
         return DefWindowProc(hWnd, uMsg, wParam, lParam);
 
-    case WM_SIZE: //ƒEƒBƒ“ƒhƒEƒTƒCƒY‚É•ÏX‚ª‚ ‚Á‚½ƒƒbƒZ[ƒW
+    case WM_SIZE: //ã‚¦ã‚£ãƒ³ãƒ‰ã‚¦ã‚µã‚¤ã‚ºã«å¤‰æ›´ãŒã‚ã£ãŸãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
 
         if (wParam != SIZE_MINIMIZED)
         {
-            int width = LOWORD(lParam);     // ‰¡•
-            int height = HIWORD(lParam);    // c•
+            int width = LOWORD(lParam);     // æ¨ªå¹…
+            int height = HIWORD(lParam);    // ç¸¦å¹…
             Renderer::ResizeWindow(width, height);
         }
         break;
 
     default:
-        // ó‚¯æ‚Á‚½ƒƒbƒZ[ƒW‚É‘Î‚µ‚ÄƒfƒtƒHƒ‹ƒg‚Ìˆ—‚ğÀs
+        // å—ã‘å–ã£ãŸãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã«å¯¾ã—ã¦ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®å‡¦ç†ã‚’å®Ÿè¡Œ
         return DefWindowProc(hWnd, uMsg, wParam, lParam);
         break;
     }

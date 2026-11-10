@@ -1,14 +1,14 @@
-#pragma once
+ï»¿#pragma once
 
-// HPControlƒNƒ‰ƒX
-// HP‚âƒ_ƒ[ƒWŒvZ‚ğŠÇ—‚·‚éƒNƒ‰ƒX
+// HPControlã‚¯ãƒ©ã‚¹
+// HPã‚„ãƒ€ãƒ¡ãƒ¼ã‚¸è¨ˆç®—ã‚’ç®¡ç†ã™ã‚‹ã‚¯ãƒ©ã‚¹
 class HPControl
 {
 private:
-	int m_MaxHP;	// Å‘åHP
-	int m_NowHP;	// Œ»İ‚ÌHP
+	int m_MaxHP;	// æœ€å¤§HP
+	int m_NowHP;	// ç¾åœ¨ã®HP
 public:
 	HPControl(int maxHP);
-	void Damage();	// ƒ_ƒ[ƒW
-	bool IsDead();	// €–S”»’è
+	void Damage();	// ãƒ€ãƒ¡ãƒ¼ã‚¸
+	bool IsDead();	// æ­»äº¡åˆ¤å®š
 };

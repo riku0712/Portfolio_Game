@@ -1,4 +1,4 @@
-/*
+ï»¿/*
 #include "Zombie.h"
 #include "Material.h"
 #include "Texture.h"
@@ -18,79 +18,79 @@ Zombie::Zombie(Transform transform)
 {
 }
 
-// ‰Šú‰»
+// åˆæœŸåŒ–
 void Zombie::Init()
 {
-	// HPİ’è
+	// HPè¨­å®š
 	m_HPControl = std::make_unique<HPControl>(1);
 
-	// “–‚½‚è”»’èİ’è
+	// å½“ãŸã‚Šåˆ¤å®šè¨­å®š
 	m_BoxCollision.max = { 1.0f, 2.0f, 1.0f };
 	m_BoxCollision.min = { -1.0f, 0.0f, -1.0f };
 
-	// •`‰æŠÖŒW‚Ì‰Šú‰»
+	// æç”»é–¢ä¿‚ã®åˆæœŸåŒ–
 	{
 		const auto& assets = RenderAssetsManager::GetInstance().GetAssets(AssetsName::ZOMBIE);
 
 		m_MeshRenderer = assets.meshRenderer;
 
-		// ƒVƒF[ƒ_ƒIƒuƒWƒFƒNƒg¶¬
+		// ã‚·ã‚§ãƒ¼ãƒ€ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆç”Ÿæˆ
 		m_Shader = assets.shader;
 
-		// ƒTƒuƒZƒbƒgî•ñæ“¾
+		// ã‚µãƒ–ã‚»ãƒƒãƒˆæƒ…å ±å–å¾—
 		m_Subsets = assets.subsets;
 
-		// ƒeƒNƒXƒ`ƒƒî•ñæ“¾
+		// ãƒ†ã‚¯ã‚¹ãƒãƒ£æƒ…å ±å–å¾—
 		m_Textures = assets.textures;
 
-		// ƒ}ƒeƒŠƒAƒ‹İ’è
+		// ãƒãƒ†ãƒªã‚¢ãƒ«è¨­å®š
 		m_Materials = assets.materials;
 	}
 
-	// s“®‚Ì‰Šú‰»
+	// è¡Œå‹•ã®åˆæœŸåŒ–
 	{
-		// ƒ‰ƒ“ƒ_ƒ€•às
+		// ãƒ©ãƒ³ãƒ€ãƒ æ­©è¡Œ
 		auto randomWalk = std::make_unique<RandomWalk>(m_Transform);
 		randomWalk->SetSpeed(7.5f);
 		SetAction(std::move(randomWalk));
 	}
 }
 
-// XV
+// æ›´æ–°
 void Zombie::Update()
 {
-	// ƒvƒŒƒCƒ„[‚ÆÕ“Ë‚µ‚½‚©‚Ç‚¤‚©
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨è¡çªã—ãŸã‹ã©ã†ã‹
 	if (IsHitPlayer())
 	{
 		Game::GetInstance().GetSound()->Play(HIT_SOUND);
-		// Õ“Ë‚µ‚Ä‚¢‚½‚çƒ_ƒ[ƒW‚ğó‚¯‚é
+		// è¡çªã—ã¦ã„ãŸã‚‰ãƒ€ãƒ¡ãƒ¼ã‚¸ã‚’å—ã‘ã‚‹
 		m_HPControl->Damage();
-		// –³“Gó‘ÔŠJn
+		// ç„¡æ•µçŠ¶æ…‹é–‹å§‹
 		StartInvincibility();
-		// ƒmƒbƒNƒoƒbƒNŠJn
+		// ãƒãƒƒã‚¯ãƒãƒƒã‚¯é–‹å§‹
 		StartKnockback();
 	}
 
-	// –³“Gó‘Ôˆ—
+	// ç„¡æ•µçŠ¶æ…‹å‡¦ç†
 	Invincibility();
-	// ƒmƒbƒNƒoƒbƒNˆ—
+	// ãƒãƒƒã‚¯ãƒãƒƒã‚¯å‡¦ç†
 	Knockback();
 
-	// €–S‚µ‚½‚©‚Ç‚¤‚©‚Ì”»’è
+	// æ­»äº¡ã—ãŸã‹ã©ã†ã‹ã®åˆ¤å®š
 	if (m_HPControl->IsDead())
 	{
 		Game::GetInstance().GetSound()->Play(DEAD_SOUND);
-		// €–S
+		// æ­»äº¡
 		Dead();
-		// s“®‚ğXV‚¹‚¸‚ÉI—¹
+		// è¡Œå‹•ã‚’æ›´æ–°ã›ãšã«çµ‚äº†
 		return;
 	}
 
-	// s“®XV
+	// è¡Œå‹•æ›´æ–°
 	ActionUpdate();
 }
 
-// •`‰æ
+// æç”»
 void Zombie::Draw(Camera* cam)
 {
 	drawingSetting::RenderContext renderContext = { cam, &m_Shader,&m_MeshRenderer };
@@ -99,7 +99,7 @@ void Zombie::Draw(Camera* cam)
 	drawingSetting::DrawMesh3D(&renderContext, meshDrawData);
 }
 
-// I—¹
+// çµ‚äº†
 void Zombie::Uninit()
 {
 

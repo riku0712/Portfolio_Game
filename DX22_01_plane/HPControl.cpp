@@ -1,4 +1,4 @@
-#include "HPControl.h"
+ï»¿#include "HPControl.h"
 #include "PlayerSpeedManager.h"
 
 HPControl::HPControl(int maxHP)
@@ -7,18 +7,18 @@ HPControl::HPControl(int maxHP)
 {
 }
 
-// ƒ_ƒ[ƒW
+// ãƒ€ãƒ¡ãƒ¼ã‚¸
 void HPControl::Damage()
 {
-	// ƒvƒŒƒCƒ„[‚Ì‘¬“xæ“¾
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®é€Ÿåº¦å–å¾—
 	const float playerSpeed = PlayerSpeedManager::GetInstance().GetPlayerSpeed();
-	// ƒ_ƒ[ƒWŒvZ
+	// ãƒ€ãƒ¡ãƒ¼ã‚¸è¨ˆç®—
 	int damage = (int)(playerSpeed);
 
 	m_NowHP -= damage;
 }
 
-// €–S”»’è
+// æ­»äº¡åˆ¤å®š
 bool HPControl::IsDead()
 {
 	return m_NowHP <= 0;

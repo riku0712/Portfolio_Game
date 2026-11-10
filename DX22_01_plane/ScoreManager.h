@@ -1,7 +1,7 @@
-#pragma once
+ï»¿#pragma once
 
-// ScoreManagerƒNƒ‰ƒX
-// ƒXƒRƒAŠÖŒW‚Ìˆ—‚ğŠÇ—‚·‚é
+// ScoreManagerã‚¯ãƒ©ã‚¹
+// ã‚¹ã‚³ã‚¢é–¢ä¿‚ã®å‡¦ç†ã‚’ç®¡ç†ã™ã‚‹
 class ScoreManager
 {
 public:
@@ -13,11 +13,11 @@ public:
 		return instance;
 	}
 
-	void AddScore(int score) { m_Score += score; }	// ƒXƒRƒA‰ÁZ
-	int GetScore() const { return m_Score; }		// ƒXƒRƒAæ“¾
-	void ResetScore();	// ƒXƒRƒA‚ğƒŠƒZƒbƒg
+	void AddScore(int score) { m_Score += score; }	// ã‚¹ã‚³ã‚¢åŠ ç®—
+	int GetScore() const { return m_Score; }		// ã‚¹ã‚³ã‚¢å–å¾—
+	void ResetScore();	// ã‚¹ã‚³ã‚¢ã‚’ãƒªã‚»ãƒƒãƒˆ
 
 private:
 	ScoreManager();
-	int m_Score;	// ƒXƒRƒA
+	int m_Score;	// ã‚¹ã‚³ã‚¢
 };

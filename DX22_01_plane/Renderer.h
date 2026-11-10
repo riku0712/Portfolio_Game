@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 #define _CRT_SECURE_NO_WARNINGS
 #include	<d3d11.h>
 #include	<DirectXMath.h>
@@ -11,15 +11,15 @@
 #include <iostream>
 #include <memory>
 
-//ŠO•”ƒ‰ƒCƒuƒ‰ƒŠ
+//å¤–éƒ¨ãƒ©ã‚¤ãƒ–ãƒ©ãƒª
 #pragma comment(lib,"directxtk.lib")
 #pragma comment(lib,"d3d11.lib")
 #pragma comment(lib,"d3dcompiler.lib")
 
-// Direct3D‰ð•ú‚ÌŠÈ—ª‰»ƒ}ƒNƒ
+// Direct3Dè§£æ”¾ã®ç°¡ç•¥åŒ–ãƒžã‚¯ãƒ­
 #define SAFE_RELEASE(p) { if( NULL != p ) { p->Release(); p = NULL; } }
 
-// ‚R‚c’¸“_ƒf[ƒ^
+// ï¼“ï¼¤é ‚ç‚¹ãƒ‡ãƒ¼ã‚¿
 struct VERTEX_3D
 {
 	DirectX::SimpleMath::Vector3 position;
@@ -28,35 +28,35 @@ struct VERTEX_3D
 	DirectX::SimpleMath::Vector2 uv;
 };
 
-// ƒuƒŒƒ“ƒhƒXƒe[ƒg
+// ãƒ–ãƒ¬ãƒ³ãƒ‰ã‚¹ãƒ†ãƒ¼ãƒˆ
 enum EBlendState {
-	BS_NONE = 0,							// ”¼“§–¾‡¬–³‚µ
-	BS_ALPHABLEND,							// ”¼“§–¾‡¬
-	BS_ADDITIVE,							// ‰ÁŽZ‡¬
-	BS_SUBTRACTION,							// Œ¸ŽZ‡¬
+	BS_NONE = 0,							// åŠé€æ˜Žåˆæˆç„¡ã—
+	BS_ALPHABLEND,							// åŠé€æ˜Žåˆæˆ
+	BS_ADDITIVE,							// åŠ ç®—åˆæˆ
+	BS_SUBTRACTION,							// æ¸›ç®—åˆæˆ
 	MAX_BLENDSTATE
 };
 
-// •½sŒõŒ¹
+// å¹³è¡Œå…‰æº
 struct LIGHT
 {
-	BOOL Enable;	// ƒ‰ƒCƒg‚ðŽg‚¤‚©‚Ìƒtƒ‰ƒO
+	BOOL Enable;	// ãƒ©ã‚¤ãƒˆã‚’ä½¿ã†ã‹ã®ãƒ•ãƒ©ã‚°
 	BOOL Dummy[3];
 
-	DirectX::SimpleMath::Vector4 Direction;	// •ûŒü
-	DirectX::SimpleMath::Color Diffuse;		// •½sŒõŒ¹‚Ì‹­‚³‚ÆF
-	DirectX::SimpleMath::Color Ambient;		// ŠÂ‹«Œõ‚Ì‹­‚³‚ÆF
+	DirectX::SimpleMath::Vector4 Direction;	// æ–¹å‘
+	DirectX::SimpleMath::Color Diffuse;		// å¹³è¡Œå…‰æºã®å¼·ã•ã¨è‰²
+	DirectX::SimpleMath::Color Ambient;		// ç’°å¢ƒå…‰ã®å¼·ã•ã¨è‰²
 };
 
-// ƒTƒuƒZƒbƒg
+// ã‚µãƒ–ã‚»ãƒƒãƒˆ
 struct SUBSET
 {
 	std::string MtrlName;
-	unsigned int IndexNum = 0;		// ƒCƒ“ƒfƒbƒNƒX”
-	unsigned int VertexNum = 0;		// ’¸“_”
-	unsigned int IndexBase = 0;		// ŠJŽnƒCƒ“ƒfƒbƒNƒX
-	unsigned int VertexBase = 0;	// ’¸“_ƒx[ƒX
-	unsigned int MaterialIdx = 0;	// ƒ}ƒeƒŠƒAƒ‹”Ô†
+	unsigned int IndexNum = 0;		// ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹æ•°
+	unsigned int VertexNum = 0;		// é ‚ç‚¹æ•°
+	unsigned int IndexBase = 0;		// é–‹å§‹ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	unsigned int VertexBase = 0;	// é ‚ç‚¹ãƒ™ãƒ¼ã‚¹
+	unsigned int MaterialIdx = 0;	// ãƒžãƒ†ãƒªã‚¢ãƒ«ç•ªå·
 };
 
 struct MATERIAL
@@ -65,13 +65,13 @@ struct MATERIAL
 	DirectX::SimpleMath::Color Diffuse;
 	DirectX::SimpleMath::Color Specular;
 	DirectX::SimpleMath::Color Emission;
-	float Shiness;	// Œõ‘ò‚ÌŠŠ‚ç‚©‚³
-	BOOL TextureEnable; // ƒeƒNƒXƒ`ƒƒŽg—pƒtƒ‰ƒO
+	float Shiness;	// å…‰æ²¢ã®æ»‘ã‚‰ã‹ã•
+	BOOL TextureEnable; // ãƒ†ã‚¯ã‚¹ãƒãƒ£ä½¿ç”¨ãƒ•ãƒ©ã‚°
 	BOOL Dummy[2];
 };
 
 
-// RendererƒNƒ‰ƒX
+// Rendererã‚¯ãƒ©ã‚¹
 class Renderer
 {
 private:
@@ -90,12 +90,12 @@ private:
 
 	static ID3D11Buffer* m_pLightBuffer;
 	static ID3D11Buffer* m_pMaterialBuffer;
-	static ID3D11Buffer* m_pTextureBuffer;	// UVÝ’è
+	static ID3D11Buffer* m_pTextureBuffer;	// UVè¨­å®š
 
 	static ID3D11DepthStencilState* m_pDepthStateEnable;
 	static ID3D11DepthStencilState* m_pDepthStateDisable;
 
-	static ID3D11BlendState*		m_pBlendState[MAX_BLENDSTATE]; // ƒuƒŒƒ“ƒh ƒXƒe[ƒg;
+	static ID3D11BlendState*		m_pBlendState[MAX_BLENDSTATE]; // ãƒ–ãƒ¬ãƒ³ãƒ‰ ã‚¹ãƒ†ãƒ¼ãƒˆ;
 	static ID3D11BlendState*		m_pBlendStateATC;
 
 	static HRESULT CreateRenderAndDepthResources();
@@ -136,7 +136,7 @@ public:
 	static void SetMaterial(MATERIAL Material);
 	static void SetUV(const float u, const float v, const float uw, const float vh);
 
-	// ƒuƒŒƒ“ƒh ƒXƒe[ƒgÝ’è
+	// ãƒ–ãƒ¬ãƒ³ãƒ‰ ã‚¹ãƒ†ãƒ¼ãƒˆè¨­å®š
 	static void SetBlendState(int nBlendState)
 	{
 		if (nBlendState >= 0 && nBlendState < MAX_BLENDSTATE) {

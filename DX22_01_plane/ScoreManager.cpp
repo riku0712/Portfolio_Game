@@ -1,11 +1,11 @@
-#include "ScoreManager.h"
+ï»¿#include "ScoreManager.h"
 
 ScoreManager::ScoreManager()
 	:m_Score(0)
 {
 }
 
-//ƒXƒRƒA‚ğƒŠƒZƒbƒg
+//ã‚¹ã‚³ã‚¢ã‚’ãƒªã‚»ãƒƒãƒˆ
 void ScoreManager::ResetScore()
 {
 	m_Score = 0;

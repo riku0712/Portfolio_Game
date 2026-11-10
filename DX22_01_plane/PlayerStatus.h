@@ -1,9 +1,9 @@
-#pragma once
-// ƒvƒŒƒCƒ„[‚ÌƒXƒe[ƒ^ƒX
+ï»¿#pragma once
+// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¹ãƒ†ãƒ¼ã‚¿ã‚¹
 struct PlayerStatus
 {
-	float DefaultSpeed;			// ’Êí‘¬“x
-	float AccelerationPower;	// ‰Á‘¬—Í
-	float TurningSpeed;			// ù‰ñ‘¬“x
-	float ChargeSpeed;			// ƒ`ƒƒ[ƒW‘¬“x
+	float DefaultSpeed;			// é€šå¸¸é€Ÿåº¦
+	float AccelerationPower;	// åŠ é€ŸåŠ›
+	float TurningSpeed;			// æ—‹å›é€Ÿåº¦
+	float ChargeSpeed;			// ãƒãƒ£ãƒ¼ã‚¸é€Ÿåº¦
 };

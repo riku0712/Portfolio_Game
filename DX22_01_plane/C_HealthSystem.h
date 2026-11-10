@@ -25,22 +25,22 @@ public:
 	void Uninit() override {};			// 終了
 
 	// 体力を設定
-	void SetHealth(uint32_t max_health) { m_max_health = max_health; m_now_health = max_health; }
+	void SetHealth(__int32 max_health) { m_max_health = max_health; m_now_health = max_health; }
 
 	// 最大体力を取得
-	uint32_t GetMaxHealth() const { return m_max_health; }
+	__int32 GetMaxHealth() const { return m_max_health; }
 	// 現在の体力を取得
-	uint32_t GetNowHealth() const { return m_now_health; }
+	__int32 GetNowHealth() const { return m_now_health; }
 
 	// 現在の体力を増やす（回復）
-	void Heal(uint32_t heal);
+	void Heal(__int32 heal);
 	// 現在の体力を減らす（ダメージ）
-	void Damage(uint32_t damage);
+	void Damage(__int32 damage);
 
 	// 体力が0になっているかどうか
 	bool IsDead() { return m_now_health <= 0; }
 
 private:
-	uint32_t m_max_health = 1;	// 最大体力
-	uint32_t m_now_health = 1;	// 現在の体力
+	__int32 m_max_health = 1;	// 最大体力
+	__int32 m_now_health = 1;	// 現在の体力
 };
