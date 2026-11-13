@@ -2,7 +2,6 @@
 #include "Renderer.h"
 #include "input.h"
 #include "debug//DebugManager.h"
-#include "EnemyFactory.h"
 #include "RenderAssetsContainer.h"
 #include "ObjectContainer.h"
 #include "SceneManager.h"
@@ -15,8 +14,6 @@ void Game::Init()
 
 	// すべてのアセットをロード
 	RenderAssetsContainer::GetInstance().LoadAllAssets();
-	// エネミーのリストを読み込む
-	EnemyFactory::GetInstance().Load();
 
 	// シーン初期化
 	SceneManager::GetInstance().Init();

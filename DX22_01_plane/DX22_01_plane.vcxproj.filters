@@ -13,17 +13,8 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="ソース ファイル\System">
-      <UniqueIdentifier>{ed5a6e72-98ef-477d-9b69-d35cb7c5648f}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ヘッダー ファイル\System">
       <UniqueIdentifier>{0bceee91-b0ec-4d91-9e5d-078d1053a023}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Scenes">
-      <UniqueIdentifier>{a5232722-5535-4254-b461-def9bc5a6720}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Scenes">
-      <UniqueIdentifier>{da232a3e-60fa-4b5e-a49a-4c15fd9a0a37}</UniqueIdentifier>
     </Filter>
     <Filter Include="ヘッダー ファイル\Debug">
       <UniqueIdentifier>{5b0e48ae-175d-4c16-a7ca-c1526711915b}</UniqueIdentifier>
@@ -37,50 +28,14 @@
     <Filter Include="ソース ファイル\Debug\ImGui">
       <UniqueIdentifier>{ace01188-7b59-4078-b20d-148c44120a17}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\System\Manager">
-      <UniqueIdentifier>{dd249c6a-4a23-4794-8843-604c7f35f2d6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\System\Manager">
-      <UniqueIdentifier>{974a68e0-e1f2-47ec-a76d-3714a1a16b71}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\EnemyAction">
       <UniqueIdentifier>{03338188-8bb8-4850-b7de-461ffec4cf60}</UniqueIdentifier>
     </Filter>
     <Filter Include="ヘッダー ファイル\EnemyAction">
       <UniqueIdentifier>{7719293a-1fa8-40de-9f32-eafb2d762c22}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル\Object">
-      <UniqueIdentifier>{adfbe1c2-8e50-402b-8e91-685a85913b39}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Object\Enemy">
-      <UniqueIdentifier>{f77be1ae-b341-4edc-a360-084f3b6550da}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Object">
-      <UniqueIdentifier>{ce889157-b103-4315-bb80-17860761e88a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Object\Enemy">
-      <UniqueIdentifier>{7fbb251a-7fd9-4753-950a-c2f8221df0ed}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ヘッダー ファイル\Control">
       <UniqueIdentifier>{0e06eebb-e655-4e47-a1bd-d44d32969a72}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\Object\Player">
-      <UniqueIdentifier>{275a61ab-e455-4ad2-ab5e-85c9bad54ef2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\Object\Player">
-      <UniqueIdentifier>{33bc2805-2f22-4b20-9e71-9eb58cd3f120}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\System\Camera">
-      <UniqueIdentifier>{852f56fe-4e6f-42c4-8dee-5e4d3c8747da}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\System\Camera">
-      <UniqueIdentifier>{8b525ada-2391-4844-9aad-5f0e896fb4ff}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ヘッダー ファイル\System\Factory">
-      <UniqueIdentifier>{d799c7a7-8af5-407d-a5e3-97b627cd9995}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\System\Factory">
-      <UniqueIdentifier>{f630b81c-0fb0-436e-8f36-793765ccd85c}</UniqueIdentifier>
     </Filter>
     <Filter Include="ソース ファイル\kari_okiba">
       <UniqueIdentifier>{5129a902-8721-41a3-aa3f-5de5aac501a1}</UniqueIdentifier>
@@ -108,53 +63,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="stb_image.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="utility.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="AssimpPerse.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="main.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Ground.cpp">
-      <Filter>ソース ファイル\Object</Filter>
-    </ClCompile>
-    <ClCompile Include="Application.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="sound.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Texture2D.cpp">
-      <Filter>ソース ファイル\Object</Filter>
-    </ClCompile>
     <ClCompile Include="debug\DebugManager.cpp">
       <Filter>ソース ファイル\Debug</Filter>
-    </ClCompile>
-    <ClCompile Include="TimeManager.cpp">
-      <Filter>ソース ファイル\System\Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Collision.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Renderer.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Shader.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Texture.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="ScoreManager.cpp">
-      <Filter>ソース ファイル\System\Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="Enemy.cpp">
-      <Filter>ソース ファイル\Object\Enemy</Filter>
     </ClCompile>
     <ClCompile Include="EnemyAction.cpp">
       <Filter>ソース ファイル\EnemyAction</Filter>
@@ -162,29 +72,8 @@
     <ClCompile Include="HPControl.cpp">
       <Filter>ソース ファイル\Control</Filter>
     </ClCompile>
-    <ClCompile Include="DrawingSetting.cpp">
-      <Filter>ソース ファイル\System</Filter>
-    </ClCompile>
-    <ClCompile Include="Zombie.cpp">
-      <Filter>ソース ファイル\Object\Enemy</Filter>
-    </ClCompile>
     <ClCompile Include="RandomWalk.cpp">
       <Filter>ソース ファイル\EnemyAction</Filter>
-    </ClCompile>
-    <ClCompile Include="ObjectManager.cpp">
-      <Filter>ソース ファイル\System\Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="NoopCamera.cpp">
-      <Filter>ソース ファイル\System\Camera</Filter>
-    </ClCompile>
-    <ClCompile Include="PlayerFollowingCamera.cpp">
-      <Filter>ソース ファイル\System\Camera</Filter>
-    </ClCompile>
-    <ClCompile Include="RenderAssetsManager.cpp">
-      <Filter>ソース ファイル\System\Manager</Filter>
-    </ClCompile>
-    <ClCompile Include="EnemyFactory.cpp">
-      <Filter>ソース ファイル\System\Factory</Filter>
     </ClCompile>
     <ClCompile Include="SceneManager.cpp">
       <Filter>ソース ファイル\kari_okiba</Filter>
@@ -196,9 +85,6 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
     <ClCompile Include="SoundManager.cpp">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClCompile>
-    <ClCompile Include="Game.cpp">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
     <ClCompile Include="C_Draw.cpp">
@@ -233,9 +119,6 @@
     </ClCompile>
     <ClCompile Include="input.cpp">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
-    </ClCompile>
-    <ClCompile Include="Window.cpp">
-      <Filter>ソース ファイル\kari_okiba</Filter>
     </ClCompile>
     <ClCompile Include="Collision_suzuki.cpp">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
@@ -288,104 +171,47 @@
     <ClCompile Include="MeshRenderer.cpp">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
     </ClCompile>
+    <ClCompile Include="TimeManager.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
+    <ClCompile Include="DrawingSetting.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
+    <ClCompile Include="AssimpPerse.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
+    <ClCompile Include="Game.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Application.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Shader.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="sound.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Renderer.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="stb_image.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="utility.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
+    <ClCompile Include="Window.cpp">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="IndexBuffer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="VertexBuffer.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="stb_image.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="AssimpPerse.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Material.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="utility.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="Ground.h">
-      <Filter>ヘッダー ファイル\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Application.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="sound.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Texture2D.h">
-      <Filter>ヘッダー ファイル\Object</Filter>
-    </ClInclude>
-    <ClInclude Include="Transform.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
-    <ClInclude Include="TimeManager.h">
-      <Filter>ヘッダー ファイル\System\Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="Collision.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Renderer.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Shader.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Texture.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="ScoreManager.h">
-      <Filter>ヘッダー ファイル\System\Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerSpeedManager.h">
-      <Filter>ヘッダー ファイル\System\Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="Enemy.h">
-      <Filter>ヘッダー ファイル\Object\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyAction.h">
-      <Filter>ヘッダー ファイル\EnemyAction</Filter>
-    </ClInclude>
-    <ClInclude Include="HPControl.h">
-      <Filter>ヘッダー ファイル\Control</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerStatus.h">
-      <Filter>ヘッダー ファイル\Object\Player</Filter>
-    </ClInclude>
-    <ClInclude Include="DrawingSetting.h">
-      <Filter>ヘッダー ファイル\System</Filter>
-    </ClInclude>
-    <ClInclude Include="Zombie.h">
-      <Filter>ヘッダー ファイル\Object\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="RandomWalk.h">
-      <Filter>ヘッダー ファイル\EnemyAction</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjectManager.h">
-      <Filter>ヘッダー ファイル\System\Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="NoopCamera.h">
-      <Filter>ヘッダー ファイル\System\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerFollowingCamera.h">
-      <Filter>ヘッダー ファイル\System\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="RenderAssetsManager.h">
-      <Filter>ヘッダー ファイル\System\Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyBreed.h">
-      <Filter>ヘッダー ファイル\Object\Enemy</Filter>
-    </ClInclude>
-    <ClInclude Include="EnemyFactory.h">
-      <Filter>ヘッダー ファイル\System\Factory</Filter>
-    </ClInclude>
-    <ClInclude Include="Singleton.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClInclude>
     <ClInclude Include="SceneManager.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
@@ -396,12 +222,6 @@
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="SoundManager.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClInclude>
-    <ClInclude Include="SoundData.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
-    </ClInclude>
-    <ClInclude Include="Game.h">
       <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="C_Transform.h">
@@ -448,9 +268,6 @@
     </ClInclude>
     <ClInclude Include="input.h">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
-    </ClInclude>
-    <ClInclude Include="Window.h">
-      <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
     <ClInclude Include="Collision_suzuki.h">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
@@ -508,6 +325,57 @@
     </ClInclude>
     <ClInclude Include="MeshRenderer.h">
       <Filter>ソース ファイル\kari_okiba\Meshs</Filter>
+    </ClInclude>
+    <ClInclude Include="TimeManager.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="Game.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="SoundData.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="utility.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Window.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerSpeedManager.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="Application.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Renderer.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="sound.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Singleton.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="AssimpPerse.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClInclude>
+    <ClInclude Include="IndexBuffer.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="Material.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="VertexBuffer.h">
+      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

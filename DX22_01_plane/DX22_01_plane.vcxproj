@@ -170,7 +170,6 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <ClCompile Include="CardMesh.cpp" />
-    <ClCompile Include="Collision.cpp" />
     <ClCompile Include="Collision_suzuki.cpp" />
     <ClCompile Include="C_BoundingBox.cpp" />
     <ClCompile Include="C_Draw.cpp" />
@@ -186,39 +185,25 @@
     <ClCompile Include="debug\imgui\imgui_impl_win32.cpp" />
     <ClCompile Include="debug\imgui\imgui_tables.cpp" />
     <ClCompile Include="debug\imgui\imgui_widgets.cpp" />
-    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="DrawingSetting.cpp" />
     <ClCompile Include="EnemyAction.cpp" />
-    <ClCompile Include="EnemyFactory.cpp" />
     <ClCompile Include="FileLoad.cpp" />
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="HPControl.cpp" />
-    <ClCompile Include="DrawingSetting.cpp" />
     <ClCompile Include="MeshRenderer.cpp" />
-    <ClCompile Include="NoopCamera.cpp" />
     <ClCompile Include="ObjectContainer.cpp" />
-    <ClCompile Include="ObjectManager.cpp" />
     <ClCompile Include="Player.cpp" />
-    <ClCompile Include="PlayerFollowingCamera.cpp" />
     <ClCompile Include="RandomWalk.cpp" />
     <ClCompile Include="RenderAssetsContainer.cpp" />
-    <ClCompile Include="RenderAssetsManager.cpp" />
     <ClCompile Include="SceneBase.cpp" />
     <ClCompile Include="SceneManager.cpp" />
     <ClCompile Include="SoundManager.cpp" />
-    <ClCompile Include="Zombie.cpp" />
-    <ClCompile Include="ScoreManager.cpp" />
     <ClCompile Include="TimeManager.cpp" />
     <ClCompile Include="Game.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-    </ClCompile>
-    <ClCompile Include="Ground.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="input.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -271,12 +256,6 @@
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <ClCompile Include="Texture2D.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClCompile>
     <ClCompile Include="TitleScene.cpp" />
     <ClCompile Include="utility.cpp">
       <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">_ITERATOR_DEBUG_LEVEL=2;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -297,7 +276,6 @@
     <ClInclude Include="BoxMesh.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CardMesh.h" />
-    <ClInclude Include="Collision.h" />
     <ClInclude Include="Collision_suzuki.h" />
     <ClInclude Include="ComponentBase.h" />
     <ClInclude Include="C_BoundingBox.h" />
@@ -316,38 +294,19 @@
     <ClInclude Include="debug\imgui\imstb_rectpack.h" />
     <ClInclude Include="debug\imgui\imstb_textedit.h" />
     <ClInclude Include="debug\imgui\imstb_truetype.h" />
-    <ClInclude Include="EnemyBreed.h" />
-    <ClInclude Include="EnemyFactory.h" />
     <ClInclude Include="FileLoad.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="ObjectContainer.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="C_PlayerMovement.h" />
-    <ClInclude Include="RenderAssetsContainer.h" />
-    <ClInclude Include="RenderAssetsManager.h" />
-    <ClInclude Include="Enemy.h" />
-    <ClInclude Include="EnemyAction.h" />
-    <ClInclude Include="HPControl.h" />
-    <ClInclude Include="DrawingSetting.h" />
-    <ClInclude Include="NoopCamera.h" />
-    <ClInclude Include="ObjectManager.h" />
-    <ClInclude Include="PlayerFollowingCamera.h" />
     <ClInclude Include="PlayerSpeedManager.h" />
-    <ClInclude Include="PlayerStatus.h" />
-    <ClInclude Include="RandomWalk.h" />
+    <ClInclude Include="RenderAssetsContainer.h" />
     <ClInclude Include="SceneManager.h" />
-    <ClInclude Include="ScoreManager.h" />
     <ClInclude Include="Singleton.h" />
     <ClInclude Include="SoundData.h" />
     <ClInclude Include="SoundManager.h" />
     <ClInclude Include="TimeManager.h" />
     <ClInclude Include="Game.h" />
-    <ClInclude Include="Ground.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClInclude>
     <ClInclude Include="IndexBuffer.h" />
     <ClInclude Include="input.h" />
     <ClInclude Include="Material.h" />
@@ -363,23 +322,10 @@
     <ClInclude Include="StaticMesh.h" />
     <ClInclude Include="stb_image.h" />
     <ClInclude Include="Texture.h" />
-    <ClInclude Include="Texture2D.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClInclude>
     <ClInclude Include="TitleScene.h" />
-    <ClInclude Include="Transform.h">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
-    </ClInclude>
     <ClInclude Include="utility.h" />
     <ClInclude Include="VertexBuffer.h" />
     <ClInclude Include="Window.h" />
-    <ClInclude Include="Zombie.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\common.hlsl">
