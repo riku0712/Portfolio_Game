@@ -1,6 +1,8 @@
 {
- "max_speed": 40.0,
- "acceleration": 1.0,
+ "max_speed": 0.75,
+ "acceleration": 0.1,
+ "deceleration": 0.25,
+ "turning_speed": 1.0,
  "rush_power": 70.0,
  "charge_speed": 5.0
 }

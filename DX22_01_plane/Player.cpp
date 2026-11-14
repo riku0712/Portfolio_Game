@@ -12,6 +12,7 @@ void Player::UniqueInit()
 	AddComponent<C_Transform>();
 	AddComponent<C_Draw>();
 	AddComponent<C_BoundingBox>();
+	AddComponent<C_HealthSystem>();
 	AddComponent<C_PlayerMovement>();
 
 	GetComponent<C_Transform>()->SetPosition({ 0.0f, 0.0f, -20.0f });
