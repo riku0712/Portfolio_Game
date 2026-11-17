@@ -19,7 +19,8 @@ struct Transform
 	DirectX::SimpleMath::Vector3 rotation{ 0.0f,0.0f,0.0f };	// 向き（度）
 	DirectX::SimpleMath::Vector3 scale{ 1.0f,1.0f,1.0f };		// 大きさ
 
-	DirectX::SimpleMath::Matrix GetMatrix() const {
+	DirectX::SimpleMath::Matrix GetMatrix() const 
+	{
 		// 移動
 		DirectX::SimpleMath::Matrix position_mtx;
 		position_mtx =
@@ -27,8 +28,8 @@ struct Transform
 
 		// 回転
 		// 度からラジアンに変換
-		float yaw = DirectX::XMConvertToRadians(rotation.y);
 		float pitch = DirectX::XMConvertToRadians(rotation.x);
+		float yaw = DirectX::XMConvertToRadians(rotation.y);
 		float roll = DirectX::XMConvertToRadians(rotation.z);
 
 		DirectX::SimpleMath::Matrix rotation_mtx;
@@ -47,7 +48,7 @@ struct Transform
 	}
 
 	// 度からラジアンに変換
-	DirectX::SimpleMath::Vector3 GetRadians()
+	DirectX::SimpleMath::Vector3 GetRadians() const
 	{
 		float pitch = DirectX::XMConvertToRadians(rotation.x);
 		float yaw = DirectX::XMConvertToRadians(rotation.y);
@@ -75,6 +76,7 @@ public:
 	DirectX::SimpleMath::Vector3 GetPosition() const { return m_transform.position; }
 	DirectX::SimpleMath::Vector3 GetRotation() const { return m_transform.rotation; }
 	DirectX::SimpleMath::Vector3 GetScale() const { return m_transform.scale; }
+	DirectX::SimpleMath::Matrix GetMatrix() const { return m_transform.GetMatrix(); }
 
 	// トランスフォームを設定
 	void SetTransform(Transform transform) { m_transform = transform; }

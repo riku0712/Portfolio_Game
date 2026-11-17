@@ -4,10 +4,10 @@
 #include "Object.h"
 
 //
-// 尾行コンポーネント
+// 追尾コンポーネント
 //
 
-// 指定のオブジェクトを尾行する機能を持たせるコンポーネント。
+// 指定のオブジェクトを追尾する機能を持たせるコンポーネント。
 
 // 機能
 // ・
@@ -30,18 +30,23 @@ public:
 	// 対象を設定
 	void SetTarget(ObjectID id) { m_target_id = id; }
 	// 対象との距離を設定
-	void SetDistance(DirectX::SimpleMath::Vector3 distance) { m_distance = distance; }
-	// 尾行する速度を設定
+	void SetOffset(DirectX::SimpleMath::Vector3 offset) { m_offset = offset; }
+	// 追尾する速度を設定
 	void SetFollowSpeed(float speed) { m_follow_speed = speed; }
 
 	void Start() { m_is_follow = true; }	// 開始
 	void Stop() { m_is_follow = false; }	// 終了
 
+	// trueであれば、対象の回転に合わせて、m_offsetを回転
+	void UseTargetRotation(bool use_target_rotation) { m_use_target_rotation = use_target_rotation; }
+
 private:
 	C_Transform* m_c_transform;		// トランスフォームコンポーネント
 	ObjectID m_target_id = { 0,0 };	// 対象ID
 
-	DirectX::SimpleMath::Vector3 m_distance{};	// 対象との距離
+	DirectX::SimpleMath::Vector3 m_offset{};	// 対象との距離
 	float m_follow_speed = 1.0f;				// 尾行する速度
-	bool m_is_follow = false;	// 尾行するかどうか
+	bool m_is_follow = false;		// 追尾するかどうか
+
+	bool m_use_target_rotation = false;
 };

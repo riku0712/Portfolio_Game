@@ -33,10 +33,9 @@ void C_PlayerMovement::Init()
 	m_player_status.acceleration = json_data.value("acceleration", 1.0f);
 	m_player_status.deceleration = json_data.value("deceleration", 1.0f);
 	m_player_status.turning_speed = json_data.value("turning_speed", 1.0f);
-
-	m_player_status.rush_power = json_data.value("rush_power", 1.0f);
-	m_player_status.charge_amount = 0.0f;
 	m_player_status.charge_speed = json_data.value("charge_speed", 1.0f);
+	m_charge_stacks = 0.0f;
+	m_dash_speed = 0.0f;
 
 	m_c_transform = GetOwner().GetComponent<C_Transform>();
 	assert(m_c_transform != nullptr);
@@ -48,7 +47,7 @@ void C_PlayerMovement::Init()
 	debug.SetDebugTarget(&m_speed_factor, "m_speed_factor");
 	debug.SetDebugTarget(&m_player_status.max_speed, "m_player_status.max_speed");
 	debug.SetDebugTarget(&m_dash_power, "m_DashPower");
-	debug.SetDebugTarget(&m_charge_count, "m_ChargeCnt");
+	debug.SetDebugTarget(&m_charge_stacks, "m_ChargeAmount");
 }
 
 // Update完了後に更新
@@ -70,9 +69,13 @@ void C_PlayerMovement::GoForward()
 
 	if (m_is_charging)
 	{
-		// チャージ中は赤くしておく（デバッグ用）
-		m_c_draw->SetColor(1.0f, 0.0f, 0.0f, 1.0f);
-		m_speed_factor = (std::max)(0.0f, m_speed_factor - m_player_status.deceleration * delta_time);
+		m_speed_factor = m_speed_factor * (1.0f - m_charge_stacks);
+	}
+	else if (m_dash_speed > 0.0f)
+	{
+		// チャージ量に応じた速度でダッシュし、通常速度まで減速する。
+		m_speed_factor = (std::max)(m_player_status.max_speed, m_dash_speed);
+		m_dash_speed = (std::max)(m_player_status.max_speed, m_dash_speed - m_player_status.deceleration * delta_time);
 	}
 	else
 	{
@@ -107,40 +110,30 @@ void C_PlayerMovement::Turn()
 // チャージ・ダッシュ
 void C_PlayerMovement::Charge()
 {
-	const double delta_time = TimeManager::GetInstance().GetDeltaTime();
+	const float delta_time = static_cast<float>(TimeManager::GetInstance().GetDeltaTime());
+	const bool was_charging = m_is_charging;
+	const bool is_key_down = Input::GetInstance().GetKeyPress(CHARGE_KEY);
 
-	m_is_charging = Input::GetInstance().GetKeyPress(CHARGE_KEY);
-
-	if (m_is_charging)
+	if (is_key_down)
 	{
-		m_charge_count += delta_time;
-		if (m_charge_stacks < MAX_CHARGE_STACKS)
-		{
-			m_charge_stacks += 1.0f;
-			m_charge_count = delta_time;
-		}
+		m_is_charging = true;
+		m_charge_stacks = (std::min)(1.0f, m_charge_stacks + (std::max)(0.0f, m_player_status.charge_speed) * delta_time);
+		return;
 	}
-	else
-	{
-		if (m_charge_count > 0.0)
-		{
-			m_c_draw->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
- 			m_dash_power = m_charge_stacks;
-			m_is_dash = true;
-		}
-		m_charge_stacks = 0.0f;
-		m_charge_count = 0.0;
-		m_player_status.charge_amount = 0.0f;
 
-		if (m_dash_power <= 0.0f)
-		{
-			m_is_dash = false;
-			m_dash_power = 0.0f;
-		}
-		else
-		{
-			m_dash_power = (std::max)(0.0f, m_dash_power - 0.05f);
-		}
+	m_is_charging = false;
+	if (was_charging && m_charge_stacks > 0.0f)
+	{
+		m_dash_power = m_charge_stacks;
+		m_dash_speed = m_player_status.max_speed * (1.0f + m_dash_power);
+		m_is_dash = true;
+	}
+	m_charge_stacks = 0.0f;
+
+	if (m_is_dash && m_dash_speed <= m_player_status.max_speed)
+	{
+		m_is_dash = false;
+		m_dash_power = 0.0f;
 	}
 }
 

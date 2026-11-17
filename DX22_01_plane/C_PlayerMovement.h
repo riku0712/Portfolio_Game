@@ -27,9 +27,7 @@ struct PlayerStatus
 	float max_speed;		// 最高速度
 	float acceleration;		// 加速力
 	float deceleration;		// 減速力（キーを離したときなど）
-
 	float turning_speed;	// 旋回速度
-
 	float charge_speed;		// チャージ速度
 };
 
@@ -60,6 +58,7 @@ private:
 	double m_charge_count = 0.0;	// チャージ経過時間
 	float m_charge_stacks = 0.0f;	// 溜めた量
 	float m_dash_power = 0.0f;		// ダッシュ力
+	float m_dash_speed = 0.0f;		// ダッシュ中の速度
 	float m_speed_factor = 0.0f;	// チャージ中の速度倍率
 
 	// 旋回

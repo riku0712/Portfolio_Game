@@ -28,9 +28,10 @@ void Camera::UniqueInit()
 	c_tracking->Start();
 
 	C_Follow* c_follow = GetComponent<C_Follow>();
-	DirectX::SimpleMath::Vector3 distance = { 0.0f, 3.0f, -8.0f };
-	c_follow->SetDistance(distance);
+	DirectX::SimpleMath::Vector3 distance = { 0.0f, 5.0f, -10.0f };
+	c_follow->SetOffset(distance);
 	c_follow->SetFollowSpeed(5.0f);
+	c_follow->UseTargetRotation(true);
 	c_follow->Start();
 }
 
