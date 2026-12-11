@@ -5,6 +5,8 @@
 #include <Xinput.h> //	XInputを使うためのヘッダーファイル
 #pragma comment (lib, "xinput.lib") //	XInputを使うために必要
 
+#include "Singleton.h"
+
 #define XINPUT_A              0x1000
 #define XINPUT_B              0x2000
 #define XINPUT_X              0x4000
@@ -20,17 +22,11 @@
 #define XINPUT_LEFT_SHOULDER  0x0100 //L
 #define XINPUT_RIGHT_SHOULDER 0x0200 //R
 
-class Input {
+class InputManager
+{
+	SINGLETON(InputManager)
 public:
-	Input(const Input&) = delete;
-	Input& operator=(const Input&) = delete;
-	static Input& GetInstance()
-	{
-		static Input instance;
-		return instance;
-	}
-
-	void Update(); //更新
+	void Update();	//更新
 	void Release(); //解放
 
 	// キー入力
@@ -64,7 +60,8 @@ public:
 	void SetVibration(int frame = 1, float powor = 1);
 
 private:
-	Input();
+	InputManager();
+	~InputManager() = default;
 
 	// キー入力情報を保存する変数
 	BYTE keyState[256];

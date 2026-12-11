@@ -1,5 +1,5 @@
 #include "TitleScene.h"
-#include "Input.h"
+#include "InputManager.h"
 #include "SceneManager.h"
 #include "ObjectContainer.h"
 #include "Floor.h"

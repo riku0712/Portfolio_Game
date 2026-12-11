@@ -7,7 +7,7 @@
 #include "C_BoundingBox.h"
 #include "C_HealthSystem.h"
 #include "Object.h"
-#include "input.h"
+#include "InputManager.h"
 #include "TimeManager.h"
 #include "FileLoad.h"
 #include "SoundManager.h"
@@ -95,11 +95,11 @@ void C_PlayerMovement::Turn()
 
 	DirectX::SimpleMath::Vector3 rotation = m_c_transform->GetRotation();
 
-	if (Input::GetInstance().GetKeyPress(TURN_LEFT_KEY) || Input::GetInstance().GetKeyPress(TURN_LEFT_ARROW))
+	if (InputManager::GetInstance().GetKeyPress(TURN_LEFT_KEY) || InputManager::GetInstance().GetKeyPress(TURN_LEFT_ARROW))
 	{
 		rotation.y -= m_player_status.turning_speed * delta_time;
 	}
-	if (Input::GetInstance().GetKeyPress(TURN_RIGHT_KEY) || Input::GetInstance().GetKeyPress(TURN_RIGHT_ARROW))
+	if (InputManager::GetInstance().GetKeyPress(TURN_RIGHT_KEY) || InputManager::GetInstance().GetKeyPress(TURN_RIGHT_ARROW))
 	{
 		rotation.y += m_player_status.turning_speed * delta_time;
 	}
@@ -112,7 +112,7 @@ void C_PlayerMovement::Charge()
 {
 	const float delta_time = static_cast<float>(TimeManager::GetInstance().GetDeltaTime());
 	const bool was_charging = m_is_charging;
-	const bool is_key_down = Input::GetInstance().GetKeyPress(CHARGE_KEY);
+	const bool is_key_down = InputManager::GetInstance().GetKeyPress(CHARGE_KEY);
 
 	if (is_key_down)
 	{

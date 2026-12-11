@@ -1,6 +1,6 @@
 #include "Game.h"
 #include "Renderer.h"
-#include "input.h"
+#include "InputManager.h"
 #include "debug//DebugManager.h"
 #include "RenderAssetsContainer.h"
 #include "ObjectContainer.h"
@@ -23,7 +23,7 @@ void Game::Init()
 void Game::Update()
 {
 	// 入力更新
-	Input::GetInstance().Update();
+	InputManager::GetInstance().Update();
 
 	// シーン更新
 	SceneManager::GetInstance().Update();
@@ -92,7 +92,7 @@ void Game::Uninit()
 	ObjectContainer::GetInstance().DeleteAllObjects();
 
 	// 入力終了
-	Input::GetInstance().Release();
+	InputManager::GetInstance().Release();
 	// 描画終了
 	Renderer::Uninit();
 }

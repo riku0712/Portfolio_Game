@@ -117,9 +117,6 @@
     <ClCompile Include="C_PlayerMovement.cpp">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
     </ClCompile>
-    <ClCompile Include="input.cpp">
-      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
-    </ClCompile>
     <ClCompile Include="Collision_suzuki.cpp">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
     </ClCompile>
@@ -210,6 +207,9 @@
     <ClCompile Include="Window.cpp">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
     </ClCompile>
+    <ClCompile Include="InputManager.cpp">
+      <Filter>ソース ファイル\kari_okiba</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="SceneManager.h">
@@ -265,9 +265,6 @@
     </ClInclude>
     <ClInclude Include="C_PlayerMovement.h">
       <Filter>ソース ファイル\kari_okiba\Components</Filter>
-    </ClInclude>
-    <ClInclude Include="input.h">
-      <Filter>ソース ファイル\kari_okiba\Systems</Filter>
     </ClInclude>
     <ClInclude Include="Collision_suzuki.h">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
@@ -376,6 +373,9 @@
     </ClInclude>
     <ClInclude Include="VertexBuffer.h">
       <Filter>ソース ファイル\kari_okiba\Systems</Filter>
+    </ClInclude>
+    <ClInclude Include="InputManager.h">
+      <Filter>ソース ファイル\kari_okiba</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

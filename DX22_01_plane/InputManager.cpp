@@ -1,8 +1,8 @@
-#include "input.h"
+#include "InputManager.h"
 #include "Window.h"
 #include "debug//DebugManager.h"
 
-Input::Input()
+InputManager::InputManager()
 {
 	// ウィンドウの中心座標を設定
 	cursorCenter = { (int)Window::GetInstance().GetWidth() / 2, (int)Window::GetInstance().GetHeight() / 2 };
@@ -17,7 +17,7 @@ Input::Input()
 	ZeroMemory(&controllerState_old, sizeof(controllerState_old));
 }
 
-void Input::Update()
+void InputManager::Update()
 {
 	// 1フレーム前の入力を記録しておく
 	for (int i = 0; i < 256; i++) {keyState_old[i] = keyState[i]; }
@@ -55,7 +55,7 @@ void Input::Update()
 	}
 }
 
-void Input::Release()
+void InputManager::Release()
 {
 	// 振動を終了させる
 	XINPUT_VIBRATION vibration;
@@ -66,21 +66,21 @@ void Input::Release()
 }
 
 // キー入力
-bool Input::GetKeyPress(int key) //		プレス
+bool InputManager::GetKeyPress(int key) //		プレス
 {
 	return keyState[key] & 0x80;
 }
-bool Input::GetKeyTrigger(int key) //	トリガー
+bool InputManager::GetKeyTrigger(int key) //	トリガー
 {
 	return (keyState[key] & 0x80) && !(keyState_old[key] & 0x80);
 }
-bool Input::GetKeyRelease(int key) //	リリース
+bool InputManager::GetKeyRelease(int key) //	リリース
 {
 	return !(keyState[key] & 0x80) && (keyState_old[key] & 0x80);
 }
 
 // カーソルの移動量取得
-DirectX::XMINT2 Input::GetCursorMovingDistance()
+DirectX::XMINT2 InputManager::GetCursorMovingDistance()
 {
 	DirectX::XMINT2 movingDistance = { 0, 0 };
 	movingDistance.x = cursorPosition.x - cursorCenter.x;
@@ -89,19 +89,19 @@ DirectX::XMINT2 Input::GetCursorMovingDistance()
 	return movingDistance;
 }
 // カーソルが固定されているかどうか取得
-bool Input::GetCursorFixed()
+bool InputManager::GetCursorFixed()
 {
 	return cursorFixed;
 }
 // カーソルを固定するかどうか
-void Input::IsCursorFixed(const bool isFixed)
+void InputManager::IsCursorFixed(const bool isFixed)
 {
 	cursorFixed = isFixed;
 }
 
 
 // 左アナログスティック
-DirectX::XMFLOAT2 Input::GetLeftAnalogStick(void)
+DirectX::XMFLOAT2 InputManager::GetLeftAnalogStick(void)
 {
 	SHORT x = controllerState.Gamepad.sThumbLX; // -32768～32767
 	SHORT y = controllerState.Gamepad.sThumbLY; // -32768～32767
@@ -112,7 +112,7 @@ DirectX::XMFLOAT2 Input::GetLeftAnalogStick(void)
 	return res;
 }
 // 右アナログスティック
-DirectX::XMFLOAT2 Input::GetRightAnalogStick(void)
+DirectX::XMFLOAT2 InputManager::GetRightAnalogStick(void)
 {
 	SHORT x = controllerState.Gamepad.sThumbRX; // -32768～32767
 	SHORT y = controllerState.Gamepad.sThumbRY; // -32768～32767
@@ -124,34 +124,34 @@ DirectX::XMFLOAT2 Input::GetRightAnalogStick(void)
 }
 
 // 左トリガー
-float Input::GetLeftTrigger(void)
+float InputManager::GetLeftTrigger(void)
 {
 	BYTE t = controllerState.Gamepad.bLeftTrigger; // 0～255
 	return t / 255.0f;
 }
 // 右トリガー
-float Input::GetRightTrigger(void)
+float InputManager::GetRightTrigger(void)
 {
 	BYTE t = controllerState.Gamepad.bRightTrigger; // 0～255
 	return t / 255.0f;
 }
 
 // ボタン入力
-bool Input::GetButtonPress(WORD btn) //		プレス
+bool InputManager::GetButtonPress(WORD btn) //		プレス
 {
 	return (controllerState.Gamepad.wButtons & btn) != 0;
 }
-bool Input::GetButtonTrigger(WORD btn) //	トリガー
+bool InputManager::GetButtonTrigger(WORD btn) //	トリガー
 {
 	return (controllerState.Gamepad.wButtons & btn) != 0 && (controllerState_old.Gamepad.wButtons & btn) == 0;
 }
-bool Input::GetButtonRelease(WORD btn) //	リリース
+bool InputManager::GetButtonRelease(WORD btn) //	リリース
 {
 	return (controllerState.Gamepad.wButtons & btn) == 0 && (controllerState_old.Gamepad.wButtons & btn) != 0;
 }
 
 // 振動
-void Input::SetVibration(int frame, float powor)
+void InputManager::SetVibration(int frame, float powor)
 {
 	// XINPUT_VIBRATION構造体のインスタンスを作成
 	XINPUT_VIBRATION vibration;
